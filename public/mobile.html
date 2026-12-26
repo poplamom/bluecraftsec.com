@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile security guide | Bluecraft Security</title>
+<meta name="description" content="How to secure phones and tablets that reach company data, company owned or personal, from enrolment to the day the device is wiped or released.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="flow.css">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
+.sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
+.t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
+.t tbody th{font-weight:600}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#334155}
+</style>
+</head>
+<body>
+<div style="background: #F5F7FA">
+
+<header style="background: #0B1B33">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" stroke="#7FB0FF" stroke-width="1.5"></rect><path d="M14 6v16M6 14h16" stroke="#7FB0FF" stroke-width="1.5"></path><circle cx="14" cy="14" r="4.5" fill="#0B1B33" stroke="#FFFFFF" stroke-width="1.5"></circle></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">bluecraft<span style="color: #7FB0FF">sec</span></span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="index.html" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Home</a>
+<a href="index.html#topics" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Topics</a>
+<a href="index.html#vision" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Vision</a>
+</nav>
+</div>
+</header>
+
+<section class="sheet" style="background-color: #0B1B33; color: #FFFFFF">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 22px; padding-top: 56px; padding-bottom: 48px">
+<div class="mono" style="color: #7FB0FF">Topics / Guide sheet 02</div>
+<h1 class="h" style="font-size: clamp(40px, 5vw, 60px); line-height: 1.05; font-weight: 700">Mobile security</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C7D2E5; max-width: 720px">How to secure phones and tablets that reach company data, company owned or personal, from enrolment to the day the device is wiped or released.</p>
+<p style="margin: 0; font-size: 15px; color: #C7D2E5">By <span style="color: #FFFFFF">Pongsak Yodjai</span></p>
+<nav style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; margin-top: 12px">
+<a href="#best-practice" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">01</span>Best practice</a>
+<a href="#operating-model" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">02</span>Operating model</a>
+<a href="#log-onboarding" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">03</span>Log onboarding</a>
+<a href="#use-cases" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">04</span>Threat scenarios and use cases</a>
+<a href="#containment" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">05</span>Containment levels</a>
+<a href="#playbooks" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">06</span>Response and recovery playbooks</a>
+<a href="#validation" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">07</span>Validation and testing</a>
+<a href="#metrics" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">08</span>Metrics</a>
+</nav>
+</div>
+</section>
+
+<section id="best-practice" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">01 What good looks like</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Best practice</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six controls for iOS and Android devices. They apply to company devices and, through a work profile or managed apps, to personal ones.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 20px">
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B1</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Enrol every device that touches company data</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Manage company devices fully. On personal devices, manage only the work profile or the work apps, so that company data is protected and private data is left alone.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> No unmanaged device can open company mail or files.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B2</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Keep the operating system current</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Set a minimum operating system version and block devices that fall behind. Retire models that no longer get security updates.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> Every device is within 30 days of the latest security update.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B3</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Require a screen lock and encryption</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Enforce a passcode or biometric lock, automatic lock and device encryption. Wipe work data after repeated failed attempts.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> A device with no passcode is marked non-compliant within a day.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B4</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Control the apps</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Allow installs only from the official stores and a managed company catalogue. Block sideloading, and detect jailbroken or rooted devices.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> A rooted or jailbroken test device loses access.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B5</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Separate and protect work data</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Keep work data inside managed apps. Block copy, save and backup to personal apps and accounts, and use per-app VPN or secure access for internal services.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> Text copied from a work app cannot be pasted into a personal app.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B6</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Detect mobile threats</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Use a mobile threat defence tool for phishing links, malicious apps and risky networks, and feed its risk level into conditional access.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> A device flagged high risk is blocked from company data automatically.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="operating-model" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">02 Who owns it</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Operating model: from enrolment to wipe</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six stages cover the life of a mobile device in the organisation.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Lifecycle flow</h3>
+<div class="flow">
+<div class="flow-top"><div><p class="flow-title">Mobile operating model: from enrolment to wipe</p><p class="flow-sub">Follow the arrows from the first request to the final close. Blue boxes with pointed sides are decisions. Dashed boxes are the path taken when a check fails. Every step names the team that does it.</p></div><ul class="flow-key" aria-label="Teams"><li class="tone-amber">Device user</li><li class="tone-ink">Mobility team</li><li class="tone-blue">Security engineering</li><li class="tone-teal">SOC</li></ul></div>
+<div class="flow-grid" style="grid-template-rows:10px auto 4px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 10px auto auto 30px auto auto 12px">
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:1/1/11/45"></div>
+<p class="flow-stage" style="grid-area:2/2/3/16">1. Choose and approve</p>
+<p class="flow-step flow-end" style="grid-area:5/2/7/6"><b>Device user</b> <span>New device or request to use a personal device</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:5/7/7/11"><b>Mobility team</b> <span>Check the model and operating system version</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:5/12/7/16"><b>Security engineering</b> <span>Supported?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-amber flow-side" style="grid-area:8/12/10/16"><b>Device user</b> <span>Refuse the device or request an exception</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-stage" style="grid-area:2/17/3/31">2. Enrol and configure</p>
+<p class="flow-step tone-amber" style="grid-area:5/17/7/21"><b>Device user</b> <span>Enrol in device management or create the work profile</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:5/22/7/26"><b>Mobility team</b> <span>Apply the policy and install managed apps</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:5/27/7/31"><b>Security engineering</b> <span>Compliant?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-ink flow-side" style="grid-area:8/27/10/31"><b>Mobility team</b> <span>Block access until the device is fixed</span></p>
+<p class="flow-next flow-side">Then go back to: Apply the policy and install managed apps</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-stage" style="grid-area:2/32/3/41">3. Grant access</p>
+<p class="flow-step tone-ink" style="grid-area:5/32/7/36"><b>Mobility team</b> <span>Allow access through conditional access</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:5/37/7/41"><b>Mobility team</b> <span>Record the owner and the ownership type</span></p>
+<p class="flow-next">Next: 4. Operate and monitor</p>
+</div>
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:12/1/23/45"></div>
+<p class="flow-stage" style="grid-area:13/2/14/21">4. Operate and monitor</p>
+<p class="flow-step tone-teal" style="grid-area:17/2/19/6"><b>SOC</b> <span>Monitor compliance and mobile threat alerts</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:17/7/19/11"><b>Device user</b> <span>Update the operating system and apps</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:17/12/19/16"><b>Device user</b> <span>Report a lost or stolen device at once</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:17/17/19/21"><b>SOC</b> <span>Incident confirmed?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-teal flow-side" style="grid-area:20/17/22/21"><b>SOC</b> <span>Keep monitoring and tune the use case</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-stage" style="grid-area:13/22/14/31">5. Respond and recover</p>
+<p class="flow-step tone-teal" style="grid-area:17/22/19/26"><b>SOC</b> <span>Contain at the agreed level</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:17/27/19/31"><b>Mobility team</b> <span>Wipe or re-enrol, then restore work data</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-stage" style="grid-area:13/32/14/41">6. Retire</p>
+<p class="flow-step tone-ink" style="grid-area:17/32/19/36"><b>Mobility team</b> <span>Remove work data and the management profile</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-end" style="grid-area:17/37/19/41"><b>Mobility team</b> <span>Factory reset company devices and close the record</span></p>
+</div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/6/6/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/11/6/12"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/16/6/17"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/21/6/22"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/26/6/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/31/6/32"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/36/6/37"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/14/8/16"><i>no</i></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/29/8/31"><i>no</i></div>
+<div class="flow-line bl bb up-left" aria-hidden="true" style="grid-area:7/24/9/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/6/18/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/11/18/12"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/16/18/17"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/21/18/22"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/26/18/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/31/18/32"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/36/18/37"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:19/19/20/21"><i>no</i></div>
+<div class="flow-line bt br" aria-hidden="true" style="grid-area:6/41/15/43"></div>
+<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:15/4/17/43"></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The stage cards below give the detail and the exit condition for each stage.</p>
+</div>
+<h3 class="h" style="font-size: 20px; font-weight: 600">Stage detail</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 1</div><h3 class="h" style="font-size: 20px; font-weight: 600">Choose and approve</h3><ul class="list"><li>Keep a list of supported models and versions.</li><li>Decide which roles may use personal devices.</li><li>Have the user accept the mobile policy.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> The device is on the supported list.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 2</div><h3 class="h" style="font-size: 20px; font-weight: 600">Enrol and configure</h3><ul class="list"><li>Enrol through the automated enrolment programme for company devices.</li><li>Create a work profile on personal devices.</li><li>Push the passcode, encryption and app policies.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> The device reports compliant.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 3</div><h3 class="h" style="font-size: 20px; font-weight: 600">Grant access</h3><ul class="list"><li>Allow company data only from compliant devices.</li><li>Deliver work apps from the managed catalogue.</li><li>Record owner and ownership type.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> Access depends on compliance, not on trust.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 4</div><h3 class="h" style="font-size: 20px; font-weight: 600">Operate and monitor</h3><ul class="list"><li>Enforce updates with a deadline.</li><li>Review non-compliant and inactive devices every week.</li><li>Make lost-device reporting easy, at any hour.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> Non-compliant devices are fixed or blocked.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 5</div><h3 class="h" style="font-size: 20px; font-weight: 600">Respond and recover</h3><ul class="list"><li>Contain using the levels in section 05.</li><li>Revoke tokens before wiping, so that access ends even if the device is offline.</li><li>Re-enrol and restore work data from company services.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> The user works again on a clean device.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 6</div><h3 class="h" style="font-size: 20px; font-weight: 600">Retire</h3><ul class="list"><li>Remove work data and the management profile.</li><li>Factory reset and release the activation lock on company devices.</li><li>Close the asset record.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> No company data or account remains on the device.</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px">
+<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Device user</th><th scope="col" style="width: 16%">Mobility team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Set the mobile policy</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
+<tr><th scope="row">Enrol and keep the device compliant</th><td>Responsible</td><td>Accountable</td><td>Consulted</td><td>Informed</td></tr>
+<tr><th scope="row">Report a lost device</th><td>Responsible</td><td>Informed</td><td>Informed</td><td>Accountable</td></tr>
+<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
+<tr><th scope="row">Contain a confirmed incident</th><td>Informed</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
+<tr><th scope="row">Retire and wipe devices</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">A starting point. Anything outside the standard goes through a risk exception with an owner and an expiry date, as described in the Endpoint guide. Adjust the table to your own organisation.</p>
+</div>
+</div>
+</section>
+
+<section id="log-onboarding" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">03 What to collect</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Log onboarding</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Phones do not send logs the way computers do. Most signals come from the management and threat defence services.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody>
+<tr><th scope="row">Device management events</th><td>Enrolment, compliance state changes, policy failures, wipe and lock actions.</td><td>Compliance drift and proof of response.</td><td>Must have</td></tr>
+<tr><th scope="row">Mobile threat defence alerts</th><td>Malicious apps, phishing links, risky networks, jailbreak or root detection.</td><td>Device compromise.</td><td>Must have</td></tr>
+<tr><th scope="row">Identity provider sign-in log</th><td>Sign-ins from mobile clients with device identity and compliance state.</td><td>Account takeover from a phone.</td><td>Must have</td></tr>
+<tr><th scope="row">Managed app protection events</th><td>Blocked copy, save or share actions and wipe of app data.</td><td>Data leakage.</td><td>Should have</td></tr>
+<tr><th scope="row">Mobile carrier or SIM change signals</th><td>SIM swap or number port notices, where your carrier or identity provider offers them.</td><td>SIM swap fraud.</td><td>Conditional</td></tr>
+<tr><th scope="row">Secure access or per-app VPN log</th><td>Connections from mobile apps to internal services.</td><td>Lateral access from a phone.</td><td>Should have</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1040px">
+<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody>
+<tr><th scope="row">Device management events</th><td>Enable audit and compliance export in the management console.</td><td>Vendor connector or API.</td><td>Mark a test device non-compliant and find the event.</td></tr>
+<tr><th scope="row">Mobile threat defence alerts</th><td>Deploy the agent through device management and link it to compliance.</td><td>Vendor connector.</td><td>Open the vendor test phishing link on a test device.</td></tr>
+<tr><th scope="row">Identity provider sign-in log</th><td>Already covered if the Identity guide is in place.</td><td>Vendor connector.</td><td>Sign in from a test phone and check the device fields.</td></tr>
+<tr><th scope="row">Managed app protection events</th><td>Enable app protection reporting.</td><td>Same connector as device management.</td><td>Try to paste work text into a personal app.</td></tr>
+<tr><th scope="row">Secure access log</th><td>Enable connection logging for mobile clients.</td><td>Syslog or connector.</td><td>Open an internal site from a test phone.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Onboarding checklist for each log source</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px 20px">
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 1: Scope</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Name the owner of the source and list what is in scope from the inventory.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 2: Enable</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Turn on the logging the events need, at the organisation level where possible.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 3: Forward</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Send the logs with a connector, a stream or an agent. Keep every clock in sync and send timestamps in UTC.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 4: Parse</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Normalise to the SIEM schema and confirm the key fields arrive.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 5: Validate</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Compare reporting sources with the inventory, record the normal daily volume, and alert when a source goes silent.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 6: Hand over</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Set retention, map the source to the use cases it feeds, and have the SOC sign off.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="use-cases" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">04 How to detect failure</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Threat scenarios and SOC use cases</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios from the ATT&amp;CK Mobile matrix and from common fraud against phone users.</p>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK Mobile</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody>
+<tr><th scope="row">Phishing by text message or chat</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1660</span></td><td>Mobile threat defence, sign-in log</td><td>A user opens a link flagged as phishing, followed by a sign-in from a new device.</td><td>Level 1: revoke sessions</td></tr>
+<tr><th scope="row">Malicious or risky app installed</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1476</span></td><td>Mobile threat defence, device management</td><td>An app from outside the store or with known malicious behaviour is found on a device.</td><td>Level 1: block access</td></tr>
+<tr><th scope="row">Jailbroken or rooted device</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1404</span></td><td>Mobile threat defence, device management</td><td>The device reports a broken integrity check or root access.</td><td>Level 1: block access</td></tr>
+<tr><th scope="row">Lost or stolen device</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1461</span></td><td>User report, device management</td><td>A user reports a loss, or a device shows failed unlock attempts in a new location.</td><td>Level 2: remote lock and wipe</td></tr>
+<tr><th scope="row">SIM swap</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1451</span></td><td>Carrier signal, sign-in log</td><td>A number change notice is followed by password resets or one-time codes by text.</td><td>Level 1: remove text message as a factor</td></tr>
+<tr><th scope="row">Work data moved to personal apps</th><td>None: policy misuse</td><td>Managed app protection events</td><td>Repeated blocked attempts to copy, save or back up work data.</td><td>Level 0: observe and coach</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="containment" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">05 How far to go</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Containment levels</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">On personal devices the organisation may only remove its own data. Make that limit clear in the matrix and in the user agreement.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Raise monitoring and ask the user to confirm</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Revoke sessions and tokens for the user</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Block the device through conditional access</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Remove one managed app and its data</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Wipe the work profile or all managed apps</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Remote lock a company device</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The user must sign in again or loses one app</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The user loses work access on that device</td></tr>
+</tfoot>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Each level includes every action of the level before it. Containment only stops the threat. Rebuild and restore are recovery, not containment: the team that runs the technology does them, as set out in section 06.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px">
+<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Personal devices with a work profile</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr><th scope="row">Company devices</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr><th scope="row">Executive and high-risk user devices</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Example defaults. Agree your own matrix with the owners before an incident, and record who can approve outside office hours. Where a level needs approval, the system owner of the mobile service decides, not the device user.</p>
+</div>
+</div>
+</section>
+
+<section id="playbooks" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">06 What to do next</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Response and recovery playbooks</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">A phone is easy to lose and hard to examine. This playbook removes access first and treats the device itself as replaceable.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">The Mobile playbook</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #334155; max-width: 760px">The flow follows the waypoints of the <a href="https://dynamicincidentresponse.com">Dynamic Approach to Incident Response (DAIR)</a> by Joshua Wright, published under CC BY 4.0: prepare, detect, verify and triage, the response actions loop, and debrief. The actions inside each step are specific to this topic.</p>
+<div class="flow">
+<div class="flow-top"><div><p class="flow-title">Mobile response playbook: from alert to case closed</p><p class="flow-sub">Follows the Dynamic Approach to Incident Response (DAIR) by Joshua Wright, CC BY 4.0. Blue boxes with pointed sides are decisions. Every step names the team that does it.</p></div><ul class="flow-key" aria-label="Teams"><li class="tone-amber">System owner</li><li class="tone-ink">Mobility team</li><li class="tone-teal">SOC</li><li class="tone-slate">All teams</li></ul></div>
+<div class="flow-grid" style="grid-template-rows:10px auto 4px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 18px 10px auto auto 30px auto auto 12px">
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:1/1/11/45"></div>
+<p class="flow-stage" style="grid-area:2/2/3/11">1. Prepare</p>
+<p class="flow-step tone-ink" style="grid-area:5/2/7/6"><b>Mobility team</b> <span>Prepare: enrolment, remote wipe rights, a loss hotline</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-teal" style="grid-area:5/7/7/11"><b>SOC</b> <span>Prepare: use cases, playbooks and contact lists</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-stage" style="grid-area:2/12/3/16">2. Detect</p>
+<p class="flow-step tone-teal" style="grid-area:5/12/7/16"><b>SOC</b> <span>Detect: threat defence alerts, compliance changes, user reports</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-stage" style="grid-area:2/17/3/36">3. Verify and triage</p>
+<p class="flow-step tone-teal" style="grid-area:5/17/7/21"><b>SOC</b> <span>Verify: call the user and check the device state</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:5/22/7/26"><b>SOC</b> <span>Real incident?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-teal flow-side" style="grid-area:8/22/10/26"><b>SOC</b> <span>Close as false positive and tune the use case</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-step tone-teal" style="grid-area:5/27/7/31"><b>SOC</b> <span>Triage: ownership type, data on the device, user role</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-teal" style="grid-area:5/32/7/36"><b>SOC</b> <span>Open the case and name the incident lead</span></p>
+<p class="flow-next">Next: 4. Response actions loop</p>
+</div>
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:12/1/24/45"></div>
+<p class="flow-stage" style="grid-area:13/2/14/36">4. Response actions loop: scope, contain, eradicate and recover, repeated as new evidence appears</p>
+<p class="flow-step tone-teal" style="grid-area:18/2/20/6"><b>SOC</b> <span>Scope: sign-ins and data access from the device</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:18/7/20/11"><b>SOC</b> <span>Level pre-approved?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step tone-amber flow-side" style="grid-area:21/7/23/11"><b>System owner</b> <span>Approve the containment level</span></p>
+<p class="flow-next flow-side">Then go to: Contain: revoke tokens, block the device, wipe work data</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-step tone-teal" style="grid-area:18/12/20/16"><b>SOC</b> <span>Contain: revoke tokens, block the device, wipe work data</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:18/17/20/21"><b>Mobility team</b> <span>Eradicate: remove the app, profile or compromised factor</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:18/22/20/26"><b>Mobility team</b> <span>Eradicate: update the policy, version rule or app block list</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:18/27/20/31"><b>Mobility team</b> <span>Recover: re-enrol or replace the device, restore work apps</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:18/32/20/36"><b>SOC</b> <span>New evidence?</span></p>
+<p class="flow-next">If yes, go back to: Scope: sign-ins and data access from the device</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If no</p>
+<p class="flow-stage" style="grid-area:13/37/14/41">5. Debrief</p>
+<p class="flow-step tone-slate" style="grid-area:18/37/20/41"><b>All teams</b> <span>Debrief: lessons learned and improvement</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-end" style="grid-area:21/37/23/41"><span>Case closed</span></p>
+</div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/6/6/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/11/6/12"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/16/6/17"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/21/6/22"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/26/6/27"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/31/6/32"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/24/8/26"><i>no</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/6/19/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/11/19/12"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/16/19/17"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/21/19/22"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/26/19/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/31/19/32"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/36/19/37"><i>no</i></div>
+<div class="flow-line bt br" aria-hidden="true" style="grid-area:6/36/15/43"></div>
+<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:15/3/18/43"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:20/9/21/11"><i>no</i></div>
+<div class="flow-line br bb up-right" aria-hidden="true" style="grid-area:20/11/22/14"></div>
+<div class="flow-line bl bt br down-left at-right" aria-hidden="true" style="grid-area:16/5/18/34"><i>yes</i></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:20/39/21/41"></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Closing false positives, approval before containment and the new evidence check are Bluecraft additions to DAIR.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1136px">
+<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody>
+<tr><th scope="row">Phishing on mobile</th><td>Check whether the user entered credentials.</td><td>Review sign-ins and account changes after the click.</td><td>Revoke sessions and reset credentials.</td><td>Remove any attacker device or method from the account.</td><td>Coach the user and watch the account.</td></tr>
+<tr><th scope="row">Malicious app</th><td>Confirm the verdict and how the app arrived.</td><td>Search all devices for the same app.</td><td>Block the device and remove the app.</td><td>The mobility team blocks the app in policy.</td><td>Restore access when the device is clean.</td></tr>
+<tr><th scope="row">Lost or stolen device</th><td>Confirm with the user and get the last known time.</td><td>Check for sign-ins or data access after the loss.</td><td>Revoke tokens, then lock and wipe.</td><td>Remove the device from the account and the directory.</td><td>Issue and enrol a replacement.</td></tr>
+<tr><th scope="row">SIM swap</th><td>Call the user on another channel.</td><td>Review resets and sign-ins since the number changed.</td><td>Remove text message factors and revoke sessions.</td><td>The user recovers the number with the carrier.</td><td>Re-enrol with an app or passkey factor.</td></tr>
+<tr><th scope="row">Jailbroken or rooted device</th><td>Confirm the integrity signal and ask the user.</td><td>Check what company data the device opened while in that state.</td><td>Block the device and wipe work data.</td><td>The user restores the device to factory state.</td><td>Re-enrol after the integrity check passes.</td></tr>
+<tr><th scope="row">Work data moved to personal apps</th><td>Review the blocked attempts and ask the user what they need.</td><td>Check for successful transfers by other routes such as mail or screenshots.</td><td>Usually none. Raise monitoring.</td><td>Give the user an approved way to do the task, or correct the behaviour with the manager.</td><td>Tune the app protection policy if a real need was blocked.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">One row for every scenario in section 04. Detect is the use case in section 04, and every scenario ends with a debrief. Containment levels are defined in section 05.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody>
+<tr><th scope="row">Personal device</th><td>Re-create the work profile and reinstall managed apps.</td><td>4 hours</td><td>The device reports compliant.</td></tr>
+<tr><th scope="row">Company device</th><td>Factory reset, automatic enrolment and app restore.</td><td>1 working day</td><td>The device reports compliant and the user confirms access.</td></tr>
+<tr><th scope="row">User account</th><td>Reset credentials and re-register sign-in methods.</td><td>4 hours</td><td>The user confirms the registered devices.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The target times are recommended starting values, counted from the decision to recover. Shorten them for services the business cannot be without, and follow your notification duties to customers and regulators.</p>
+</div>
+</div>
+</section>
+
+<section id="validation" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">07 How to prove it works</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Validation and testing</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">These tests prove that only healthy devices reach company data.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1040px">
+<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unmanaged device test</th><td>Conditional access holds.</td><td>Try to open company mail from an unenrolled phone.</td><td>Every quarter</td><td>Security engineering</td></tr>
+<tr><th scope="row">Compliance test</th><td>Old or weak devices are blocked.</td><td>Use a test device with an old version and no passcode.</td><td>Every quarter</td><td>Mobility team</td></tr>
+<tr><th scope="row">Data separation test</th><td>Work data stays in work apps.</td><td>Try copy, save and share from a work app to personal apps.</td><td>Every quarter</td><td>Security engineering</td></tr>
+<tr><th scope="row">Lost device drill</th><td>Wipe is fast and complete.</td><td>Report a test device lost and time the revoke, lock and wipe.</td><td>Twice a year</td><td>SOC</td></tr>
+<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Open a test phishing link and install a test app flagged by the tool.</td><td>Every quarter</td><td>SOC</td></tr>
+<tr><th scope="row">Leaver check</th><td>Work data leaves with the job.</td><td>Sample leavers and confirm their devices were wiped of work data.</td><td>Every quarter</td><td>Mobility team</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The frequencies are a starting point. A failed test becomes a finding with an owner, a fix date and a retest.</p>
+</div>
+</div>
+</section>
+
+<section id="metrics" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">08 How to measure it</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Metrics</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Numbers that show whether mobile access is under control.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1040px">
+<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody>
+<tr><th scope="row">Coverage</th><td>Devices enrolled</td><td>Devices under management, divided by devices seen signing in.</td><td>98% or more</td><td>Unmanaged access.</td></tr>
+<tr><th scope="row">Coverage</th><td>Devices with threat defence</td><td>Devices with an active agent, divided by enrolled devices.</td><td>98% or more</td><td>Detection gaps.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Devices on a current version</td><td>Devices within the update target, divided by all devices.</td><td>95% or more</td><td>Exposure to known flaws.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Non-compliant devices</td><td>Count of devices non-compliant for more than 7 days.</td><td>0 without an approved exception</td><td>Policy follow-through.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Unsupported models</td><td>Count of devices that no longer get updates.</td><td>0 without an approved exception</td><td>Unfixable exposure.</td></tr>
+<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
+<tr><th scope="row">Response</th><td>Time to wipe a lost device</td><td>Median time from report to tokens revoked and wipe sent.</td><td>Under 15 minutes</td><td>Speed of response.</td></tr>
+<tr><th scope="row">Response</th><td>Leaver devices wiped on time</td><td>Wipes completed by the last day, divided by leavers with devices.</td><td>98% or more</td><td>Offboarding quality.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The targets are recommended starting values. None is set at 100 percent, because no inventory or control is ever perfect. What matters is that the gap is known: everything outside the target has an owner and a risk exception with an expiry date. Report the trend, not only the latest number.</p>
+</div>
+</div>
+</section>
+
+<section class="sheet" style="background-color: #0B1B33; color: #FFFFFF; padding: 64px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 420px; min-width: 0"><div class="mono" style="color: #7FB0FF">Next guide sheets</div><p class="h" style="font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; font-weight: 600; margin-top: 12px">Every topic follows the same eight-part structure.</p></div>
+<a href="index.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #FFFFFF; color: #0B1B33; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 4px">Back to all topics</a>
+</div>
+</section>
+
+<footer style="background: #071326; color: #C7D2E5">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px">
+<span>Bluecraft Security, bluecraftsec.com</span>
+<span>References: <a href="https://attack.mitre.org/" style="color: #C7D2E5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" style="color: #C7D2E5">DAIR</a>. Checked 26 December 2026.</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

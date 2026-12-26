@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Check every ATT&CK and ATLAS ID in the site's HTML against MITRE's current data.
+
+Usage: python3 -I check-refs.py <folder with .html files>
+Exits 1 if an ID is unknown, revoked or deprecated. It does not judge whether a
+valid ID suits the scenario beside it: a person or QA still has to read that.
+"""
+import json, pathlib, re, sys, urllib.request
+
+ATTACK = "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/{0}-attack/{0}-attack.json"
+ATLAS = "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml"
+ID = re.compile(r"\b(?:AML\.)?T\d{4}(?:\.\d{3})?\b")
+
+
+def fetch(url):
+    with urllib.request.urlopen(url, timeout=300) as r:
+        return r.read().decode("utf-8")
+
+
+def attack_id(obj):
+    for ref in obj.get("external_references", []):
+        if ref.get("source_name", "").startswith("mitre"):
+            return ref.get("external_id")
+
+
+known = {}
+for domain in ("enterprise", "mobile", "ics"):
+    objects = {o["id"]: o for o in json.loads(fetch(ATTACK.format(domain)))["objects"]}
+    replaced = {o["source_ref"]: o["target_ref"] for o in objects.values()
+                if o["type"] == "relationship" and o["relationship_type"] == "revoked-by"}
+    for o in objects.values():
+        if o["type"] == "x-mitre-collection":
+            print(f"ATT&CK {domain} v{o.get('x_mitre_version')}")
+        if o["type"] != "attack-pattern":
+            continue
+        new = objects.get(replaced.get(o["id"]))
+        active = not (o.get("revoked") or o.get("x_mitre_deprecated"))
+        note = f"retired, now {attack_id(new)} {new['name']}" if new else "retired"
+        if active or attack_id(o) not in known:
+            known[attack_id(o)] = "" if active else note
+for tid in re.findall(r"id: (AML\.T\d{4}(?:\.\d{3})?)\n", fetch(ATLAS)):
+    known[tid] = ""
+
+seen = bad = 0
+for page in sorted(pathlib.Path(sys.argv[1]).glob("**/*.html")):
+    for tid in sorted(set(ID.findall(page.read_text(encoding="utf-8")))):
+        seen += 1
+        problem = known.get(tid, "unknown ID")
+        if problem:
+            bad += 1
+            print(f"{page.name}: {tid}: {problem}")
+print(f"{seen} page/ID pairs checked, {bad} to fix")
+sys.exit(1 if bad or not seen else 0)

@@ -1,0 +1,153 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * 1" # Mondays 09:00 Asia/Bangkok: MITRE may have retired an ID
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Site tests
+        run: npm test
+      - name: Wrangler build (dry run)
+        run: npx wrangler deploy --dry-run --outdir dist
+      - name: Smoke test on wrangler dev
+        run: |
+          npx wrangler dev --port 8787 > wrangler-dev.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs -o /dev/null localhost:8787/ && break; sleep 1; done
+          scripts/smoke.sh http://localhost:8787
+      - name: Wrangler log on failure
+        if: failure()
+        run: cat wrangler-dev.log || true
+
+  refs:
+    name: refs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: ATT&CK and ATLAS IDs are current
+        run: python3 -I scripts/check-refs.py public
+
+  sca:
+    name: sca
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OSV_VERSION: 2.7.1
+      OSV_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install osv-scanner (checksum pinned)
+        run: |
+          curl -sSfLo osv-scanner "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "${OSV_SHA256}  osv-scanner" | sha256sum -c -
+          chmod +x osv-scanner
+      - name: osv-scanner (package-lock.json)
+        run: |
+          rc=0
+          ./osv-scanner scan source --lockfile package-lock.json --format markdown --output-file osv.md || rc=$?
+          {
+            echo "## SCA: osv-scanner"
+            echo
+            case "$rc" in
+              0) echo "No known vulnerabilities in \`package-lock.json\`." ;;
+              1) cat osv.md ;;
+              *) echo "osv-scanner failed (exit ${rc}); see the job log." ;;
+            esac
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+      - name: npm audit (high and above)
+        if: ${{ !cancelled() }}
+        run: |
+          npm audit --json > audit.json || true
+          jq -r '"## SCA: npm audit", "",
+            "| Critical | High | Moderate | Low | Info |", "|---|---|---|---|---|",
+            (.metadata.vulnerabilities | "| \(.critical) | \(.high) | \(.moderate) | \(.low) | \(.info) |"), "",
+            (if (.vulnerabilities | length) > 0 then
+              "| Package | Severity | Via |", "|---|---|---|",
+              (.vulnerabilities[] | "| \(.name) | \(.severity) | \([.via[] | if type == "object" then .title else . end] | join(", ")) |")
+            else empty end)' audit.json >> "$GITHUB_STEP_SUMMARY"
+          npm audit --audit-level=high
+
+  secrets:
+    name: secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # scan the whole history, not just the tip
+          persist-credentials: false
+      - name: Install gitleaks (checksum pinned)
+        run: |
+          f="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${f}"
+          echo "${GITLEAKS_SHA256}  ${f}" | sha256sum -c -
+          tar xzf "${f}" gitleaks
+      - name: gitleaks (full git history)
+        run: |
+          rc=0
+          ./gitleaks git --redact --exit-code 1 --report-format json --report-path gitleaks.json . || rc=$?
+          commits=$(git rev-list --count HEAD)
+          {
+            echo "## Secrets: gitleaks"
+            echo
+            n=$(jq 'length' gitleaks.json 2>/dev/null || echo 0)
+            if [ "$n" -eq 0 ]; then
+              echo "No secrets found in ${commits} commits."
+            else
+              echo "**${n} finding(s)** in ${commits} commits (values redacted):"
+              echo
+              echo "| Rule | File | Line | Commit | Author |"
+              echo "|---|---|---|---|---|"
+              jq -r '.[] | "| \(.RuleID) | `\(.File)` | \(.StartLine) | \(.Commit[0:8]) | \(.Author) |"' gitleaks.json
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          # Private repo without GitHub Code Security: no SARIF upload, use annotations.
+          advanced-security: false
+          annotations: true

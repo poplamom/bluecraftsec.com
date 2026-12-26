@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes security guide | Bluecraft Security</title>
+<meta name="description" content="How to secure a Kubernetes cluster and what runs on it, from the first cluster request to the day the cluster is deleted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="flow.css">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
+.sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
+.t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
+.t tbody th{font-weight:600}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#334155}
+</style>
+</head>
+<body>
+<div style="background: #F5F7FA">
+
+<header style="background: #0B1B33">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" stroke="#7FB0FF" stroke-width="1.5"></rect><path d="M14 6v16M6 14h16" stroke="#7FB0FF" stroke-width="1.5"></path><circle cx="14" cy="14" r="4.5" fill="#0B1B33" stroke="#FFFFFF" stroke-width="1.5"></circle></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">bluecraft<span style="color: #7FB0FF">sec</span></span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="index.html" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Home</a>
+<a href="index.html#topics" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Topics</a>
+<a href="index.html#vision" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Vision</a>
+</nav>
+</div>
+</header>
+
+<section class="sheet" style="background-color: #0B1B33; color: #FFFFFF">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 22px; padding-top: 56px; padding-bottom: 48px">
+<div class="mono" style="color: #7FB0FF">Topics / Guide sheet 09</div>
+<h1 class="h" style="font-size: clamp(40px, 5vw, 60px); line-height: 1.05; font-weight: 700">Kubernetes security</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C7D2E5; max-width: 720px">How to secure a Kubernetes cluster and what runs on it, from the first cluster request to the day the cluster is deleted.</p>
+<p style="margin: 0; font-size: 15px; color: #C7D2E5">By <span style="color: #FFFFFF">Pongsak Yodjai</span></p>
+<nav style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; margin-top: 12px">
+<a href="#best-practice" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">01</span>Best practice</a>
+<a href="#operating-model" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">02</span>Operating model</a>
+<a href="#log-onboarding" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">03</span>Log onboarding</a>
+<a href="#use-cases" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">04</span>Threat scenarios and use cases</a>
+<a href="#containment" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">05</span>Containment levels</a>
+<a href="#playbooks" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">06</span>Response and recovery playbooks</a>
+<a href="#validation" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">07</span>Validation and testing</a>
+<a href="#metrics" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">08</span>Metrics</a>
+</nav>
+</div>
+</section>
+
+<section id="best-practice" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">01 What good looks like</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Best practice</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six controls for the cluster itself. Image and build controls are covered in the Container guide.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 20px">
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B1</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Protect the control plane</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Keep the API server off the public internet or limit it to known networks. Use single sign-on for people, turn off anonymous access, encrypt secrets at rest and restrict direct access to the cluster datastore.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> The API server cannot be reached from an unknown network, and anonymous requests are refused.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B2</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Use role-based access with least privilege</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Grant rights per namespace. Keep the cluster administrator role for a small named group. Give each workload its own service account and do not mount its token unless the workload calls the API.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> No workload service account is bound to the cluster administrator role.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B3</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Enforce pod security at admission</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Apply the restricted Pod Security Standard by default. Block privileged containers, host namespaces, host path mounts and root users with an admission policy.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> A test privileged pod is rejected in every application namespace.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B4</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Segment the network</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Start each namespace with a default deny network policy and open only the flows the application needs. Control outbound traffic to the internet.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> A test pod cannot reach a pod in another namespace.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B5</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Manage secrets outside the manifest</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Store secrets in an external secret manager and deliver them at run time. Never keep them in images, environment files or source control.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> A scan of the repositories and config maps finds no credentials.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B6</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Harden and update nodes</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Use a minimal node image, apply the CIS Benchmark, and replace nodes with patched images, not patch them by hand. Keep the cluster within a supported version.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> Every node image is younger than 30 days, and the cluster version is supported.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="operating-model" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">02 Who owns it</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Operating model: from cluster request to cluster deletion</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six stages cover the life of a cluster and the workloads that come and go on it.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Lifecycle flow</h3>
+<div class="flow">
+<div class="flow-top"><div><p class="flow-title">Kubernetes operating model: from cluster request to cluster deletion</p><p class="flow-sub">Follow the arrows from the first request to the final close. Blue boxes with pointed sides are decisions. Dashed boxes are the path taken when a check fails. Every step names the team that does it.</p></div><ul class="flow-key" aria-label="Teams"><li class="tone-amber">Application team</li><li class="tone-ink">Platform team</li><li class="tone-blue">Security engineering</li><li class="tone-teal">SOC</li></ul></div>
+<div class="flow-grid" style="grid-template-rows:10px auto 4px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 10px auto auto 30px auto auto 12px">
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:1/1/11/45"></div>
+<p class="flow-stage" style="grid-area:2/2/3/16">1. Plan and approve</p>
+<p class="flow-step flow-end" style="grid-area:5/2/7/6"><b>Application team</b> <span>New cluster or namespace request</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:5/7/7/11"><b>Platform team</b> <span>Choose the tenancy model and network design</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:5/12/7/16"><b>Security engineering</b> <span>Design approved?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-ink flow-side" style="grid-area:8/12/10/16"><b>Platform team</b> <span>Rework the design or request an exception</span></p>
+<p class="flow-next flow-side">Then go back to: Choose the tenancy model and network design</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-stage" style="grid-area:2/17/3/31">2. Build the cluster</p>
+<p class="flow-step tone-ink" style="grid-area:5/17/7/21"><b>Platform team</b> <span>Create the cluster from code</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:5/22/7/26"><b>Platform team</b> <span>Apply access, admission policy and audit logging</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:5/27/7/31"><b>Security engineering</b> <span>Benchmark passed?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-ink flow-side" style="grid-area:8/27/10/31"><b>Platform team</b> <span>Fix the cluster baseline</span></p>
+<p class="flow-next flow-side">Then go back to: Apply access, admission policy and audit logging</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-stage" style="grid-area:2/32/3/41">3. Onboard workloads</p>
+<p class="flow-step tone-ink" style="grid-area:5/32/7/36"><b>Platform team</b> <span>Create the namespace with quotas and default deny</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:5/37/7/41"><b>Application team</b> <span>Deploy through the pipeline with signed images</span></p>
+<p class="flow-next">Next: 4. Operate and monitor</p>
+</div>
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:12/1/23/45"></div>
+<p class="flow-stage" style="grid-area:13/2/14/21">4. Operate and monitor</p>
+<p class="flow-step tone-teal" style="grid-area:17/2/19/6"><b>SOC</b> <span>Monitor audit logs and runtime alerts</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:17/7/19/11"><b>Platform team</b> <span>Upgrade the cluster and rotate nodes</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:17/12/19/16"><b>Platform team</b> <span>Review access and policy exceptions</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:17/17/19/21"><b>SOC</b> <span>Incident confirmed?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-teal flow-side" style="grid-area:20/17/22/21"><b>SOC</b> <span>Keep monitoring and tune the use case</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-stage" style="grid-area:13/22/14/31">5. Respond and recover</p>
+<p class="flow-step tone-teal" style="grid-area:17/22/19/26"><b>SOC</b> <span>Contain at the agreed level</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:17/27/19/31"><b>Application team</b> <span>Redeploy from code and rotate secrets</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-stage" style="grid-area:13/32/14/41">6. Decommission</p>
+<p class="flow-step tone-amber" style="grid-area:17/32/19/36"><b>Application team</b> <span>Remove workloads, data volumes and secrets</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-end" style="grid-area:17/37/19/41"><b>Platform team</b> <span>Delete the cluster, DNS records and cloud roles</span></p>
+</div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/6/6/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/11/6/12"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/16/6/17"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/21/6/22"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/26/6/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/31/6/32"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/36/6/37"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/14/8/16"><i>no</i></div>
+<div class="flow-line bl bb up-left" aria-hidden="true" style="grid-area:7/9/9/12"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/29/8/31"><i>no</i></div>
+<div class="flow-line bl bb up-left" aria-hidden="true" style="grid-area:7/24/9/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/6/18/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/11/18/12"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/16/18/17"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/21/18/22"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/26/18/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/31/18/32"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/36/18/37"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:19/19/20/21"><i>no</i></div>
+<div class="flow-line bt br" aria-hidden="true" style="grid-area:6/41/15/43"></div>
+<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:15/4/17/43"></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The stage cards below give the detail and the exit condition for each stage.</p>
+</div>
+<h3 class="h" style="font-size: 20px; font-weight: 600">Stage detail</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 1</div><h3 class="h" style="font-size: 20px; font-weight: 600">Plan and approve</h3><ul class="list"><li>Decide between a shared cluster and a dedicated one.</li><li>Design networks, ingress and egress.</li><li>Name the platform owner and the application owners.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> The design is approved.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 2</div><h3 class="h" style="font-size: 20px; font-weight: 600">Build the cluster</h3><ul class="list"><li>Create the cluster and node pools from code.</li><li>Connect single sign-on, admission policy and audit logging.</li><li>Install the runtime security sensor.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> The cluster passes the CIS Benchmark scan.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 3</div><h3 class="h" style="font-size: 20px; font-weight: 600">Onboard workloads</h3><ul class="list"><li>Create namespaces with quotas, default deny and role bindings.</li><li>Deploy only through the pipeline.</li><li>Admit only signed images from the approved registry.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> Every workload has an owner label and passes admission.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 4</div><h3 class="h" style="font-size: 20px; font-weight: 600">Operate and monitor</h3><ul class="list"><li>Upgrade on a fixed cycle and rotate nodes.</li><li>Review role bindings and policy exceptions.</li><li>Rotate certificates and secrets.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> Version, access and exceptions are within target.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 5</div><h3 class="h" style="font-size: 20px; font-weight: 600">Respond and recover</h3><ul class="list"><li>Contain using the levels in section 05.</li><li>Keep evidence before deleting pods: logs, pod specification and node snapshot.</li><li>Redeploy from code and rotate every secret in scope.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> The workload runs from a clean image on clean nodes.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 6</div><h3 class="h" style="font-size: 20px; font-weight: 600">Decommission</h3><ul class="list"><li>Remove workloads and back up or destroy data volumes.</li><li>Delete secrets, service accounts and cloud roles tied to the cluster.</li><li>Delete the cluster, load balancers and DNS records.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> No endpoint, credential or volume remains.</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px">
+<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Application team</th><th scope="col" style="width: 16%">Platform team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Approve the cluster design</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
+<tr><th scope="row">Build and upgrade the cluster</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
+<tr><th scope="row">Fix findings in a workload</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
+<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
+<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
+<tr><th scope="row">Delete the cluster and its data</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">A starting point. Anything outside the standard goes through a risk exception with an owner and an expiry date, as described in the Endpoint guide. Adjust the table to your own organisation.</p>
+</div>
+</div>
+</section>
+
+<section id="log-onboarding" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">03 What to collect</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Log onboarding</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">The API audit log is the one source you cannot do without. Runtime events fill the gap between the API and what happens inside a container.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody>
+<tr><th scope="row">API server audit log</th><td>Who called which verb on which resource, from where, and the response code.</td><td>Almost every cluster use case.</td><td>Must have</td></tr>
+<tr><th scope="row">Runtime security events</th><td>Process starts, shells, file writes and network connections inside containers, from a sensor such as an eBPF agent.</td><td>Container compromise and escape.</td><td>Must have</td></tr>
+<tr><th scope="row">Cloud control plane audit log</th><td>Cluster create, update, node pool and role changes for managed clusters.</td><td>Changes made outside Kubernetes.</td><td>Must have</td></tr>
+<tr><th scope="row">Admission controller decisions</th><td>Denied and audited requests with the policy name.</td><td>Policy bypass attempts and drift.</td><td>Should have</td></tr>
+<tr><th scope="row">Ingress and network flow logs</th><td>Requests through the ingress controller and allowed or denied flows between pods.</td><td>Exploitation and lateral movement.</td><td>Should have</td></tr>
+<tr><th scope="row">Node operating system logs</th><td>Authentication, kubelet and container runtime logs from each node.</td><td>Node takeover.</td><td>Conditional</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1040px">
+<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody>
+<tr><th scope="row">API server audit log</th><td>Enable audit logging with a policy that records metadata for all requests and full requests for secrets access, role changes and exec.</td><td>On managed clusters, switch on the audit log type and export it. On your own clusters, ship the log file or use a webhook.</td><td>Run exec into a test pod and find the event.</td></tr>
+<tr><th scope="row">Runtime security events</th><td>Deploy the sensor as a daemon set on every node pool.</td><td>Send alerts through the vendor connector or syslog.</td><td>Start a shell in a test container.</td></tr>
+<tr><th scope="row">Cloud control plane audit log</th><td>Already covered if the Cloud guide is in place.</td><td>Cloud connector.</td><td>Change a test node pool.</td></tr>
+<tr><th scope="row">Admission decisions</th><td>Run policies in audit mode first, then enforce.</td><td>Ship the controller logs with the cluster log agent.</td><td>Apply a privileged test pod.</td></tr>
+<tr><th scope="row">Ingress and flow logs</th><td>Enable access logs on the ingress controller and flow logs in the network plugin.</td><td>Cluster log agent.</td><td>Send a test request and a blocked flow.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Onboarding checklist for each log source</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px 20px">
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 1: Scope</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Name the owner of the source and list what is in scope from the inventory.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 2: Enable</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Turn on the logging the events need, at the organisation level where possible.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 3: Forward</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Send the logs with a connector, a stream or an agent. Keep every clock in sync and send timestamps in UTC.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 4: Parse</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Normalise to the SIEM schema and confirm the key fields arrive.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 5: Validate</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Compare reporting sources with the inventory, record the normal daily volume, and alert when a source goes silent.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 6: Hand over</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Set retention, map the source to the use cases it feeds, and have the SOC sign off.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="use-cases" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">04 How to detect failure</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Threat scenarios and SOC use cases</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios drawn from the ATT&amp;CK Containers matrix.</p>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody>
+<tr><th scope="row">Shell opened inside a running container</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1609</span></td><td>API audit log, runtime events</td><td>An exec or attach request to a production pod by a person, or an interactive shell process inside a container.</td><td>Level 1: remove the access</td></tr>
+<tr><th scope="row">Privileged pod created to reach the node</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1610, T1611</span></td><td>API audit log, admission decisions</td><td>A pod is created with privileged mode, host namespaces or a host path mount outside system namespaces.</td><td>Level 1: delete the pod</td></tr>
+<tr><th scope="row">Service account token used from outside the cluster</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1552.007, T1078</span></td><td>API audit log</td><td>A service account calls the API from an address that is not a pod or node range.</td><td>Level 1: revoke the token</td></tr>
+<tr><th scope="row">Secrets listed or read in bulk</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1552.007</span></td><td>API audit log</td><td>One identity lists or gets secrets across namespaces in a short time.</td><td>Level 1: revoke the identity</td></tr>
+<tr><th scope="row">Cluster administrator rights granted</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1098.006</span></td><td>API audit log</td><td>A role binding to cluster administrator or a wildcard role is created outside the pipeline.</td><td>Level 1: remove the binding</td></tr>
+<tr><th scope="row">Unknown image runs and mines cryptocurrency</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1204.003, T1496</span></td><td>Runtime events, API audit log</td><td>A pod runs an image from outside the approved registry, or connects to mining pools with high CPU use.</td><td>Level 2: isolate the namespace</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="containment" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">05 How far to go</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Containment levels</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Kubernetes gives fine-grained containment. Prefer isolating a pod or namespace to stopping a node, and keep evidence before deleting anything.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Raise audit detail and capture pod logs and specification</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Revoke a token, role binding or user access</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Label a pod for quarantine with a deny-all network policy</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Scale a workload to zero</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Apply deny-all to a namespace</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Cordon and drain a node, then isolate it</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One pod or identity is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">An application or node is offline</td></tr>
+</tfoot>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Each level includes every action of the level before it. Containment only stops the threat. Rebuild and restore are recovery, not containment: the team that runs the technology does them, as set out in section 06.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px">
+<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Development clusters</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr><th scope="row">Production application namespaces</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr><th scope="row">Control plane and system namespaces</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Example defaults. Agree your own matrix with the owners before an incident, and record who can approve outside office hours.</p>
+</div>
+</div>
+</section>
+
+<section id="playbooks" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">06 What to do next</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Response and recovery playbooks</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Pods live for minutes, so evidence disappears quickly. This playbook captures first, then contains at the smallest unit that works.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">The Kubernetes playbook</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #334155; max-width: 760px">The flow follows the waypoints of the <a href="https://dynamicincidentresponse.com">Dynamic Approach to Incident Response (DAIR)</a> by Joshua Wright, published under CC BY 4.0: prepare, detect, verify and triage, the response actions loop, and debrief. The actions inside each step are specific to this topic.</p>
+<div class="flow">
+<div class="flow-top"><div><p class="flow-title">Kubernetes response playbook: from alert to case closed</p><p class="flow-sub">Follows the Dynamic Approach to Incident Response (DAIR) by Joshua Wright, CC BY 4.0. Blue boxes with pointed sides are decisions. Every step names the team that does it.</p></div><ul class="flow-key" aria-label="Teams"><li class="tone-amber">Application team</li><li class="tone-ink">Platform team</li><li class="tone-teal">SOC</li><li class="tone-slate">All teams</li></ul></div>
+<div class="flow-grid" style="grid-template-rows:10px auto 4px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 18px 10px auto auto 30px auto auto 12px">
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:1/1/11/45"></div>
+<p class="flow-stage" style="grid-area:2/2/3/11">1. Prepare</p>
+<p class="flow-step tone-ink" style="grid-area:5/2/7/6"><b>Platform team</b> <span>Prepare: audit logging, runtime sensor, quarantine policy ready</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-teal" style="grid-area:5/7/7/11"><b>SOC</b> <span>Prepare: use cases, playbooks and contact lists</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-stage" style="grid-area:2/12/3/16">2. Detect</p>
+<p class="flow-step tone-teal" style="grid-area:5/12/7/16"><b>SOC</b> <span>Detect: runtime alerts, audit rules and reports from teams</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-stage" style="grid-area:2/17/3/36">3. Verify and triage</p>
+<p class="flow-step tone-teal" style="grid-area:5/17/7/21"><b>SOC</b> <span>Verify: read the audit log and the pod specification</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:5/22/7/26"><b>SOC</b> <span>Real incident?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-teal flow-side" style="grid-area:8/22/10/26"><b>SOC</b> <span>Close as false positive and tune the use case</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-step tone-teal" style="grid-area:5/27/7/31"><b>SOC</b> <span>Triage: namespace, service account rights and data reached</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-teal" style="grid-area:5/32/7/36"><b>SOC</b> <span>Open the case and name the incident lead</span></p>
+<p class="flow-next">Next: 4. Response actions loop</p>
+</div>
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:12/1/24/45"></div>
+<p class="flow-stage" style="grid-area:13/2/14/36">4. Response actions loop: scope, contain, eradicate and recover, repeated as new evidence appears</p>
+<p class="flow-step tone-teal" style="grid-area:18/2/20/6"><b>SOC</b> <span>Scope: other pods, nodes, secrets and cloud roles in reach</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:18/7/20/11"><b>SOC</b> <span>Level pre-approved?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step tone-amber flow-side" style="grid-area:21/7/23/11"><b>Application team</b> <span>Approve the containment level</span></p>
+<p class="flow-next flow-side">Then go to: Contain: capture evidence, then quarantine the pod or namespace</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-step tone-teal" style="grid-area:18/12/20/16"><b>SOC</b> <span>Contain: capture evidence, then quarantine the pod or namespace</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:18/17/20/21"><b>Platform team</b> <span>Eradicate: delete bad workloads, bindings and tokens</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:18/22/20/26"><b>Application team</b> <span>Eradicate: fix the manifest, policy or image in the pipeline</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:18/27/20/31"><b>Application team</b> <span>Recover: redeploy from code on fresh nodes, rotate secrets</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:18/32/20/36"><b>SOC</b> <span>New evidence?</span></p>
+<p class="flow-next">If yes, go back to: Scope: other pods, nodes, secrets and cloud roles in reach</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If no</p>
+<p class="flow-stage" style="grid-area:13/37/14/41">5. Debrief</p>
+<p class="flow-step tone-slate" style="grid-area:18/37/20/41"><b>All teams</b> <span>Debrief: lessons learned and improvement</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-end" style="grid-area:21/37/23/41"><span>Case closed</span></p>
+</div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/6/6/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/11/6/12"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/16/6/17"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/21/6/22"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/26/6/27"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/31/6/32"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/24/8/26"><i>no</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/6/19/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/11/19/12"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/16/19/17"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/21/19/22"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/26/19/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/31/19/32"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/36/19/37"><i>no</i></div>
+<div class="flow-line bt br" aria-hidden="true" style="grid-area:6/36/15/43"></div>
+<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:15/3/18/43"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:20/9/21/11"><i>no</i></div>
+<div class="flow-line br bb up-right" aria-hidden="true" style="grid-area:20/11/22/14"></div>
+<div class="flow-line bl bt br down-left at-right" aria-hidden="true" style="grid-area:16/5/18/34"><i>yes</i></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:20/39/21/41"></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Closing false positives, approval before containment and the new evidence check are Bluecraft additions to DAIR.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1136px">
+<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody>
+<tr><th scope="row">Shell in a container</th><td>Ask the named user. Check for an approved change.</td><td>Review what the session ran and whether secrets were read.</td><td>Remove the user access and quarantine the pod.</td><td>Delete the pod. Find out why exec was allowed. The platform team tightens the role.</td><td>Redeploy from the pipeline and rotate secrets the pod could read.</td></tr>
+<tr><th scope="row">Privileged pod</th><td>Check the creator and the image. Treat as hostile if outside the pipeline.</td><td>Check the node for new processes, and other nodes for the same pod.</td><td>Delete the pod and cordon the node.</td><td>Replace the node. The platform team enforces the admission policy that should have blocked it.</td><td>Confirm the policy by test and watch the namespace.</td></tr>
+<tr><th scope="row">Token used outside the cluster</th><td>Confirm the source is not a known tool or pipeline.</td><td>List every call by the token and what it could reach.</td><td>Delete the service account token and binding.</td><td>Find where the token leaked. The application team removes it from that place.</td><td>Issue a short-lived bound token and monitor.</td></tr>
+<tr><th scope="row">Unknown image or mining</th><td>Confirm the image is not approved.</td><td>Search all namespaces for the image and its network destinations.</td><td>Isolate the namespace and scale the workload to zero.</td><td>Remove the workload. Find the entry point, often an exposed dashboard or stolen credential.</td><td>Enforce the registry policy and redeploy clean workloads.</td></tr>
+<tr><th scope="row">Secrets listed or read in bulk</th><td>Confirm the identity is not a controller that needs the access.</td><td>List which secrets were read and where each one is used.</td><td>Revoke the identity and its bindings.</td><td>Rotate every secret that was read. Find how the identity was obtained.</td><td>Scope secret access by namespace and move secrets to an external manager.</td></tr>
+<tr><th scope="row">Cluster administrator rights granted</th><td>Check the pipeline and ask the creator of the binding.</td><td>Review every action by the newly privileged subject.</td><td>Remove the binding and revoke the creator's access.</td><td>Undo changes made with the rights. Find how the creator account was taken.</td><td>Limit who can create cluster-wide bindings and alert on it.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">One row for every scenario in section 04. Detect is the use case in section 04, and every scenario ends with a debrief. Containment levels are defined in section 05.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stateless workloads</th><td>Redeploy from the pipeline onto fresh nodes.</td><td>2 hours</td><td>Image signature and smoke test pass.</td></tr>
+<tr><th scope="row">Stateful workloads</th><td>Restore the volume from a backup taken before the incident.</td><td>8 hours</td><td>The application team confirms the data.</td></tr>
+<tr><th scope="row">The cluster itself</th><td>Recreate from code and restore resources from the cluster backup.</td><td>24 hours</td><td>The benchmark scan passes and all secrets are rotated.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The target times are recommended starting values, counted from the decision to recover. Shorten them for services the business cannot be without, and follow your notification duties to customers and regulators.</p>
+</div>
+</div>
+</section>
+
+<section id="validation" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">07 How to prove it works</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Validation and testing</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">These tests prove that the cluster controls and detections work as written.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1040px">
+<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody>
+<tr><th scope="row">Benchmark scan</th><td>The cluster and nodes match the baseline.</td><td>Run a CIS Benchmark scanner against every cluster.</td><td>Every month</td><td>Platform team</td></tr>
+<tr><th scope="row">Admission policy test</th><td>Bad pods are rejected.</td><td>Apply a set of test manifests that should fail: privileged, host path, root, unsigned image.</td><td>Every month</td><td>Security engineering</td></tr>
+<tr><th scope="row">Network policy test</th><td>Namespaces are isolated.</td><td>Try connections between test pods in different namespaces and to the internet.</td><td>Every quarter</td><td>Platform team</td></tr>
+<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Run exec, create a privileged pod in a test namespace, list secrets and bind an admin role.</td><td>Every quarter</td><td>SOC</td></tr>
+<tr><th scope="row">Access review</th><td>Least privilege is real.</td><td>Report subjects with cluster-wide or wildcard rights.</td><td>Every quarter</td><td>Platform team</td></tr>
+<tr><th scope="row">Rebuild drill</th><td>The cluster can be recreated.</td><td>Rebuild a non-production cluster from code and restore workloads.</td><td>Twice a year</td><td>Platform team</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The frequencies are a starting point. A failed test becomes a finding with an owner, a fix date and a retest.</p>
+</div>
+</div>
+</section>
+
+<section id="metrics" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">08 How to measure it</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Metrics</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Numbers that show whether clusters are consistent, watched and current.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1040px">
+<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody>
+<tr><th scope="row">Coverage</th><td>Clusters sending audit logs</td><td>Clusters seen in the SIEM in 24 hours, divided by all clusters.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
+<tr><th scope="row">Coverage</th><td>Nodes with the runtime sensor</td><td>Nodes with a healthy sensor, divided by all nodes.</td><td>98% or more</td><td>Gaps in runtime detection.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Clusters on a supported version</td><td>Supported clusters divided by all clusters.</td><td>98% or more</td><td>Exposure to unpatched flaws.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Benchmark pass rate</td><td>Passed checks divided by all checks, per cluster.</td><td>95% or more</td><td>Configuration drift.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Namespaces without default deny</td><td>Count of application namespaces with no network policy.</td><td>0 without an approved exception</td><td>Open lateral movement paths.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Subjects with cluster administrator</td><td>Count of users and service accounts with the role.</td><td>5 or fewer, all named</td><td>Standing privilege.</td></tr>
+<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
+<tr><th scope="row">Response</th><td>Time to contain</td><td>Median time from alert to containment.</td><td>Under 30 minutes</td><td>Whether pre-approved levels work.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The targets are recommended starting values. None is set at 100 percent, because no inventory or control is ever perfect. What matters is that the gap is known: everything outside the target has an owner and a risk exception with an expiry date. Report the trend, not only the latest number.</p>
+</div>
+</div>
+</section>
+
+<section class="sheet" style="background-color: #0B1B33; color: #FFFFFF; padding: 64px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 420px; min-width: 0"><div class="mono" style="color: #7FB0FF">Next guide sheets</div><p class="h" style="font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; font-weight: 600; margin-top: 12px">Every topic follows the same eight-part structure.</p></div>
+<a href="index.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #FFFFFF; color: #0B1B33; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 4px">Back to all topics</a>
+</div>
+</section>
+
+<footer style="background: #071326; color: #C7D2E5">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px">
+<span>Bluecraft Security, bluecraftsec.com</span>
+<span>References: <a href="https://attack.mitre.org/" style="color: #C7D2E5">MITRE ATT&amp;CK v20.2</a>, <a href="https://www.cisecurity.org/cis-benchmarks" style="color: #C7D2E5">CIS Benchmarks</a>, <a href="https://dynamicincidentresponse.com/" style="color: #C7D2E5">DAIR</a>. Checked 26 December 2026.</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

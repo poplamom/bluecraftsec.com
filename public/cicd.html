@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI/CD and source code security guide | Bluecraft Security</title>
+<meta name="description" content="How to secure source code, build pipelines and the credentials they hold, from a new repository to the day it is archived.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="flow.css">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
+.sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
+.t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
+.t tbody th{font-weight:600}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#334155}
+</style>
+</head>
+<body>
+<div style="background: #F5F7FA">
+
+<header style="background: #0B1B33">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" stroke="#7FB0FF" stroke-width="1.5"></rect><path d="M14 6v16M6 14h16" stroke="#7FB0FF" stroke-width="1.5"></path><circle cx="14" cy="14" r="4.5" fill="#0B1B33" stroke="#FFFFFF" stroke-width="1.5"></circle></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">bluecraft<span style="color: #7FB0FF">sec</span></span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="index.html" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Home</a>
+<a href="index.html#topics" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Topics</a>
+<a href="index.html#vision" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Vision</a>
+</nav>
+</div>
+</header>
+
+<section class="sheet" style="background-color: #0B1B33; color: #FFFFFF">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 22px; padding-top: 56px; padding-bottom: 48px">
+<div class="mono" style="color: #7FB0FF">Topics / Guide sheet 13</div>
+<h1 class="h" style="font-size: clamp(40px, 5vw, 60px); line-height: 1.05; font-weight: 700">CI/CD and source code security</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C7D2E5; max-width: 720px">How to secure source code, build pipelines and the credentials they hold, from a new repository to the day it is archived.</p>
+<p style="margin: 0; font-size: 15px; color: #C7D2E5">By <span style="color: #FFFFFF">Pongsak Yodjai</span></p>
+<nav style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; margin-top: 12px">
+<a href="#best-practice" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">01</span>Best practice</a>
+<a href="#operating-model" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">02</span>Operating model</a>
+<a href="#log-onboarding" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">03</span>Log onboarding</a>
+<a href="#use-cases" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">04</span>Threat scenarios and use cases</a>
+<a href="#containment" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">05</span>Containment levels</a>
+<a href="#playbooks" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">06</span>Response and recovery playbooks</a>
+<a href="#validation" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">07</span>Validation and testing</a>
+<a href="#metrics" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">08</span>Metrics</a>
+</nav>
+</div>
+</section>
+
+<section id="best-practice" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">01 What good looks like</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Best practice</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">The pipeline can change production, so it deserves production-grade controls. These six apply to any source control and pipeline platform.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 20px">
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B1</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Protect identities and access</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Require single sign-on and multi-factor authentication for the source control organisation. Grant access through teams, remove leavers automatically, and keep organisation owners to a small named group.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> Every member signs in through single sign-on, and there are 5 or fewer organisation owners.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B2</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Protect the main branch</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Require a pull request, review by a second person and passing checks before merge. Block force pushes and require signed commits for critical repositories.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> No commit reached a production branch in the last 90 days without a review.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B3</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Keep secrets out of code</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Scan for secrets before a push is accepted and across the full history. Store pipeline secrets in a secret manager and prefer short-lived tokens issued to the pipeline at run time.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> Secret scanning with push protection is on for every repository, with 0 open findings older than 7 days.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B4</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Harden the pipeline and runners</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Give each pipeline the least rights it needs. Use short-lived, isolated runners. Pin third-party pipeline actions and plugins to a fixed version, and do not run code from untrusted pull requests with secrets.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> No pipeline uses a long-lived cloud administrator key.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B5</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Control dependencies</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Pull packages through a private proxy or registry. Pin versions, scan for known vulnerabilities and malicious packages, and review new dependencies.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> No build pulls directly from a public registry.</p></div></div>
+<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B6</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Separate build from release</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Require an approval that the author cannot give for releases to production. Sign build outputs and record what was built from which commit.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> Every production release has an approver who is not the author, and a signed build record.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="operating-model" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">02 Who owns it</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Operating model: from new repository to archive</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six stages cover the life of a repository and its pipeline.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Lifecycle flow</h3>
+<div class="flow">
+<div class="flow-top"><div><p class="flow-title">CI/CD operating model: from new repository to archive</p><p class="flow-sub">Follow the arrows from the first request to the final close. Blue boxes with pointed sides are decisions. Dashed boxes are the path taken when a check fails. Every step names the team that does it.</p></div><ul class="flow-key" aria-label="Teams"><li class="tone-amber">Repository owner</li><li class="tone-ink">DevOps platform team</li><li class="tone-blue">Security engineering</li><li class="tone-teal">SOC</li></ul></div>
+<div class="flow-grid" style="grid-template-rows:10px auto 4px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 10px auto auto 30px auto auto 12px">
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:1/1/11/45"></div>
+<p class="flow-stage" style="grid-area:2/2/3/16">1. Create</p>
+<p class="flow-step flow-end" style="grid-area:5/2/7/6"><b>Repository owner</b> <span>New repository or pipeline request</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:5/7/7/11"><b>DevOps platform team</b> <span>Create from the standard template with an owner</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:5/12/7/16"><b>Security engineering</b> <span>Holds production code?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-ink flow-side" style="grid-area:8/12/10/16"><b>DevOps platform team</b> <span>Apply the standard rules for non-production</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-stage" style="grid-area:2/17/3/31">2. Configure and protect</p>
+<p class="flow-step tone-amber" style="grid-area:5/17/7/21"><b>Repository owner</b> <span>Turn on branch protection and required reviews</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:5/22/7/26"><b>DevOps platform team</b> <span>Turn on secret, code and dependency scanning</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:5/27/7/31"><b>Security engineering</b> <span>Baseline met?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-amber flow-side" style="grid-area:8/27/10/31"><b>Repository owner</b> <span>Fix the repository settings</span></p>
+<p class="flow-next flow-side">Then go back to: Turn on branch protection and required reviews</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-stage" style="grid-area:2/32/3/41">3. Connect to production</p>
+<p class="flow-step tone-ink" style="grid-area:5/32/7/36"><b>DevOps platform team</b> <span>Issue short-lived deployment credentials</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:5/37/7/41"><b>Repository owner</b> <span>Add the release approval step</span></p>
+<p class="flow-next">Next: 4. Operate and monitor</p>
+</div>
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:12/1/23/45"></div>
+<p class="flow-stage" style="grid-area:13/2/14/21">4. Operate and monitor</p>
+<p class="flow-step tone-teal" style="grid-area:17/2/19/6"><b>SOC</b> <span>Monitor the audit log and scan findings</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:17/7/19/11"><b>Repository owner</b> <span>Fix findings and update dependencies</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:17/12/19/16"><b>DevOps platform team</b> <span>Review access, tokens and pipeline rights</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:17/17/19/21"><b>SOC</b> <span>Incident confirmed?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-teal flow-side" style="grid-area:20/17/22/21"><b>SOC</b> <span>Keep monitoring and tune the use case</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-stage" style="grid-area:13/22/14/31">5. Respond and recover</p>
+<p class="flow-step tone-teal" style="grid-area:17/22/19/26"><b>SOC</b> <span>Contain at the agreed level</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:17/27/19/31"><b>Repository owner</b> <span>Rotate secrets and rebuild from a trusted commit</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-stage" style="grid-area:13/32/14/41">6. Archive</p>
+<p class="flow-step tone-ink" style="grid-area:17/32/19/36"><b>DevOps platform team</b> <span>Revoke tokens, keys and deployment credentials</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-end" style="grid-area:17/37/19/41"><b>Repository owner</b> <span>Set the repository to read-only and archive it</span></p>
+</div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/6/6/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/11/6/12"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/16/6/17"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/21/6/22"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/26/6/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/31/6/32"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/36/6/37"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/14/8/16"><i>no</i></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/29/8/31"><i>no</i></div>
+<div class="flow-line bl bb up-left" aria-hidden="true" style="grid-area:7/19/9/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/6/18/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/11/18/12"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/16/18/17"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/21/18/22"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/26/18/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/31/18/32"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:17/36/18/37"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:19/19/20/21"><i>no</i></div>
+<div class="flow-line bt br" aria-hidden="true" style="grid-area:6/41/15/43"></div>
+<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:15/4/17/43"></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The stage cards below give the detail and the exit condition for each stage.</p>
+</div>
+<h3 class="h" style="font-size: 20px; font-weight: 600">Stage detail</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 1</div><h3 class="h" style="font-size: 20px; font-weight: 600">Create</h3><ul class="list"><li>Create repositories only from the standard template.</li><li>Name an owner team, not a single person.</li><li>Classify the code: production, internal or public.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> The repository has an owner and a class.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 2</div><h3 class="h" style="font-size: 20px; font-weight: 600">Configure and protect</h3><ul class="list"><li>Protect the main branch and require reviews.</li><li>Enable secret, code and dependency scanning.</li><li>Send the audit log to the SIEM.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> The repository passes the baseline check.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 3</div><h3 class="h" style="font-size: 20px; font-weight: 600">Connect to production</h3><ul class="list"><li>Use short-lived credentials issued to the pipeline.</li><li>Limit which branches and environments may deploy.</li><li>Add a release approval.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> No long-lived deployment secret exists.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 4</div><h3 class="h" style="font-size: 20px; font-weight: 600">Operate and monitor</h3><ul class="list"><li>Fix scan findings within the agreed time.</li><li>Review members, tokens and applications every quarter.</li><li>Update pinned actions and dependencies.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> Findings and access reviews are within target.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 5</div><h3 class="h" style="font-size: 20px; font-weight: 600">Respond and recover</h3><ul class="list"><li>Contain using the levels in section 05.</li><li>Keep the audit log and pipeline run logs as evidence.</li><li>Rotate every secret the pipeline could read and rebuild from a trusted commit.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> Production runs code built from a verified commit.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 6</div><h3 class="h" style="font-size: 20px; font-weight: 600">Archive</h3><ul class="list"><li>Revoke tokens, deploy keys and webhooks.</li><li>Remove deployment credentials in the cloud.</li><li>Archive the repository as read-only.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> The repository can no longer change anything.</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px">
+<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Repository owner</th><th scope="col" style="width: 16%">DevOps platform team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Set the repository and pipeline baseline</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
+<tr><th scope="row">Review and merge code</th><td>Responsible</td><td>Informed</td><td>Consulted</td><td>Informed</td></tr>
+<tr><th scope="row">Fix scan findings</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
+<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
+<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
+<tr><th scope="row">Archive repositories</th><td>Responsible</td><td>Accountable</td><td>Consulted</td><td>Informed</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">A starting point. Anything outside the standard goes through a risk exception with an owner and an expiry date, as described in the Endpoint guide. Where a row has no Accountable team, the Responsible team is also accountable. Adjust the table to your own organisation.</p>
+</div>
+</div>
+</section>
+
+<section id="log-onboarding" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">03 What to collect</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Log onboarding</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Source control and pipeline audit logs are often left out of the SIEM. They are the only place a supply chain attack shows early.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody>
+<tr><th scope="row">Source control audit log</th><td>Member and permission changes, branch protection changes, new tokens, deploy keys, applications and webhooks.</td><td>Account takeover and tampering.</td><td>Must have</td></tr>
+<tr><th scope="row">Git activity</th><td>Clones, pushes, force pushes and repository visibility changes, with identity and address.</td><td>Code theft and unreviewed change.</td><td>Must have</td></tr>
+<tr><th scope="row">Pipeline audit and run log</th><td>Pipeline definition changes, secret access, runner registration, and who started and approved each run.</td><td>Build compromise.</td><td>Must have</td></tr>
+<tr><th scope="row">Secret scanning alerts</th><td>Detected secrets, with repository, commit and whether the push was blocked.</td><td>Leaked credentials.</td><td>Must have</td></tr>
+<tr><th scope="row">Dependency and code scanning alerts</th><td>New critical findings and malicious package detections.</td><td>Vulnerable or poisoned builds.</td><td>Should have</td></tr>
+<tr><th scope="row">Package registry audit log</th><td>Publish, delete and permission events on internal packages.</td><td>Package tampering.</td><td>Should have</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1040px">
+<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody>
+<tr><th scope="row">Source control audit log</th><td>Enable the organisation audit log and its streaming feature.</td><td>Audit log stream or API polling.</td><td>Create and revoke a test token.</td></tr>
+<tr><th scope="row">Git activity</th><td>Include Git events in the audit stream.</td><td>Same stream.</td><td>Clone a test repository and change its visibility.</td></tr>
+<tr><th scope="row">Pipeline audit and run log</th><td>Enable pipeline audit events.</td><td>Same stream or the pipeline API.</td><td>Change a test pipeline file and register a test runner.</td></tr>
+<tr><th scope="row">Secret scanning alerts</th><td>Turn on push protection for all repositories.</td><td>Webhook or API.</td><td>Push a vendor test secret to a test repository.</td></tr>
+<tr><th scope="row">Scanning alerts</th><td>Enable on all repositories with production code.</td><td>Webhook or API.</td><td>Add a known vulnerable test dependency.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Onboarding checklist for each log source</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px 20px">
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 1: Scope</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Name the owner of the source and list what is in scope from the inventory.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 2: Enable</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Turn on the logging the events need, at the organisation level where possible.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 3: Forward</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Send the logs with a connector, a stream or an agent. Keep every clock in sync and send timestamps in UTC.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 4: Parse</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Normalise to the SIEM schema and confirm the key fields arrive.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 5: Validate</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Compare reporting sources with the inventory, record the normal daily volume, and alert when a source goes silent.</p></div>
+<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 6: Hand over</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Set retention, map the source to the use cases it feeds, and have the SOC sign off.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="use-cases" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">04 How to detect failure</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Threat scenarios and SOC use cases</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios that start in the development environment and end in production.</p>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody>
+<tr><th scope="row">Secret committed to a repository</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1552.001</span></td><td>Secret scanning alerts</td><td>A live credential is detected in a commit, especially in a public repository.</td><td>Level 1: revoke the secret</td></tr>
+<tr><th scope="row">Developer account takeover</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1078</span></td><td>Source control audit log, sign-in log</td><td>A sign-in from a new location followed by a new token, deploy key or application.</td><td>Level 1: suspend the account</td></tr>
+<tr><th scope="row">Mass clone of repositories</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1213.003</span></td><td>Git activity</td><td>One identity clones far more repositories than its baseline.</td><td>Level 1: revoke the token</td></tr>
+<tr><th scope="row">Pipeline definition changed to steal secrets</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1677</span></td><td>Pipeline audit log</td><td>A pipeline file changes to print or send secrets, or a new runner is added by an unusual account.</td><td>Level 2: disable the pipeline</td></tr>
+<tr><th scope="row">Branch protection removed or bypassed</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1685</span></td><td>Source control audit log</td><td>Protection is disabled, or a direct push reaches a protected branch.</td><td>Level 1: restore protection</td></tr>
+<tr><th scope="row">Malicious dependency or pipeline action</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1195.001</span></td><td>Dependency scanning, pipeline run log</td><td>A build pulls a new or changed package or action that is flagged or behaves unusually.</td><td>Level 1: block the package</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="containment" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">05 How far to go</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Containment levels</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Stopping a pipeline stops releases. The matrix sets how far the SOC may go before the repository owner is asked.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Export audit and run logs</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Revoke a token, deploy key or leaked secret</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Suspend one user account</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Block one package or pipeline action</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Disable the pipeline for a repository</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr><th scope="row">Lock a repository or the organisation to read-only</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One developer or integration is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Releases stop for a team or for everyone</td></tr>
+</tfoot>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Each level includes every action of the level before it. Containment only stops the threat. Rebuild and restore are recovery, not containment: the team that runs the technology does them, as set out in section 06.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px">
+<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Internal tools and prototypes</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr><th scope="row">Production application repositories</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr><th scope="row">Shared pipelines and infrastructure code</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Example defaults. Agree your own matrix with the owners before an incident, and record who can approve outside office hours.</p>
+</div>
+</div>
+</section>
+
+<section id="playbooks" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">06 What to do next</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Response and recovery playbooks</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">A pipeline incident is a production incident. This playbook assumes that every secret the pipeline could read is exposed until proven otherwise.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">The CI/CD and source code playbook</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #334155; max-width: 760px">The flow follows the waypoints of the <a href="https://dynamicincidentresponse.com">Dynamic Approach to Incident Response (DAIR)</a> by Joshua Wright, published under CC BY 4.0: prepare, detect, verify and triage, the response actions loop, and debrief. The actions inside each step are specific to this topic.</p>
+<div class="flow">
+<div class="flow-top"><div><p class="flow-title">CI/CD and source code response playbook: from alert to case closed</p><p class="flow-sub">Follows the Dynamic Approach to Incident Response (DAIR) by Joshua Wright, CC BY 4.0. Blue boxes with pointed sides are decisions. Every step names the team that does it.</p></div><ul class="flow-key" aria-label="Teams"><li class="tone-amber">Repository owner</li><li class="tone-ink">DevOps platform team</li><li class="tone-teal">SOC</li><li class="tone-slate">All teams</li></ul></div>
+<div class="flow-grid" style="grid-template-rows:10px auto 4px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 18px 10px auto auto 30px auto auto 12px">
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:1/1/11/45"></div>
+<p class="flow-stage" style="grid-area:2/2/3/11">1. Prepare</p>
+<p class="flow-step tone-ink" style="grid-area:5/2/7/6"><b>DevOps platform team</b> <span>Prepare: audit stream, secret inventory, release freeze switch</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-teal" style="grid-area:5/7/7/11"><b>SOC</b> <span>Prepare: use cases, playbooks and contact lists</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-stage" style="grid-area:2/12/3/16">2. Detect</p>
+<p class="flow-step tone-teal" style="grid-area:5/12/7/16"><b>SOC</b> <span>Detect: scan alerts, audit rules and reports from developers</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-stage" style="grid-area:2/17/3/36">3. Verify and triage</p>
+<p class="flow-step tone-teal" style="grid-area:5/17/7/21"><b>SOC</b> <span>Verify: read the commit, the run log and the audit trail</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:5/22/7/26"><b>SOC</b> <span>Real incident?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step flow-off tone-teal flow-side" style="grid-area:8/22/10/26"><b>SOC</b> <span>Close as false positive and tune the use case</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-step tone-teal" style="grid-area:5/27/7/31"><b>SOC</b> <span>Triage: what the code or secret can reach in production</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-teal" style="grid-area:5/32/7/36"><b>SOC</b> <span>Open the case and name the incident lead</span></p>
+<p class="flow-next">Next: 4. Response actions loop</p>
+</div>
+<div class="flow-lane">
+<div class="flow-panel" aria-hidden="true" style="grid-area:12/1/24/45"></div>
+<p class="flow-stage" style="grid-area:13/2/14/36">4. Response actions loop: scope, contain, eradicate and recover, repeated as new evidence appears</p>
+<p class="flow-step tone-teal" style="grid-area:18/2/20/6"><b>SOC</b> <span>Scope: every repository, run and secret the actor touched</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:18/7/20/11"><b>SOC</b> <span>Level pre-approved?</span></p>
+<p class="flow-next flow-side">If no:</p>
+<p class="flow-step tone-amber flow-side" style="grid-area:21/7/23/11"><b>Repository owner</b> <span>Approve the containment level</span></p>
+<p class="flow-next flow-side">Then go to: Contain: revoke secrets, suspend accounts, stop pipelines</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
+<p class="flow-step tone-teal" style="grid-area:18/12/20/16"><b>SOC</b> <span>Contain: revoke secrets, suspend accounts, stop pipelines</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:18/17/20/21"><b>DevOps platform team</b> <span>Eradicate: remove bad commits, runners, keys and packages</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-ink" style="grid-area:18/22/20/26"><b>DevOps platform team</b> <span>Eradicate: fix the pipeline rights and repository settings</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step tone-amber" style="grid-area:18/27/20/31"><b>Repository owner</b> <span>Recover: rotate secrets, rebuild from a verified commit</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-ask" style="grid-area:18/32/20/36"><b>SOC</b> <span>New evidence?</span></p>
+<p class="flow-next">If yes, go back to: Scope: every repository, run and secret the actor touched</p>
+<p class="flow-next"><span aria-hidden="true">↓</span> If no</p>
+<p class="flow-stage" style="grid-area:13/37/14/41">5. Debrief</p>
+<p class="flow-step tone-slate" style="grid-area:18/37/20/41"><b>All teams</b> <span>Debrief: lessons learned and improvement</span></p>
+<p class="flow-next"><span aria-hidden="true">↓</span></p>
+<p class="flow-step flow-end" style="grid-area:21/37/23/41"><span>Case closed</span></p>
+</div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/6/6/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/11/6/12"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/16/6/17"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/21/6/22"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/26/6/27"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/31/6/32"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/24/8/26"><i>no</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/6/19/7"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/11/19/12"><i>yes</i></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/16/19/17"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/21/19/22"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/26/19/27"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/31/19/32"></div>
+<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/36/19/37"><i>no</i></div>
+<div class="flow-line bt br" aria-hidden="true" style="grid-area:6/36/15/43"></div>
+<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:15/3/18/43"></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:20/9/21/11"><i>no</i></div>
+<div class="flow-line br bb up-right" aria-hidden="true" style="grid-area:20/11/22/14"></div>
+<div class="flow-line bl bt br down-left at-right" aria-hidden="true" style="grid-area:16/5/18/34"><i>yes</i></div>
+<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:20/39/21/41"></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Closing false positives, approval before containment and the new evidence check are Bluecraft additions to DAIR.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1136px">
+<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody>
+<tr><th scope="row">Secret committed</th><td>Check that the secret is live and what it grants.</td><td>Review use of the secret since the commit, and who could read the repository.</td><td>Revoke the secret at once. Do not rely on deleting the commit.</td><td>Remove it from history where possible. The repository owner moves it to the secret manager.</td><td>Issue a new secret through the pipeline and confirm the service works.</td></tr>
+<tr><th scope="row">Developer account takeover</th><td>Contact the developer by a second channel.</td><td>List tokens, keys, commits and clones made by the account.</td><td>Suspend the account and revoke its tokens and keys.</td><td>Revert unreviewed commits. Reset credentials and sign-in methods.</td><td>Review every repository the account could write to.</td></tr>
+<tr><th scope="row">Mass clone</th><td>Ask the user and their manager whether it is expected.</td><td>List the repositories and any secrets inside them.</td><td>Revoke the token and suspend the account if needed.</td><td>Rotate secrets found in the cloned code. Involve HR and legal for an insider case.</td><td>Tighten default repository visibility.</td></tr>
+<tr><th scope="row">Pipeline changed to steal secrets</th><td>Review the change and the run output.</td><td>List secrets available to that pipeline and all runs since the change.</td><td>Disable the pipeline and revoke its credentials.</td><td>Revert the change and remove rogue runners. The platform team limits who can edit pipeline files.</td><td>Rotate every exposed secret and rebuild recent releases.</td></tr>
+<tr><th scope="row">Branch protection removed</th><td>Check the audit log for who changed it and whether a change exists.</td><td>List commits that reached the branch while it was unprotected.</td><td>Restore protection and suspend the actor if unexplained.</td><td>Review or revert the commits.</td><td>Enforce protection from an organisation rule that owners cannot switch off alone.</td></tr>
+<tr><th scope="row">Malicious dependency or action</th><td>Confirm with the advisory or a second scanner.</td><td>Find every repository and build that used it.</td><td>Block the package or action in the proxy.</td><td>The repository owner pins a clean version and rebuilds.</td><td>Rotate secrets exposed to affected builds and redeploy.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">One row for every scenario in section 04. Detect is the use case in section 04, and every scenario ends with a debrief. Containment levels are defined in section 05.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody>
+<tr><th scope="row">Repository</th><td>Revert to the last reviewed commit and reapply protection.</td><td>4 hours</td><td>A second person verifies the history.</td></tr>
+<tr><th scope="row">Pipeline and runners</th><td>Recreate runners from a clean image and restore pipeline files from a verified commit.</td><td>8 hours</td><td>A test run passes with new credentials.</td></tr>
+<tr><th scope="row">Secrets</th><td>Rotate every secret the pipeline could read.</td><td>4 hours</td><td>Old secrets fail everywhere.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The target times are recommended starting values, counted from the decision to recover. Shorten them for services the business cannot be without, and follow your notification duties to customers and regulators.</p>
+</div>
+</div>
+</section>
+
+<section id="validation" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">07 How to prove it works</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Validation and testing</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">These tests prove that nobody can change production alone and unseen.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1040px">
+<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody>
+<tr><th scope="row">Branch protection test</th><td>Unreviewed code cannot merge.</td><td>Try a direct push and a self-approved merge on a test repository.</td><td>Every quarter</td><td>Security engineering</td></tr>
+<tr><th scope="row">Secret push test</th><td>Secrets are blocked.</td><td>Push a vendor test secret.</td><td>Every quarter</td><td>Security engineering</td></tr>
+<tr><th scope="row">Pipeline rights review</th><td>Pipelines have least rights.</td><td>List pipeline credentials and what they can do in production.</td><td>Every quarter</td><td>DevOps platform team</td></tr>
+<tr><th scope="row">Access review</th><td>Only current staff have access.</td><td>Review members, outside collaborators, tokens and applications.</td><td>Every quarter</td><td>Repository owner</td></tr>
+<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Disable protection on a test repository, clone many test repositories and edit a test pipeline.</td><td>Every quarter</td><td>SOC</td></tr>
+<tr><th scope="row">Rotation drill</th><td>Secrets can be rotated fast.</td><td>Rotate all secrets for one pipeline and time it.</td><td>Twice a year</td><td>DevOps platform team</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The frequencies are a starting point. A failed test becomes a finding with an owner, a fix date and a retest.</p>
+</div>
+</div>
+</section>
+
+<section id="metrics" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<div class="mono" style="color: #1D4ED8">08 How to measure it</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Metrics</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Numbers that show whether the path to production is controlled.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 1040px">
+<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody>
+<tr><th scope="row">Coverage</th><td>Repositories with branch protection</td><td>Protected production repositories divided by all production repositories.</td><td>98% or more</td><td>Where one person can change production.</td></tr>
+<tr><th scope="row">Coverage</th><td>Repositories with scanning on</td><td>Repositories with secret, code and dependency scanning, divided by all.</td><td>98% or more</td><td>Blind spots.</td></tr>
+<tr><th scope="row">Coverage</th><td>Audit log in the SIEM</td><td>Organisations streaming audit logs, divided by all organisations.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Open secret findings</td><td>Count of secret alerts older than 7 days.</td><td>0 without an approved exception</td><td>Live credentials in code.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Long-lived pipeline credentials</td><td>Count of static keys used by pipelines.</td><td>0 without an approved exception</td><td>Standing risk.</td></tr>
+<tr><th scope="row">Hygiene</th><td>Critical dependency findings past due</td><td>Count older than 7 days.</td><td>0 without an approved exception</td><td>Vulnerable builds.</td></tr>
+<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
+<tr><th scope="row">Response</th><td>Time to revoke a leaked secret</td><td>Median time from alert to revocation.</td><td>Under 1 hour</td><td>Speed of response.</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The targets are recommended starting values. None is set at 100 percent, because no inventory or control is ever perfect. What matters is that the gap is known: everything outside the target has an owner and a risk exception with an expiry date. Report the trend, not only the latest number.</p>
+</div>
+</div>
+</section>
+
+<section class="sheet" style="background-color: #0B1B33; color: #FFFFFF; padding: 64px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 420px; min-width: 0"><div class="mono" style="color: #7FB0FF">Next guide sheets</div><p class="h" style="font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; font-weight: 600; margin-top: 12px">Every topic follows the same eight-part structure.</p></div>
+<a href="index.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #FFFFFF; color: #0B1B33; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 4px">Back to all topics</a>
+</div>
+</section>
+
+<footer style="background: #071326; color: #C7D2E5">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px">
+<span>Bluecraft Security, bluecraftsec.com</span>
+<span>References: <a href="https://attack.mitre.org/" style="color: #C7D2E5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" style="color: #C7D2E5">DAIR</a>. Checked 26 December 2026.</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

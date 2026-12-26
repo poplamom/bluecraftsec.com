@@ -1,0 +1,43 @@
+name: uptime
+
+# Is https://bluecraftsec.com up, with its pages, security headers and 404?
+# A failed run is the alert. The first thing to try is reverting the last merge.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  uptime:
+    name: uptime
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Smoke test on production (3 tries)
+        run: |
+          check() {
+            local rc=0 to
+            scripts/smoke.sh https://bluecraftsec.com || rc=1
+            to="$(curl -s --max-time 20 -o /dev/null -w '%{redirect_url}' http://bluecraftsec.com/ || true)"
+            [[ "$to" == https://bluecraftsec.com/ ]] || { echo "FAIL http: redirects to '${to}', want https"; rc=1; }
+            to="$(curl -sL --max-time 20 -o /dev/null -w '%{http_code}' https://www.bluecraftsec.com/ || true)"
+            [[ "$to" == 200 ]] || { echo "FAIL www: status ${to}, want 200"; rc=1; }
+            return "$rc"
+          }
+          for try in 1 2 3; do
+            echo "Try $try"
+            if check; then exit 0; fi
+            if [ "$try" -lt 3 ]; then sleep 60; fi
+          done
+          echo "::error::https://bluecraftsec.com failed 3 checks in a row."
+          exit 1

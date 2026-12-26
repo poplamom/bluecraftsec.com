@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluecraft Security | Field guides for cyber resilience</title>
+<meta name="description" content="Free, practical field guides for security teams: twenty topics from endpoint to third party, each with controls, owners, logs, detections, containment and recovery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#F1F5F9;background:#0A1322}
+a{color:#7FB0FF}a:hover{color:#FFFFFF}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.mono{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:0}
+.h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
+.sheet{background-image:radial-gradient(900px 420px at 85% 0%,rgba(127,176,255,.10),transparent 70%)}
+</style>
+</head>
+<body>
+<div style="background: #0A1322">
+
+<header style="background: #101B2E">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" stroke="#7FB0FF" stroke-width="1.5"></rect><path d="M14 6v16M6 14h16" stroke="#7FB0FF" stroke-width="1.5"></path><circle cx="14" cy="14" r="4.5" fill="#0B1B33" stroke="#FFFFFF" stroke-width="1.5"></circle></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">bluecraft<span style="color: #7FB0FF">sec</span></span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 15px">
+<a href="#topics" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Topics</a>
+<a href="#structure" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Guide structure</a>
+<a href="#vision" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Vision</a>
+<a href="#audience" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Who it is for</a>
+</nav>
+</div>
+</header>
+
+<section class="sheet" style="background-color: #0A1322; color: #FFFFFF">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 72px; padding-bottom: 88px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid #22304A; border-radius: 999px; font-size: 14px; color: #C7D2E5"><span style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #7FB0FF"></span>Free for the community</div>
+<h1 class="h" style="font-size: clamp(40px, 5.4vw, 64px); line-height: 1.05; font-weight: 600">Field guides for cyber resilience</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.35; color: #A9B6CC">Best practice that security teams can put into operation</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C7D2E5; max-width: 560px">Practical guides for the people who run security every day. Each topic covers what good looks like, who owns it, what to log, how to detect an attack, how far to contain it and how to recover.</p>
+<div style="display: inline-flex; align-items: center; gap: 14px; padding: 8px 22px 8px 8px; border: 1px solid #22304A; border-radius: 999px; background: #101B2E; color: #FFFFFF; text-decoration: none">
+<span style="flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #22304A; font-weight: 600; font-size: 16px">PY</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #A9B6CC">Author</span><span style="font-size: 16px; font-weight: 600">Pongsak Yodjai</span><span style="font-size: 14px; color: #A9B6CC">Cybersecurity practitioner, Bangkok</span></span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #C7D2E5">
+<li style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #7FB0FF"></span><span>Twenty topics, from endpoint to third party</span></li>
+<li style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #7FB0FF"></span><span>One structure of eight parts in every guide</span></li>
+<li style="display: flex; align-items: center; gap: 12px"><span style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #7FB0FF"></span><span>Built on MITRE ATT&amp;CK, CIS Benchmarks and DAIR</span></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px">
+<a href="#topics" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 999px; background: #FFFFFF; color: #0B1B33">Read the guides</a>
+<a href="endpoint.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 999px; border: 1px solid #22304A; background: #101B2E; color: #FFFFFF">Start with Endpoint</a>
+<a href="#structure" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 999px; border: 1px solid #22304A; background: #101B2E; color: #FFFFFF">Guide structure</a>
+</div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; background: #101B2E; border: 1px solid #22304A; border-radius: 16px">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #22304A; color: #7FB0FF"><span>Guide sheet 01</span><span>Endpoint</span></div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #23406B"><span class="mono" style="color: #7FB0FF; padding-top: 3px">01</span><div><div style="font-weight: 600; font-size: 16px">Best practice</div><div style="font-size: 14px; color: #C7D2E5; margin-top: 2px">Baseline controls in priority order</div></div></div>
+<div style="display: flex; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #23406B"><span class="mono" style="color: #7FB0FF; padding-top: 3px">02</span><div><div style="font-weight: 600; font-size: 16px">Operating model</div><div style="font-size: 14px; color: #C7D2E5; margin-top: 2px">Who does what at each lifecycle stage</div></div></div>
+<div style="display: flex; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #23406B"><span class="mono" style="color: #7FB0FF; padding-top: 3px">03</span><div><div style="font-weight: 600; font-size: 16px">Log onboarding</div><div style="font-size: 14px; color: #C7D2E5; margin-top: 2px">Log sources and events to collect</div></div></div>
+<div style="display: flex; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #23406B"><span class="mono" style="color: #7FB0FF; padding-top: 3px">04</span><div><div style="font-weight: 600; font-size: 16px">Threat scenarios and use cases</div><div style="font-size: 14px; color: #C7D2E5; margin-top: 2px">Attacks mapped to detections a SOC can build</div></div></div>
+<div style="display: flex; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #23406B"><span class="mono" style="color: #7FB0FF; padding-top: 3px">05</span><div><div style="font-weight: 600; font-size: 16px">Containment levels</div><div style="font-size: 14px; color: #C7D2E5; margin-top: 2px">Graded response actions with approvals</div></div></div>
+<div style="display: flex; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #23406B"><span class="mono" style="color: #7FB0FF; padding-top: 3px">06</span><div><div style="font-weight: 600; font-size: 16px">Response and recovery playbooks</div><div style="font-size: 14px; color: #C7D2E5; margin-top: 2px">Steps from alert to back in service</div></div></div>
+<div style="display: flex; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #23406B"><span class="mono" style="color: #7FB0FF; padding-top: 3px">07</span><div><div style="font-weight: 600; font-size: 16px">Validation and testing</div><div style="font-size: 14px; color: #C7D2E5; margin-top: 2px">Proof that controls and detections work</div></div></div>
+<div style="display: flex; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #22304A"><span class="mono" style="color: #7FB0FF; padding-top: 3px">08</span><div><div style="font-weight: 600; font-size: 16px">Metrics</div><div style="font-size: 14px; color: #C7D2E5; margin-top: 2px">What to measure and who sees it</div></div></div>
+</div>
+<div style="padding: 16px 20px 20px">
+<div class="mono" style="color: #7FB0FF; margin-bottom: 10px">Lifecycle covered</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 6px">
+<div class="mono" style="font-size: 12px; padding: 8px 6px; text-align: center; border: 1px solid #22304A; border-radius: 999px; color: #FFFFFF">Procure</div>
+<div class="mono" style="font-size: 12px; padding: 8px 6px; text-align: center; border: 1px solid #22304A; border-radius: 999px; color: #FFFFFF">Build</div>
+<div class="mono" style="font-size: 12px; padding: 8px 6px; text-align: center; border: 1px solid #22304A; border-radius: 999px; color: #FFFFFF">Deploy</div>
+<div class="mono" style="font-size: 12px; padding: 8px 6px; text-align: center; border: 1px solid #22304A; border-radius: 999px; color: #FFFFFF">Operate</div>
+<div class="mono" style="font-size: 12px; padding: 8px 6px; text-align: center; border: 1px solid #22304A; border-radius: 999px; color: #FFFFFF">Respond</div>
+<div class="mono" style="font-size: 12px; padding: 8px 6px; text-align: center; border: 1px solid #22304A; border-radius: 999px; color: #FFFFFF">Retire</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="vision" style="padding: 96px 0; border-bottom: 1px solid #22304A">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 920px">
+<div class="mono" style="color: #7FB0FF">Our vision</div>
+<h2 class="h" style="font-size: clamp(28px, 3.4vw, 42px); line-height: 1.18; font-weight: 600">We do this for cyber resilience: organisations that can withstand an attack, contain it quickly and keep operating.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #A9B6CC; max-width: 760px">Resilience is built by practitioners. Each of them should be able to open one page and know what good looks like, who owns it, how to detect when it fails, and how far to go to contain it.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px">
+<div style="border-top: 1px solid #22304A; padding-top: 20px"><h3 class="h" style="font-size: 20px; font-weight: 600">Practical before theoretical</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #A9B6CC">Every recommendation is written as something you can configure, assign to an owner, or measure.</p></div>
+<div style="border-top: 1px solid #22304A; padding-top: 20px"><h3 class="h" style="font-size: 20px; font-weight: 600">Vendor neutral</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #A9B6CC">Guides describe the control and the outcome, so you can map them to the tools you already own.</p></div>
+<div style="border-top: 1px solid #22304A; padding-top: 20px"><h3 class="h" style="font-size: 20px; font-weight: 600">Built for the whole lifecycle</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #A9B6CC">Security starts before a device or service is bought and ends only after it has been retired.</p></div>
+</div>
+</div>
+</section>
+
+<section id="structure" style="padding: 96px 0; background: #101B2E; border-bottom: 1px solid #22304A">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<div class="mono" style="color: #7FB0FF">Guide structure</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">One structure for every topic</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #A9B6CC">Whether you are reading about endpoints or Kubernetes, the guide answers the same eight questions in the same order.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 0; border: 1px solid #22304A">
+<div style="padding: 28px; border-right: 1px solid #22304A; border-bottom: 1px solid #22304A; margin: 0 -1px -1px 0"><div class="mono" style="color: #7FB0FF">01 What good looks like</div><h3 class="h" style="font-size: 21px; font-weight: 600; margin-top: 14px">Best practice</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">The baseline controls for the technology, in priority order, with the reason behind each one.</p></div>
+<div style="padding: 28px; border-right: 1px solid #22304A; border-bottom: 1px solid #22304A; margin: 0 -1px -1px 0"><div class="mono" style="color: #7FB0FF">02 Who owns it</div><h3 class="h" style="font-size: 21px; font-weight: 600; margin-top: 14px">Operating model</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">Who does what at each stage, from procurement through daily operation to decommissioning.</p></div>
+<div style="padding: 28px; border-right: 1px solid #22304A; border-bottom: 1px solid #22304A; margin: 0 -1px -1px 0"><div class="mono" style="color: #7FB0FF">03 What to collect</div><h3 class="h" style="font-size: 21px; font-weight: 600; margin-top: 14px">Log onboarding</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">The log sources and events to send to the SIEM, in priority order, with a checklist to prove each one.</p></div>
+<div style="padding: 28px; border-right: 1px solid #22304A; border-bottom: 1px solid #22304A; margin: 0 -1px -1px 0"><div class="mono" style="color: #7FB0FF">04 How to detect failure</div><h3 class="h" style="font-size: 21px; font-weight: 600; margin-top: 14px">Threat scenarios and use cases</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">Realistic attack scenarios mapped to the log sources and detection logic a SOC can turn into use cases.</p></div>
+<div style="padding: 28px; border-right: 1px solid #22304A; border-bottom: 1px solid #22304A; margin: 0 -1px -1px 0"><div class="mono" style="color: #7FB0FF">05 How far to go</div><h3 class="h" style="font-size: 21px; font-weight: 600; margin-top: 14px">Containment levels</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">A graded set of response actions, with the business impact and the approval needed for each level.</p></div>
+<div style="padding: 28px; border-right: 1px solid #22304A; border-bottom: 1px solid #22304A; margin: 0 -1px -1px 0"><div class="mono" style="color: #7FB0FF">06 What to do next</div><h3 class="h" style="font-size: 21px; font-weight: 600; margin-top: 14px">Response and recovery playbooks</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">The steps from alert to back in service for each threat scenario, with recovery by asset class.</p></div>
+<div style="padding: 28px; border-right: 1px solid #22304A; border-bottom: 1px solid #22304A; margin: 0 -1px -1px 0"><div class="mono" style="color: #7FB0FF">07 How to prove it works</div><h3 class="h" style="font-size: 21px; font-weight: 600; margin-top: 14px">Validation and testing</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">A test plan for the baseline, the logs, the detections, the containment and the recovery.</p></div>
+<div style="padding: 28px; border-right: 1px solid #22304A; border-bottom: 1px solid #22304A; margin: 0 -1px -1px 0"><div class="mono" style="color: #7FB0FF">08 How to measure it</div><h3 class="h" style="font-size: 21px; font-weight: 600; margin-top: 14px">Metrics</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">A small set of metrics with formulas, and who should see them.</p></div>
+</div>
+</div>
+</section>
+
+<section id="topics" style="padding: 96px 0; border-bottom: 1px solid #22304A">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<div class="mono" style="color: #7FB0FF">Topics</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Twenty topics in five groups, one structure.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<a href="endpoint.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">01 / People and devices</span><span class="h" style="font-size: 24px; font-weight: 600">Endpoint</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Laptops, desktops and servers, from procurement to secure disposal.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="mobile.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">02 / People and devices</span><span class="h" style="font-size: 24px; font-weight: 600">Mobile</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Phones and tablets, company owned or personal, that reach company data.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="identity.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">03 / People and devices</span><span class="h" style="font-size: 24px; font-weight: 600">Identity</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Accounts for people, administrators and machines, from joiner to leaver.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="email.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">04 / People and devices</span><span class="h" style="font-size: 24px; font-weight: 600">Email</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Domains, filtering, mailboxes and the people who read the mail.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="network.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">05 / Network</span><span class="h" style="font-size: 24px; font-weight: 600">Network</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Segmentation, network devices, DNS and remote access.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="firewall.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">06 / Network</span><span class="h" style="font-size: 24px; font-weight: 600">Firewall</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Rule lifecycle, change control, threat prevention and web application firewalls.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="private-cloud.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">07 / Platforms</span><span class="h" style="font-size: 24px; font-weight: 600">Private cloud</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Hypervisors, the management plane and the virtual machines you host yourself.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="cloud.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">08 / Platforms</span><span class="h" style="font-size: 24px; font-weight: 600">Cloud</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Public cloud accounts, identities, workloads and storage.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="kubernetes.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">09 / Platforms</span><span class="h" style="font-size: 24px; font-weight: 600">Kubernetes</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Clusters, access, admission policy and workload isolation.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="container.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">10 / Platforms</span><span class="h" style="font-size: 24px; font-weight: 600">Container</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Images, registries and the supply chain behind them.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="ot-iot.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">11 / Platforms</span><span class="h" style="font-size: 24px; font-weight: 600">OT and IoT</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Industrial control systems and connected devices that cannot run an agent.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="application-api.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">12 / Applications and data</span><span class="h" style="font-size: 24px; font-weight: 600">Application and API</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">The applications and APIs you build, from design to switch-off.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="cicd.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">13 / Applications and data</span><span class="h" style="font-size: 24px; font-weight: 600">CI/CD and source code</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Repositories, pipelines and the secrets they hold.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="database.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">14 / Applications and data</span><span class="h" style="font-size: 24px; font-weight: 600">Database</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Access, encryption, auditing and recovery for data stores.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="data-security.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">15 / Applications and data</span><span class="h" style="font-size: 24px; font-weight: 600">Data security</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Classification, discovery, encryption and leakage prevention.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="saas.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">16 / Applications and data</span><span class="h" style="font-size: 24px; font-weight: 600">SaaS</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Tenant configuration, integrations and data sharing in business applications.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="ai-llm.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">17 / Applications and data</span><span class="h" style="font-size: 24px; font-weight: 600">AI and LLM</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Assistants and agents built on language models.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="vulnerability.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">18 / Resilience and assurance</span><span class="h" style="font-size: 24px; font-weight: 600">Vulnerability and exposure</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Finding and fixing weaknesses before an attacker uses them.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="backup.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">19 / Resilience and assurance</span><span class="h" style="font-size: 24px; font-weight: 600">Backup and recovery</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Backups that survive an attack and restores that are proven.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+<a href="third-party.html" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #101B2E; border: 1px solid #22304A; color: #FFFFFF; text-decoration: none; border-radius: 16px; min-height: 180px; box-sizing: border-box"><span class="mono" style="color: #7FB0FF">20 / Resilience and assurance</span><span class="h" style="font-size: 24px; font-weight: 600">Third party</span><span style="font-size: 15px; line-height: 1.55; color: #C7D2E5">Suppliers, their access and the data they hold.</span><span style="margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: underline">Open the guide</span></a>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9B6CC">More topics will be added over time. To suggest one, write to <a href="mailto:poplamom@gmail.com" style="color: #7FB0FF; text-decoration: underline">poplamom@gmail.com</a>.</p>
+</div>
+</section>
+
+<section id="audience" style="padding: 96px 0; background: #101B2E">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="mono" style="color: #7FB0FF">Who it is for</div>
+<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Written for the people who do the work</h2>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px 40px">
+<div><h3 class="h" style="font-size: 18px; font-weight: 600">SOC analysts and detection engineers</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">Take threat scenarios and turn them into use cases with clear log sources and response steps.</p></div>
+<div><h3 class="h" style="font-size: 18px; font-weight: 600">Security engineers and architects</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">Use the baseline controls as a build standard and a review checklist.</p></div>
+<div><h3 class="h" style="font-size: 18px; font-weight: 600">IT operations and platform owners</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">See exactly which security tasks sit with you at each lifecycle stage.</p></div>
+<div><h3 class="h" style="font-size: 18px; font-weight: 600">Security leaders</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #A9B6CC">Agree containment levels and approvals with the business before an incident forces the decision.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sheet" style="background-color: #0A1322; color: #FFFFFF; padding: 80px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 420px; min-width: 0"><h2 class="h" style="font-size: clamp(26px, 3vw, 36px); line-height: 1.15; font-weight: 600">Start with the first guide</h2><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #C7D2E5">Endpoint security, from procurement to decommissioning.</p></div>
+<a href="endpoint.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #FFFFFF; color: #0B1B33; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 999px">Read the Endpoint guide</a>
+</div>
+</section>
+
+<footer style="background: #0A1322; color: #C7D2E5">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px">
+<span style="max-width: 640px">Bluecraft Security, bluecraftsec.com. Written by <span style="color: #FFFFFF">Pongsak Yodjai</span>. The guides are the author's own work and views. They do not represent any employer or client.</span>
+<span>Best practice for cyber resilience</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
