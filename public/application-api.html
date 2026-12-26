@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -178,15 +179,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Product owner</th><th scope="col" style="width: 16%">Development team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Own the application risk</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Threat model and secure design</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Fix vulnerabilities</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Retire the application</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Product owner</th><th role="columnheader" scope="col" style="width: 16%">Development team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Own the application risk</th><td role="cell" data-label="Product owner">Responsible</td><td role="cell" data-label="Development team">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Threat model and secure design</th><td role="cell" data-label="Product owner">Accountable</td><td role="cell" data-label="Development team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Fix vulnerabilities</th><td role="cell" data-label="Product owner">Accountable</td><td role="cell" data-label="Development team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Product owner">Informed</td><td role="cell" data-label="Development team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Product owner">Consulted</td><td role="cell" data-label="Development team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Retire the application</th><td role="cell" data-label="Product owner">Accountable</td><td role="cell" data-label="Development team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -205,15 +206,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Application security events</th><td>Sign-in results, access denied, privilege and profile changes, and high-value actions, with user and object.</td><td>Account abuse and broken access control.</td><td>Must have</td></tr>
-<tr><th scope="row">API gateway log</th><td>Caller identity, endpoint, method, response code, size and latency.</td><td>Abuse, scraping and unknown APIs.</td><td>Must have</td></tr>
-<tr><th scope="row">Web application firewall log</th><td>Blocked and detected requests with the rule and payload.</td><td>Injection and exploit attempts.</td><td>Must have</td></tr>
-<tr><th scope="row">Web server or load balancer access log</th><td>Every request with client address and user agent.</td><td>Investigation and timeline.</td><td>Should have</td></tr>
-<tr><th scope="row">Runtime errors and exceptions</th><td>Unhandled errors, deserialisation and template errors.</td><td>Early signs of exploitation.</td><td>Should have</td></tr>
-<tr><th scope="row">Bot and fraud signals</th><td>Bot scores, device fingerprints and velocity alerts.</td><td>Credential stuffing and automated abuse.</td><td>Conditional</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Application security events</th><td role="cell" data-label="What to collect">Sign-in results, access denied, privilege and profile changes, and high-value actions, with user and object.</td><td role="cell" data-label="What it supports">Account abuse and broken access control.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">API gateway log</th><td role="cell" data-label="What to collect">Caller identity, endpoint, method, response code, size and latency.</td><td role="cell" data-label="What it supports">Abuse, scraping and unknown APIs.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Web application firewall log</th><td role="cell" data-label="What to collect">Blocked and detected requests with the rule and payload.</td><td role="cell" data-label="What it supports">Injection and exploit attempts.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Web server or load balancer access log</th><td role="cell" data-label="What to collect">Every request with client address and user agent.</td><td role="cell" data-label="What it supports">Investigation and timeline.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Runtime errors and exceptions</th><td role="cell" data-label="What to collect">Unhandled errors, deserialisation and template errors.</td><td role="cell" data-label="What it supports">Early signs of exploitation.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Bot and fraud signals</th><td role="cell" data-label="What to collect">Bot scores, device fingerprints and velocity alerts.</td><td role="cell" data-label="What it supports">Credential stuffing and automated abuse.</td><td role="cell" data-label="Priority">Conditional</td></tr>
 </tbody>
 </table>
 </div>
@@ -221,14 +222,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Application security events</th><td>Add a logging standard to the definition of done: which events, which fields, no secrets or personal data in the log.</td><td>Structured logs to the platform log agent.</td><td>Fail a sign-in and request a forbidden object in a test account.</td></tr>
-<tr><th scope="row">API gateway log</th><td>Enable access logging with caller identity on all stages.</td><td>Cloud connector or log agent.</td><td>Call a test endpoint with and without a token.</td></tr>
-<tr><th scope="row">Web application firewall log</th><td>Log blocked and counted requests.</td><td>Cloud connector or syslog.</td><td>Send a harmless injection test string.</td></tr>
-<tr><th scope="row">Access log</th><td>Enable with the real client address preserved.</td><td>Log agent, filtered for cost.</td><td>Find a known test request.</td></tr>
-<tr><th scope="row">Runtime errors</th><td>Send error events from the monitoring tool.</td><td>Webhook or connector.</td><td>Trigger a handled test exception.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Application security events</th><td role="cell" data-label="1. Turn it on">Add a logging standard to the definition of done: which events, which fields, no secrets or personal data in the log.</td><td role="cell" data-label="2. Send it to the SIEM">Structured logs to the platform log agent.</td><td role="cell" data-label="3. Prove it works">Fail a sign-in and request a forbidden object in a test account.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">API gateway log</th><td role="cell" data-label="1. Turn it on">Enable access logging with caller identity on all stages.</td><td role="cell" data-label="2. Send it to the SIEM">Cloud connector or log agent.</td><td role="cell" data-label="3. Prove it works">Call a test endpoint with and without a token.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Web application firewall log</th><td role="cell" data-label="1. Turn it on">Log blocked and counted requests.</td><td role="cell" data-label="2. Send it to the SIEM">Cloud connector or syslog.</td><td role="cell" data-label="3. Prove it works">Send a harmless injection test string.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Access log</th><td role="cell" data-label="1. Turn it on">Enable with the real client address preserved.</td><td role="cell" data-label="2. Send it to the SIEM">Log agent, filtered for cost.</td><td role="cell" data-label="3. Prove it works">Find a known test request.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Runtime errors</th><td role="cell" data-label="1. Turn it on">Send error events from the monitoring tool.</td><td role="cell" data-label="2. Send it to the SIEM">Webhook or connector.</td><td role="cell" data-label="3. Prove it works">Trigger a handled test exception.</td></tr>
 </tbody>
 </table>
 </div>
@@ -255,15 +256,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios that map to the most common application attacks. OWASP Top 10 and OWASP API Security Top 10 give more detail.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Injection or exploit of a known flaw</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1190</span></td><td>Web application firewall log, runtime errors</td><td>A burst of attack signatures on one endpoint followed by server errors or a success response.</td><td>Level 1: block the source</td></tr>
-<tr><th scope="row">Broken object-level authorisation</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1190, T1213</span></td><td>Application security events, gateway log</td><td>One caller requests many object identifiers in sequence, with many denials or many successes.</td><td>Level 1: suspend the caller</td></tr>
-<tr><th scope="row">Credential stuffing</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1110.004</span></td><td>Application security events, bot signals</td><td>High sign-in failure rate across many accounts from many addresses.</td><td>Level 1: challenge or block</td></tr>
-<tr><th scope="row">Stolen API key or token</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1078, T1528</span></td><td>Gateway log</td><td>A key is used from a new network or makes calls it never made before.</td><td>Level 1: revoke the key</td></tr>
-<tr><th scope="row">Web shell or new server-side file</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1505.003</span></td><td>Access log, host logs</td><td>Requests to a file that is not part of the release, or the web process starts a shell.</td><td>Level 2: take the instance out</td></tr>
-<tr><th scope="row">Scraping or abuse of a business function</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1213</span></td><td>Gateway log</td><td>One client calls a costly or sensitive function far above the normal rate.</td><td>Level 1: rate limit</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Injection or exploit of a known flaw</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1190</span></td><td role="cell" data-label="Log sources">Web application firewall log, runtime errors</td><td role="cell" data-label="Use case logic">A burst of attack signatures on one endpoint followed by server errors or a success response.</td><td role="cell" data-label="First containment">Level 1: block the source</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Broken object-level authorisation</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1190, T1213</span></td><td role="cell" data-label="Log sources">Application security events, gateway log</td><td role="cell" data-label="Use case logic">One caller requests many object identifiers in sequence, with many denials or many successes.</td><td role="cell" data-label="First containment">Level 1: suspend the caller</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Credential stuffing</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1110.004</span></td><td role="cell" data-label="Log sources">Application security events, bot signals</td><td role="cell" data-label="Use case logic">High sign-in failure rate across many accounts from many addresses.</td><td role="cell" data-label="First containment">Level 1: challenge or block</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen API key or token</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1078, T1528</span></td><td role="cell" data-label="Log sources">Gateway log</td><td role="cell" data-label="Use case logic">A key is used from a new network or makes calls it never made before.</td><td role="cell" data-label="First containment">Level 1: revoke the key</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Web shell or new server-side file</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1505.003</span></td><td role="cell" data-label="Log sources">Access log, host logs</td><td role="cell" data-label="Use case logic">Requests to a file that is not part of the release, or the web process starts a shell.</td><td role="cell" data-label="First containment">Level 2: take the instance out</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Scraping or abuse of a business function</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1213</span></td><td role="cell" data-label="Log sources">Gateway log</td><td role="cell" data-label="Use case logic">One client calls a costly or sensitive function far above the normal rate.</td><td role="cell" data-label="First containment">Level 1: rate limit</td></tr>
 </tbody>
 </table>
 </div>
@@ -280,18 +281,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Raise logging on an endpoint</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block or challenge a source address or client</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke an API key, token or user session</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Apply a virtual patch at the web application firewall</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable one endpoint or feature with a feature flag</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Take an instance or the whole application offline</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Raise logging on an endpoint</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block or challenge a source address or client</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke an API key, token or user session</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Apply a virtual patch at the web application firewall</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable one endpoint or feature with a feature flag</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Take an instance or the whole application offline</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One caller or attack pattern is blocked</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">A feature or the application is unavailable</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One caller or attack pattern is blocked</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">A feature or the application is unavailable</td></tr>
 </tfoot>
 </table>
 </div>
@@ -300,12 +301,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Internal applications</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Customer-facing applications</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Payment and core business applications</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Internal applications</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Customer-facing applications</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Payment and core business applications</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -402,15 +403,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Injection or exploit</th><td>Check whether any request succeeded.</td><td>Review database and server activity from the same time.</td><td>Block the source and add a virtual patch.</td><td>The development team fixes the code and adds a test.</td><td>Redeploy, rotate secrets the application held, and verify the data.</td></tr>
-<tr><th scope="row">Broken authorisation</th><td>Reproduce with two test accounts.</td><td>Count the objects and users exposed.</td><td>Suspend the caller and disable the endpoint if needed.</td><td>The development team adds the server-side check.</td><td>Follow your notification duties and retest.</td></tr>
-<tr><th scope="row">Credential stuffing</th><td>Confirm the pattern and the success rate.</td><td>List accounts with a successful sign-in in the attack.</td><td>Challenge or block the traffic and reset those accounts.</td><td>Add bot protection and multi-factor authentication.</td><td>Tell affected users.</td></tr>
-<tr><th scope="row">Stolen API key</th><td>Ask the key owner about the activity.</td><td>List every call made with the key.</td><td>Revoke the key.</td><td>Find where it leaked and remove it there.</td><td>Issue a scoped, short-lived replacement.</td></tr>
-<tr><th scope="row">Web shell or new server-side file</th><td>Compare files on the server with the release.</td><td>Review commands run through the file and connections from the server.</td><td>Take the instance out of service and keep it for evidence.</td><td>Find the upload or exploit path. The development team fixes it.</td><td>Redeploy from the pipeline onto a new instance and rotate secrets.</td></tr>
-<tr><th scope="row">Scraping or abuse of a business function</th><td>Confirm the volume is beyond normal use and identify the client.</td><td>Estimate what data or value was taken.</td><td>Rate limit or block the client.</td><td>The development team adds limits, bot protection or a redesign of the function.</td><td>Review terms of use and tell the product owner the business impact.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Injection or exploit</th><td role="cell" data-label="Verify and triage">Check whether any request succeeded.</td><td role="cell" data-label="Scope">Review database and server activity from the same time.</td><td role="cell" data-label="Contain">Block the source and add a virtual patch.</td><td role="cell" data-label="Eradicate">The development team fixes the code and adds a test.</td><td role="cell" data-label="Recover">Redeploy, rotate secrets the application held, and verify the data.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Broken authorisation</th><td role="cell" data-label="Verify and triage">Reproduce with two test accounts.</td><td role="cell" data-label="Scope">Count the objects and users exposed.</td><td role="cell" data-label="Contain">Suspend the caller and disable the endpoint if needed.</td><td role="cell" data-label="Eradicate">The development team adds the server-side check.</td><td role="cell" data-label="Recover">Follow your notification duties and retest.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Credential stuffing</th><td role="cell" data-label="Verify and triage">Confirm the pattern and the success rate.</td><td role="cell" data-label="Scope">List accounts with a successful sign-in in the attack.</td><td role="cell" data-label="Contain">Challenge or block the traffic and reset those accounts.</td><td role="cell" data-label="Eradicate">Add bot protection and multi-factor authentication.</td><td role="cell" data-label="Recover">Tell affected users.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen API key</th><td role="cell" data-label="Verify and triage">Ask the key owner about the activity.</td><td role="cell" data-label="Scope">List every call made with the key.</td><td role="cell" data-label="Contain">Revoke the key.</td><td role="cell" data-label="Eradicate">Find where it leaked and remove it there.</td><td role="cell" data-label="Recover">Issue a scoped, short-lived replacement.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Web shell or new server-side file</th><td role="cell" data-label="Verify and triage">Compare files on the server with the release.</td><td role="cell" data-label="Scope">Review commands run through the file and connections from the server.</td><td role="cell" data-label="Contain">Take the instance out of service and keep it for evidence.</td><td role="cell" data-label="Eradicate">Find the upload or exploit path. The development team fixes it.</td><td role="cell" data-label="Recover">Redeploy from the pipeline onto a new instance and rotate secrets.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Scraping or abuse of a business function</th><td role="cell" data-label="Verify and triage">Confirm the volume is beyond normal use and identify the client.</td><td role="cell" data-label="Scope">Estimate what data or value was taken.</td><td role="cell" data-label="Contain">Rate limit or block the client.</td><td role="cell" data-label="Eradicate">The development team adds limits, bot protection or a redesign of the function.</td><td role="cell" data-label="Recover">Review terms of use and tell the product owner the business impact.</td></tr>
 </tbody>
 </table>
 </div>
@@ -419,12 +420,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Application code</th><td>Deploy the fixed build through the normal pipeline.</td><td>24 hours, with a virtual patch in 1 hour</td><td>The regression test and a retest pass.</td></tr>
-<tr><th scope="row">Data</th><td>Restore or correct affected records with the product owner.</td><td>24 hours</td><td>The product owner confirms integrity.</td></tr>
-<tr><th scope="row">Secrets and sessions</th><td>Rotate keys and tokens and sign users out.</td><td>4 hours</td><td>Old credentials no longer work.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Application code</th><td role="cell" data-label="How it is recovered">Deploy the fixed build through the normal pipeline.</td><td role="cell" data-label="Target time to restore">24 hours, with a virtual patch in 1 hour</td><td role="cell" data-label="Proof of recovery">The regression test and a retest pass.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data</th><td role="cell" data-label="How it is recovered">Restore or correct affected records with the product owner.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">The product owner confirms integrity.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Secrets and sessions</th><td role="cell" data-label="How it is recovered">Rotate keys and tokens and sign users out.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">Old credentials no longer work.</td></tr>
 </tbody>
 </table>
 </div>
@@ -443,15 +444,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Pipeline gate test</th><td>Security tests really block.</td><td>Commit a known vulnerable pattern and a fake secret on a test branch.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Authorisation test</th><td>Users cannot reach each other's data.</td><td>Automated tests with two accounts on every object endpoint.</td><td>Every release</td><td>Development team</td></tr>
-<tr><th scope="row">Penetration test</th><td>Skilled attack is resisted.</td><td>Independent test of critical applications.</td><td>Once a year and after major change</td><td>Security engineering</td></tr>
-<tr><th scope="row">API discovery</th><td>No unknown APIs.</td><td>Compare gateway traffic and discovery results with the inventory.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Run test injection, identifier enumeration and sign-in failures.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Containment drill</th><td>Switches work.</td><td>Block a client, revoke a key and disable a test feature.</td><td>Twice a year</td><td>SOC</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Pipeline gate test</th><td role="cell" data-label="What it proves">Security tests really block.</td><td role="cell" data-label="How">Commit a known vulnerable pattern and a fake secret on a test branch.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Authorisation test</th><td role="cell" data-label="What it proves">Users cannot reach each other's data.</td><td role="cell" data-label="How">Automated tests with two accounts on every object endpoint.</td><td role="cell" data-label="How often">Every release</td><td role="cell" data-label="Owner">Development team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Penetration test</th><td role="cell" data-label="What it proves">Skilled attack is resisted.</td><td role="cell" data-label="How">Independent test of critical applications.</td><td role="cell" data-label="How often">Once a year and after major change</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">API discovery</th><td role="cell" data-label="What it proves">No unknown APIs.</td><td role="cell" data-label="How">Compare gateway traffic and discovery results with the inventory.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Run test injection, identifier enumeration and sign-in failures.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Containment drill</th><td role="cell" data-label="What it proves">Switches work.</td><td role="cell" data-label="How">Block a client, revoke a key and disable a test feature.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">SOC</td></tr>
 </tbody>
 </table>
 </div>
@@ -470,17 +471,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Applications in the inventory with an owner</td><td>Registered applications divided by applications found by discovery.</td><td>98% or more</td><td>Unknown attack surface.</td></tr>
-<tr><th scope="row">Coverage</th><td>Applications with pipeline security tests</td><td>Applications with all tests on, divided by all applications.</td><td>95% or more</td><td>Where flaws slip through.</td></tr>
-<tr><th scope="row">Coverage</th><td>Applications sending security events</td><td>Applications with events in the SIEM, divided by critical applications.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Open critical and high findings past due</td><td>Count by application.</td><td>0 without an approved exception</td><td>Whether teams fix what is found.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Time to fix</td><td>Median days from finding to fix, by severity.</td><td>Critical 7 days, high 30 days</td><td>Speed of remediation.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Vulnerable dependencies</td><td>Applications with a known exploited vulnerable library.</td><td>0 without an approved exception</td><td>Supply chain exposure.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to contain</td><td>Median time from alert to block or revoke.</td><td>Under 1 hour</td><td>Speed of response.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Applications in the inventory with an owner</td><td role="cell" data-label="How to measure it">Registered applications divided by applications found by discovery.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Unknown attack surface.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Applications with pipeline security tests</td><td role="cell" data-label="How to measure it">Applications with all tests on, divided by all applications.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Where flaws slip through.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Applications sending security events</td><td role="cell" data-label="How to measure it">Applications with events in the SIEM, divided by critical applications.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where the SOC is blind.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Open critical and high findings past due</td><td role="cell" data-label="How to measure it">Count by application.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Whether teams fix what is found.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Time to fix</td><td role="cell" data-label="How to measure it">Median days from finding to fix, by severity.</td><td role="cell" data-label="Target">Critical 7 days, high 30 days</td><td role="cell" data-label="What it tells you">Speed of remediation.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Vulnerable dependencies</td><td role="cell" data-label="How to measure it">Applications with a known exploited vulnerable library.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Supply chain exposure.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to contain</td><td role="cell" data-label="How to measure it">Median time from alert to block or revoke.</td><td role="cell" data-label="Target">Under 1 hour</td><td role="cell" data-label="What it tells you">Speed of response.</td></tr>
 </tbody>
 </table>
 </div>

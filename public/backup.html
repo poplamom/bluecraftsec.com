@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -178,15 +179,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Service owner</th><th scope="col" style="width: 16%">Backup team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Set recovery targets</th><td>Responsible</td><td>Consulted</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Run and protect backups</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Test restores</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Decide the restore point and order</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Consulted</td></tr>
-<tr><th scope="row">Destroy copies after retention</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Service owner</th><th role="columnheader" scope="col" style="width: 16%">Backup team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Set recovery targets</th><td role="cell" data-label="Service owner">Responsible</td><td role="cell" data-label="Backup team">Consulted</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Run and protect backups</th><td role="cell" data-label="Service owner">Informed</td><td role="cell" data-label="Backup team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Test restores</th><td role="cell" data-label="Service owner">Accountable</td><td role="cell" data-label="Backup team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Service owner">Informed</td><td role="cell" data-label="Backup team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Decide the restore point and order</th><td role="cell" data-label="Service owner">Accountable</td><td role="cell" data-label="Backup team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Consulted</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Destroy copies after retention</th><td role="cell" data-label="Service owner">Accountable</td><td role="cell" data-label="Backup team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -205,15 +206,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Backup job results</th><td>Success, failure, warnings, size and duration for each job.</td><td>Silent protection gaps and unusual change rates.</td><td>Must have</td></tr>
-<tr><th scope="row">Backup system audit log</th><td>Logins, deleted restore points, retention changes, job changes and disabled immutability.</td><td>Backup tampering.</td><td>Must have</td></tr>
-<tr><th scope="row">Backup storage access log</th><td>Access to backup repositories and object storage outside the backup software.</td><td>Direct deletion or encryption of backup files.</td><td>Must have</td></tr>
-<tr><th scope="row">Restore activity</th><td>Who restored what, to where.</td><td>Data theft by restore.</td><td>Should have</td></tr>
-<tr><th scope="row">Snapshot and shadow copy events</th><td>Deletion of snapshots and volume shadow copies on servers and storage.</td><td>Recovery inhibition before encryption.</td><td>Must have</td></tr>
-<tr><th scope="row">Backup malware scan results</th><td>Findings from scanning backup data.</td><td>Choosing a clean restore point.</td><td>Conditional</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Backup job results</th><td role="cell" data-label="What to collect">Success, failure, warnings, size and duration for each job.</td><td role="cell" data-label="What it supports">Silent protection gaps and unusual change rates.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup system audit log</th><td role="cell" data-label="What to collect">Logins, deleted restore points, retention changes, job changes and disabled immutability.</td><td role="cell" data-label="What it supports">Backup tampering.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup storage access log</th><td role="cell" data-label="What to collect">Access to backup repositories and object storage outside the backup software.</td><td role="cell" data-label="What it supports">Direct deletion or encryption of backup files.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Restore activity</th><td role="cell" data-label="What to collect">Who restored what, to where.</td><td role="cell" data-label="What it supports">Data theft by restore.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Snapshot and shadow copy events</th><td role="cell" data-label="What to collect">Deletion of snapshots and volume shadow copies on servers and storage.</td><td role="cell" data-label="What it supports">Recovery inhibition before encryption.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup malware scan results</th><td role="cell" data-label="What to collect">Findings from scanning backup data.</td><td role="cell" data-label="What it supports">Choosing a clean restore point.</td><td role="cell" data-label="Priority">Conditional</td></tr>
 </tbody>
 </table>
 </div>
@@ -221,14 +222,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Backup job results</th><td>Enable reporting for all jobs.</td><td>Syslog, API or the vendor connector.</td><td>Fail a test job and find the event.</td></tr>
-<tr><th scope="row">Backup system audit log</th><td>Enable full audit and send it off the backup server.</td><td>Syslog over TLS.</td><td>Change the retention of a test job.</td></tr>
-<tr><th scope="row">Backup storage access log</th><td>Enable access logging on repositories and buckets.</td><td>Cloud connector or agent.</td><td>Read a test backup file directly.</td></tr>
-<tr><th scope="row">Restore activity</th><td>Include restore sessions in the audit export.</td><td>Same pipeline.</td><td>Restore a test file to another location.</td></tr>
-<tr><th scope="row">Snapshot and shadow copy events</th><td>Collect storage audit logs and process creation events on servers.</td><td>Storage syslog and the endpoint agent.</td><td>Delete a test snapshot.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Backup job results</th><td role="cell" data-label="1. Turn it on">Enable reporting for all jobs.</td><td role="cell" data-label="2. Send it to the SIEM">Syslog, API or the vendor connector.</td><td role="cell" data-label="3. Prove it works">Fail a test job and find the event.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup system audit log</th><td role="cell" data-label="1. Turn it on">Enable full audit and send it off the backup server.</td><td role="cell" data-label="2. Send it to the SIEM">Syslog over TLS.</td><td role="cell" data-label="3. Prove it works">Change the retention of a test job.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup storage access log</th><td role="cell" data-label="1. Turn it on">Enable access logging on repositories and buckets.</td><td role="cell" data-label="2. Send it to the SIEM">Cloud connector or agent.</td><td role="cell" data-label="3. Prove it works">Read a test backup file directly.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Restore activity</th><td role="cell" data-label="1. Turn it on">Include restore sessions in the audit export.</td><td role="cell" data-label="2. Send it to the SIEM">Same pipeline.</td><td role="cell" data-label="3. Prove it works">Restore a test file to another location.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Snapshot and shadow copy events</th><td role="cell" data-label="1. Turn it on">Collect storage audit logs and process creation events on servers.</td><td role="cell" data-label="2. Send it to the SIEM">Storage syslog and the endpoint agent.</td><td role="cell" data-label="3. Prove it works">Delete a test snapshot.</td></tr>
 </tbody>
 </table>
 </div>
@@ -255,15 +256,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios in which the ability to recover is the target.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Restore points deleted or retention shortened</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1490</span></td><td>Backup system audit log</td><td>Many restore points are deleted, or retention is reduced, by an unusual account or outside a change.</td><td>Level 1: lock the account</td></tr>
-<tr><th scope="row">Snapshots or shadow copies deleted on servers</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1490</span></td><td>Snapshot events, endpoint process events</td><td>Shadow copy or snapshot deletion commands run on several servers.</td><td>Level 2: isolate the servers</td></tr>
-<tr><th scope="row">Backup administrator account compromised</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1078</span></td><td>Backup system audit log</td><td>A sign-in from a new host or outside hours, followed by configuration changes.</td><td>Level 1: disable the account</td></tr>
-<tr><th scope="row">Backup repository accessed directly</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1485, T1486</span></td><td>Backup storage access log</td><td>Files in the repository are changed or deleted by something other than the backup service.</td><td>Level 2: isolate the repository</td></tr>
-<tr><th scope="row">Unusual restore of sensitive data</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1005</span></td><td>Restore activity</td><td>A restore of a sensitive system to an unusual location.</td><td>Level 1: stop the restore</td></tr>
-<tr><th scope="row">Backups failing quietly</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1685</span></td><td>Backup job results</td><td>Jobs for a critical service fail or shrink for several days, or the agent is stopped.</td><td>Level 0: investigate the cause</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Restore points deleted or retention shortened</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1490</span></td><td role="cell" data-label="Log sources">Backup system audit log</td><td role="cell" data-label="Use case logic">Many restore points are deleted, or retention is reduced, by an unusual account or outside a change.</td><td role="cell" data-label="First containment">Level 1: lock the account</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Snapshots or shadow copies deleted on servers</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1490</span></td><td role="cell" data-label="Log sources">Snapshot events, endpoint process events</td><td role="cell" data-label="Use case logic">Shadow copy or snapshot deletion commands run on several servers.</td><td role="cell" data-label="First containment">Level 2: isolate the servers</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup administrator account compromised</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1078</span></td><td role="cell" data-label="Log sources">Backup system audit log</td><td role="cell" data-label="Use case logic">A sign-in from a new host or outside hours, followed by configuration changes.</td><td role="cell" data-label="First containment">Level 1: disable the account</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup repository accessed directly</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1485, T1486</span></td><td role="cell" data-label="Log sources">Backup storage access log</td><td role="cell" data-label="Use case logic">Files in the repository are changed or deleted by something other than the backup service.</td><td role="cell" data-label="First containment">Level 2: isolate the repository</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Unusual restore of sensitive data</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1005</span></td><td role="cell" data-label="Log sources">Restore activity</td><td role="cell" data-label="Use case logic">A restore of a sensitive system to an unusual location.</td><td role="cell" data-label="First containment">Level 1: stop the restore</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backups failing quietly</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1685</span></td><td role="cell" data-label="Log sources">Backup job results</td><td role="cell" data-label="Use case logic">Jobs for a critical service fail or shrink for several days, or the agent is stopped.</td><td role="cell" data-label="First containment">Level 0: investigate the cause</td></tr>
 </tbody>
 </table>
 </div>
@@ -280,18 +281,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Raise monitoring and verify the newest clean copy</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable or lock a backup administrator account</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Stop a restore session</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Apply a legal hold or extend immutability on existing copies</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Pause backup jobs so that encrypted data does not overwrite good copies</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disconnect the backup repository from the network</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Raise monitoring and verify the newest clean copy</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable or lock a backup administrator account</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stop a restore session</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Apply a legal hold or extend immutability on existing copies</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pause backup jobs so that encrypted data does not overwrite good copies</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disconnect the backup repository from the network</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One administrator or restore is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">No new backups while paused</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One administrator or restore is interrupted</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">No new backups while paused</td></tr>
 </tfoot>
 </table>
 </div>
@@ -300,12 +301,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Backup jobs for non-production</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Backup jobs for production</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Backup server and repositories</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Backup jobs for non-production</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup jobs for production</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup server and repositories</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -402,15 +403,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Restore points deleted</th><td>Check the change record and the account.</td><td>List what remains for each service and find the newest clean copy.</td><td>Lock the account and extend immutability on remaining copies.</td><td>Remove the attacker's access. Require two people for deletion.</td><td>Run fresh full backups and a restore test.</td></tr>
-<tr><th scope="row">Snapshots deleted on servers</th><td>Confirm the commands and the servers. Expect encryption to follow.</td><td>Find the same activity on other servers and the account used.</td><td>Isolate the servers and protect the backups.</td><td>Hand the servers to the Endpoint playbook.</td><td>Restore from backup where snapshots are gone.</td></tr>
-<tr><th scope="row">Backup administrator compromised</th><td>Ask the administrator. Check the source host.</td><td>Review every change made by the account.</td><td>Disable the account and end sessions.</td><td>Reset credentials, move the account out of the main directory and add multi-factor authentication.</td><td>Undo the changes and verify the jobs.</td></tr>
-<tr><th scope="row">Repository accessed directly</th><td>Confirm the process or account that touched the files.</td><td>Verify the integrity of every restore point in the repository.</td><td>Disconnect the repository.</td><td>Remove the access path. The backup team hardens the storage and its accounts.</td><td>Reconnect after verification and reseed lost copies.</td></tr>
-<tr><th scope="row">Unusual restore</th><td>Ask the person who started it and the service owner.</td><td>Find where the restored data went.</td><td>Stop the restore and remove the restored copy.</td><td>Limit restore rights and require approval for sensitive systems.</td><td>Treat as a data incident under the Data security guide if data left.</td></tr>
-<tr><th scope="row">Backups failing quietly</th><td>Check agent health and job history.</td><td>List services with no good backup in the period.</td><td>Usually none.</td><td>Fix the agent, credential or capacity problem. Treat a stopped agent as possible tampering.</td><td>Run a full backup and a restore test.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Restore points deleted</th><td role="cell" data-label="Verify and triage">Check the change record and the account.</td><td role="cell" data-label="Scope">List what remains for each service and find the newest clean copy.</td><td role="cell" data-label="Contain">Lock the account and extend immutability on remaining copies.</td><td role="cell" data-label="Eradicate">Remove the attacker's access. Require two people for deletion.</td><td role="cell" data-label="Recover">Run fresh full backups and a restore test.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Snapshots deleted on servers</th><td role="cell" data-label="Verify and triage">Confirm the commands and the servers. Expect encryption to follow.</td><td role="cell" data-label="Scope">Find the same activity on other servers and the account used.</td><td role="cell" data-label="Contain">Isolate the servers and protect the backups.</td><td role="cell" data-label="Eradicate">Hand the servers to the Endpoint playbook.</td><td role="cell" data-label="Recover">Restore from backup where snapshots are gone.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup administrator compromised</th><td role="cell" data-label="Verify and triage">Ask the administrator. Check the source host.</td><td role="cell" data-label="Scope">Review every change made by the account.</td><td role="cell" data-label="Contain">Disable the account and end sessions.</td><td role="cell" data-label="Eradicate">Reset credentials, move the account out of the main directory and add multi-factor authentication.</td><td role="cell" data-label="Recover">Undo the changes and verify the jobs.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Repository accessed directly</th><td role="cell" data-label="Verify and triage">Confirm the process or account that touched the files.</td><td role="cell" data-label="Scope">Verify the integrity of every restore point in the repository.</td><td role="cell" data-label="Contain">Disconnect the repository.</td><td role="cell" data-label="Eradicate">Remove the access path. The backup team hardens the storage and its accounts.</td><td role="cell" data-label="Recover">Reconnect after verification and reseed lost copies.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Unusual restore</th><td role="cell" data-label="Verify and triage">Ask the person who started it and the service owner.</td><td role="cell" data-label="Scope">Find where the restored data went.</td><td role="cell" data-label="Contain">Stop the restore and remove the restored copy.</td><td role="cell" data-label="Eradicate">Limit restore rights and require approval for sensitive systems.</td><td role="cell" data-label="Recover">Treat as a data incident under the Data security guide if data left.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backups failing quietly</th><td role="cell" data-label="Verify and triage">Check agent health and job history.</td><td role="cell" data-label="Scope">List services with no good backup in the period.</td><td role="cell" data-label="Contain">Usually none.</td><td role="cell" data-label="Eradicate">Fix the agent, credential or capacity problem. Treat a stopped agent as possible tampering.</td><td role="cell" data-label="Recover">Run a full backup and a restore test.</td></tr>
 </tbody>
 </table>
 </div>
@@ -419,12 +420,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Tier one: identity and core services</th><td>Restore first, in an isolated network, from a verified clean point.</td><td>4 hours</td><td>The service owner signs off and security scans are clean.</td></tr>
-<tr><th scope="row">Tier two: business applications</th><td>Restore in the agreed order after tier one.</td><td>24 hours</td><td>Application tests pass.</td></tr>
-<tr><th scope="row">Tier three: everything else</th><td>Restore or rebuild as capacity allows.</td><td>72 hours</td><td>The owner confirms.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Tier one: identity and core services</th><td role="cell" data-label="How it is recovered">Restore first, in an isolated network, from a verified clean point.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">The service owner signs off and security scans are clean.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Tier two: business applications</th><td role="cell" data-label="How it is recovered">Restore in the agreed order after tier one.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">Application tests pass.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Tier three: everything else</th><td role="cell" data-label="How it is recovered">Restore or rebuild as capacity allows.</td><td role="cell" data-label="Target time to restore">72 hours</td><td role="cell" data-label="Proof of recovery">The owner confirms.</td></tr>
 </tbody>
 </table>
 </div>
@@ -443,15 +444,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Restore test</th><td>Backups restore within the target.</td><td>Full restore into an isolated environment, timed.</td><td>Every quarter for tier one, every year for the rest</td><td>Backup team</td></tr>
-<tr><th scope="row">Immutability test</th><td>Copies cannot be deleted.</td><td>Try to delete an immutable restore point as an administrator.</td><td>Twice a year</td><td>Security engineering</td></tr>
-<tr><th scope="row">Isolation test</th><td>A directory compromise does not reach backups.</td><td>Try to sign in to the backup console with a domain administrator account.</td><td>Twice a year</td><td>Security engineering</td></tr>
-<tr><th scope="row">Key availability test</th><td>Keys can be reached in a disaster.</td><td>Retrieve recovery keys without the directory or the vault.</td><td>Once a year</td><td>Backup team</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Delete a test restore point, shorten a test retention and delete a test snapshot.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Full recovery exercise</th><td>The order and the people work.</td><td>Rehearse the recovery of identity and one business service from nothing.</td><td>Once a year</td><td>Service owner</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Restore test</th><td role="cell" data-label="What it proves">Backups restore within the target.</td><td role="cell" data-label="How">Full restore into an isolated environment, timed.</td><td role="cell" data-label="How often">Every quarter for tier one, every year for the rest</td><td role="cell" data-label="Owner">Backup team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Immutability test</th><td role="cell" data-label="What it proves">Copies cannot be deleted.</td><td role="cell" data-label="How">Try to delete an immutable restore point as an administrator.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Isolation test</th><td role="cell" data-label="What it proves">A directory compromise does not reach backups.</td><td role="cell" data-label="How">Try to sign in to the backup console with a domain administrator account.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Key availability test</th><td role="cell" data-label="What it proves">Keys can be reached in a disaster.</td><td role="cell" data-label="How">Retrieve recovery keys without the directory or the vault.</td><td role="cell" data-label="How often">Once a year</td><td role="cell" data-label="Owner">Backup team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Delete a test restore point, shorten a test retention and delete a test snapshot.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Full recovery exercise</th><td role="cell" data-label="What it proves">The order and the people work.</td><td role="cell" data-label="How">Rehearse the recovery of identity and one business service from nothing.</td><td role="cell" data-label="How often">Once a year</td><td role="cell" data-label="Owner">Service owner</td></tr>
 </tbody>
 </table>
 </div>
@@ -470,17 +471,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Services with a backup</td><td>Services with a current job, divided by services in the inventory.</td><td>98% or more</td><td>Unprotected services.</td></tr>
-<tr><th scope="row">Coverage</th><td>Tier-one services with an immutable copy</td><td>Count with immutable or offline copies, divided by tier-one services.</td><td>98% or more</td><td>Survivability.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Backup success rate</td><td>Successful jobs divided by scheduled jobs, per day.</td><td>98% or more</td><td>Day-to-day health.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Failed jobs older than one day</td><td>Count.</td><td>0 without an approved exception</td><td>Protection gaps.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Recovery point achieved</td><td>Services whose newest good copy is within the recovery point, divided by all.</td><td>95% or more</td><td>Data you would lose.</td></tr>
-<tr><th scope="row">Recovery</th><td>Restore tests on time</td><td>Tests passed on schedule, divided by tests due.</td><td>95% or more</td><td>Proof of recovery.</td></tr>
-<tr><th scope="row">Recovery</th><td>Recovery time achieved</td><td>Tested restores within the recovery time, divided by tests.</td><td>95% or more</td><td>Whether targets are real.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Services with a backup</td><td role="cell" data-label="How to measure it">Services with a current job, divided by services in the inventory.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Unprotected services.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Tier-one services with an immutable copy</td><td role="cell" data-label="How to measure it">Count with immutable or offline copies, divided by tier-one services.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Survivability.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Backup success rate</td><td role="cell" data-label="How to measure it">Successful jobs divided by scheduled jobs, per day.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Day-to-day health.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Failed jobs older than one day</td><td role="cell" data-label="How to measure it">Count.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Protection gaps.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Recovery point achieved</td><td role="cell" data-label="How to measure it">Services whose newest good copy is within the recovery point, divided by all.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Data you would lose.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Recovery</th><td role="cell" data-label="Metric">Restore tests on time</td><td role="cell" data-label="How to measure it">Tests passed on schedule, divided by tests due.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Proof of recovery.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Recovery</th><td role="cell" data-label="Metric">Recovery time achieved</td><td role="cell" data-label="How to measure it">Tested restores within the recovery time, divided by tests.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Whether targets are real.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
 </tbody>
 </table>
 </div>

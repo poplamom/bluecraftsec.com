@@ -1,0 +1,17 @@
+/* Tables. 900px and wider: a normal table that shrinks to the column.
+   Narrower screens and paper: one card per row, each value beside its column name.
+   The roles in the HTML keep it a table for screen readers when the layout changes. */
+@media (max-width:899.98px){
+.t{display:block;border:0;background:none;overflow:visible}
+.t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.t tbody,.t tfoot{display:grid;gap:12px}
+.t tfoot{margin-top:12px}
+.t tbody tr,.t tfoot tr{display:block;background:#FFFFFF;border:1px solid #CBD5E1;border-top:3px solid #0B1B33;break-inside:avoid}
+.t tbody tr>th,.t tfoot tr>th{display:block;padding:12px 16px;font-size:15px;font-weight:600;border:0!important;border-bottom:1px solid #CBD5E1!important}
+.t tbody tr>td,.t tfoot tr>td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:start;justify-items:start;padding:10px 16px;border:0!important;border-bottom:1px solid #CBD5E1!important;overflow-wrap:anywhere}
+.t tbody tr>td:last-child,.t tfoot tr>td:last-child{border-bottom:0!important}
+.t td::before{content:attr(data-label);content:attr(data-label) / "";color:#475569;font-size:13px;line-height:21px;font-weight:600}
+.t-none::after{content:"No";color:#475569}
+.t-none br{display:none}
+}
+@media print{h2,h3{break-after:avoid}}

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -176,15 +177,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Business owner</th><th scope="col" style="width: 16%">Application administrator</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Own the application and its data</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Assess the vendor</th><td>Consulted</td><td>Consulted</td><td>Responsible</td><td>Informed</td></tr>
-<tr><th scope="row">Configure the tenant and access</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Offboard the application</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Business owner</th><th role="columnheader" scope="col" style="width: 16%">Application administrator</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Own the application and its data</th><td role="cell" data-label="Business owner">Responsible</td><td role="cell" data-label="Application administrator">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Assess the vendor</th><td role="cell" data-label="Business owner">Consulted</td><td role="cell" data-label="Application administrator">Consulted</td><td role="cell" data-label="Security engineering">Responsible</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Configure the tenant and access</th><td role="cell" data-label="Business owner">Accountable</td><td role="cell" data-label="Application administrator">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Business owner">Informed</td><td role="cell" data-label="Application administrator">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Business owner">Consulted</td><td role="cell" data-label="Application administrator">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Offboard the application</th><td role="cell" data-label="Business owner">Accountable</td><td role="cell" data-label="Application administrator">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -203,15 +204,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Identity provider sign-in log</th><td>Sign-ins to each application with result, location, device and multi-factor detail.</td><td>Account takeover.</td><td>Must have</td></tr>
-<tr><th scope="row">Application audit log</th><td>Administrator actions, setting changes, role changes and user management.</td><td>Tenant tampering.</td><td>Must have</td></tr>
-<tr><th scope="row">Data access and sharing events</th><td>Downloads, external shares, public links and bulk exports.</td><td>Data theft and leakage.</td><td>Must have</td></tr>
-<tr><th scope="row">Integration and token events</th><td>Consent to third-party applications, token creation and API use.</td><td>Malicious applications and token theft.</td><td>Should have</td></tr>
-<tr><th scope="row">Posture or access broker alerts</th><td>Misconfiguration and risky activity alerts from a posture tool or access security broker.</td><td>Drift and shadow use.</td><td>Should have</td></tr>
-<tr><th scope="row">Mail or message rule events</th><td>New forwarding and inbox rules in collaboration suites.</td><td>Business email compromise.</td><td>Conditional</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Identity provider sign-in log</th><td role="cell" data-label="What to collect">Sign-ins to each application with result, location, device and multi-factor detail.</td><td role="cell" data-label="What it supports">Account takeover.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Application audit log</th><td role="cell" data-label="What to collect">Administrator actions, setting changes, role changes and user management.</td><td role="cell" data-label="What it supports">Tenant tampering.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data access and sharing events</th><td role="cell" data-label="What to collect">Downloads, external shares, public links and bulk exports.</td><td role="cell" data-label="What it supports">Data theft and leakage.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Integration and token events</th><td role="cell" data-label="What to collect">Consent to third-party applications, token creation and API use.</td><td role="cell" data-label="What it supports">Malicious applications and token theft.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Posture or access broker alerts</th><td role="cell" data-label="What to collect">Misconfiguration and risky activity alerts from a posture tool or access security broker.</td><td role="cell" data-label="What it supports">Drift and shadow use.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mail or message rule events</th><td role="cell" data-label="What to collect">New forwarding and inbox rules in collaboration suites.</td><td role="cell" data-label="What it supports">Business email compromise.</td><td role="cell" data-label="Priority">Conditional</td></tr>
 </tbody>
 </table>
 </div>
@@ -219,14 +220,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Identity provider sign-in log</th><td>Already covered if the Identity guide is in place.</td><td>Vendor connector.</td><td>Sign in to the application with a test user.</td></tr>
-<tr><th scope="row">Application audit log</th><td>Enable auditing in the admin console. Some vendors need a higher licence tier.</td><td>API connector, event stream or scheduled export.</td><td>Change a harmless setting and find the event.</td></tr>
-<tr><th scope="row">Data access and sharing events</th><td>Enable file and sharing audit categories.</td><td>Same connector.</td><td>Create and remove a public link on a test file.</td></tr>
-<tr><th scope="row">Integration and token events</th><td>Enable audit of application consent and token creation.</td><td>Same connector.</td><td>Create and revoke a test API token.</td></tr>
-<tr><th scope="row">Posture alerts</th><td>Connect the tool to the tenant with read-only rights.</td><td>Tool connector or webhook.</td><td>Weaken a test setting and wait for the finding.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Identity provider sign-in log</th><td role="cell" data-label="1. Turn it on">Already covered if the Identity guide is in place.</td><td role="cell" data-label="2. Send it to the SIEM">Vendor connector.</td><td role="cell" data-label="3. Prove it works">Sign in to the application with a test user.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Application audit log</th><td role="cell" data-label="1. Turn it on">Enable auditing in the admin console. Some vendors need a higher licence tier.</td><td role="cell" data-label="2. Send it to the SIEM">API connector, event stream or scheduled export.</td><td role="cell" data-label="3. Prove it works">Change a harmless setting and find the event.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data access and sharing events</th><td role="cell" data-label="1. Turn it on">Enable file and sharing audit categories.</td><td role="cell" data-label="2. Send it to the SIEM">Same connector.</td><td role="cell" data-label="3. Prove it works">Create and remove a public link on a test file.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Integration and token events</th><td role="cell" data-label="1. Turn it on">Enable audit of application consent and token creation.</td><td role="cell" data-label="2. Send it to the SIEM">Same connector.</td><td role="cell" data-label="3. Prove it works">Create and revoke a test API token.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Posture alerts</th><td role="cell" data-label="1. Turn it on">Connect the tool to the tenant with read-only rights.</td><td role="cell" data-label="2. Send it to the SIEM">Tool connector or webhook.</td><td role="cell" data-label="3. Prove it works">Weaken a test setting and wait for the finding.</td></tr>
 </tbody>
 </table>
 </div>
@@ -253,15 +254,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios that apply to most SaaS applications.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Account takeover</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1078.004</span></td><td>Identity provider sign-in log</td><td>A sign-in from a new country or device, an impossible travel pair, or a success after many multi-factor prompts.</td><td>Level 1: revoke sessions</td></tr>
-<tr><th scope="row">Malicious third-party application consent</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1528</span></td><td>Integration and token events</td><td>A user or administrator grants broad data rights to a new or unverified application.</td><td>Level 1: revoke the consent</td></tr>
-<tr><th scope="row">Stolen token or API key used</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1550.001</span></td><td>Integration and token events, audit log</td><td>A token is used from a new address or makes far more calls than its baseline.</td><td>Level 1: revoke the token</td></tr>
-<tr><th scope="row">Mass download or external sharing</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1530, T1567.002</span></td><td>Data access and sharing events</td><td>One account downloads or shares far more files than its baseline, often before leaving the company.</td><td>Level 1: suspend the account</td></tr>
-<tr><th scope="row">Administrator role granted or security setting weakened</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1098, T1556</span></td><td>Application audit log</td><td>A new administrator appears, or multi-factor, sharing or logging settings are relaxed.</td><td>Level 1: revert the change</td></tr>
-<tr><th scope="row">Mail forwarding rule to an outside address</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1114.003</span></td><td>Mail rule events</td><td>A rule forwards or hides mail, created shortly after an unusual sign-in.</td><td>Level 1: remove the rule</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Account takeover</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1078.004</span></td><td role="cell" data-label="Log sources">Identity provider sign-in log</td><td role="cell" data-label="Use case logic">A sign-in from a new country or device, an impossible travel pair, or a success after many multi-factor prompts.</td><td role="cell" data-label="First containment">Level 1: revoke sessions</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Malicious third-party application consent</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1528</span></td><td role="cell" data-label="Log sources">Integration and token events</td><td role="cell" data-label="Use case logic">A user or administrator grants broad data rights to a new or unverified application.</td><td role="cell" data-label="First containment">Level 1: revoke the consent</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen token or API key used</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1550.001</span></td><td role="cell" data-label="Log sources">Integration and token events, audit log</td><td role="cell" data-label="Use case logic">A token is used from a new address or makes far more calls than its baseline.</td><td role="cell" data-label="First containment">Level 1: revoke the token</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mass download or external sharing</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1530, T1567.002</span></td><td role="cell" data-label="Log sources">Data access and sharing events</td><td role="cell" data-label="Use case logic">One account downloads or shares far more files than its baseline, often before leaving the company.</td><td role="cell" data-label="First containment">Level 1: suspend the account</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Administrator role granted or security setting weakened</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1098, T1556</span></td><td role="cell" data-label="Log sources">Application audit log</td><td role="cell" data-label="Use case logic">A new administrator appears, or multi-factor, sharing or logging settings are relaxed.</td><td role="cell" data-label="First containment">Level 1: revert the change</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mail forwarding rule to an outside address</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1114.003</span></td><td role="cell" data-label="Log sources">Mail rule events</td><td role="cell" data-label="Use case logic">A rule forwards or hides mail, created shortly after an unusual sign-in.</td><td role="cell" data-label="First containment">Level 1: remove the rule</td></tr>
 </tbody>
 </table>
 </div>
@@ -278,18 +279,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Export audit logs and raise monitoring</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke sessions and force a new sign-in</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Suspend one user account</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke one token, integration or public link</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable external sharing for the tenant</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block the application for all users at the identity provider</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Export audit logs and raise monitoring</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke sessions and force a new sign-in</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Suspend one user account</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke one token, integration or public link</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable external sharing for the tenant</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block the application for all users at the identity provider</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One user or integration is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Everyone loses sharing or the application</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One user or integration is interrupted</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Everyone loses sharing or the application</td></tr>
 </tfoot>
 </table>
 </div>
@@ -298,12 +299,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Low-risk applications</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Applications with sensitive data</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Collaboration suite and identity provider</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Low-risk applications</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Applications with sensitive data</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Collaboration suite and identity provider</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -400,15 +401,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Account takeover</th><td>Contact the user by a second channel. Check the device and location.</td><td>Review everything the account did: mail rules, shares, downloads, new tokens.</td><td>Revoke sessions and reset the credential and multi-factor methods.</td><td>Remove rules, shares and tokens the attacker added. Find how the credential was taken.</td><td>Return the account and watch it for 14 days.</td></tr>
-<tr><th scope="row">Malicious application consent</th><td>Check the publisher and the rights granted.</td><td>Find every user who consented and what the application read.</td><td>Revoke the consent and block the application.</td><td>Restrict who can consent. Remove data the application wrote.</td><td>Tell affected users and review other consents.</td></tr>
-<tr><th scope="row">Mass download or sharing</th><td>Ask the manager and the business owner whether it is expected.</td><td>List the files and where they went.</td><td>Suspend the account and remove the links.</td><td>Remove excess access. Involve HR and legal where needed.</td><td>Restore any deleted files and follow your notification duties.</td></tr>
-<tr><th scope="row">Security setting weakened</th><td>Check the change record and the administrator.</td><td>Review all changes by that administrator.</td><td>Revert the setting and suspend the administrator account.</td><td>Find how the role was gained and remove it.</td><td>Compare the whole tenant with the baseline.</td></tr>
-<tr><th scope="row">Stolen token or API key used</th><td>Ask the owner of the integration whether the activity is theirs.</td><td>List every call made with the token and the data it reached.</td><td>Revoke the token.</td><td>Find where the token leaked and remove it there. Reduce the integration to the rights it needs.</td><td>Issue a new token with a short life and monitor its use.</td></tr>
-<tr><th scope="row">Mail forwarding rule to an outside address</th><td>Ask the mailbox owner. Check the sign-in that created the rule.</td><td>List the mail that was forwarded and other mailboxes with the same destination.</td><td>Remove the rule and revoke sessions.</td><td>Reset credentials and sign-in methods. Block automatic outside forwarding for the tenant.</td><td>Tell the people whose mail was exposed and watch the mailbox.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Account takeover</th><td role="cell" data-label="Verify and triage">Contact the user by a second channel. Check the device and location.</td><td role="cell" data-label="Scope">Review everything the account did: mail rules, shares, downloads, new tokens.</td><td role="cell" data-label="Contain">Revoke sessions and reset the credential and multi-factor methods.</td><td role="cell" data-label="Eradicate">Remove rules, shares and tokens the attacker added. Find how the credential was taken.</td><td role="cell" data-label="Recover">Return the account and watch it for 14 days.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Malicious application consent</th><td role="cell" data-label="Verify and triage">Check the publisher and the rights granted.</td><td role="cell" data-label="Scope">Find every user who consented and what the application read.</td><td role="cell" data-label="Contain">Revoke the consent and block the application.</td><td role="cell" data-label="Eradicate">Restrict who can consent. Remove data the application wrote.</td><td role="cell" data-label="Recover">Tell affected users and review other consents.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mass download or sharing</th><td role="cell" data-label="Verify and triage">Ask the manager and the business owner whether it is expected.</td><td role="cell" data-label="Scope">List the files and where they went.</td><td role="cell" data-label="Contain">Suspend the account and remove the links.</td><td role="cell" data-label="Eradicate">Remove excess access. Involve HR and legal where needed.</td><td role="cell" data-label="Recover">Restore any deleted files and follow your notification duties.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Security setting weakened</th><td role="cell" data-label="Verify and triage">Check the change record and the administrator.</td><td role="cell" data-label="Scope">Review all changes by that administrator.</td><td role="cell" data-label="Contain">Revert the setting and suspend the administrator account.</td><td role="cell" data-label="Eradicate">Find how the role was gained and remove it.</td><td role="cell" data-label="Recover">Compare the whole tenant with the baseline.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen token or API key used</th><td role="cell" data-label="Verify and triage">Ask the owner of the integration whether the activity is theirs.</td><td role="cell" data-label="Scope">List every call made with the token and the data it reached.</td><td role="cell" data-label="Contain">Revoke the token.</td><td role="cell" data-label="Eradicate">Find where the token leaked and remove it there. Reduce the integration to the rights it needs.</td><td role="cell" data-label="Recover">Issue a new token with a short life and monitor its use.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mail forwarding rule to an outside address</th><td role="cell" data-label="Verify and triage">Ask the mailbox owner. Check the sign-in that created the rule.</td><td role="cell" data-label="Scope">List the mail that was forwarded and other mailboxes with the same destination.</td><td role="cell" data-label="Contain">Remove the rule and revoke sessions.</td><td role="cell" data-label="Eradicate">Reset credentials and sign-in methods. Block automatic outside forwarding for the tenant.</td><td role="cell" data-label="Recover">Tell the people whose mail was exposed and watch the mailbox.</td></tr>
 </tbody>
 </table>
 </div>
@@ -417,12 +418,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">User account</th><td>Reset credentials, re-register multi-factor methods and remove attacker changes.</td><td>4 hours</td><td>The user confirms mail rules, shares and devices.</td></tr>
-<tr><th scope="row">Data</th><td>Restore from version history, the recycle bin or your own SaaS backup.</td><td>24 hours</td><td>The business owner confirms the content.</td></tr>
-<tr><th scope="row">Tenant configuration</th><td>Reapply the baseline from your record or posture tool.</td><td>8 hours</td><td>The baseline check passes.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">User account</th><td role="cell" data-label="How it is recovered">Reset credentials, re-register multi-factor methods and remove attacker changes.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">The user confirms mail rules, shares and devices.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data</th><td role="cell" data-label="How it is recovered">Restore from version history, the recycle bin or your own SaaS backup.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">The business owner confirms the content.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Tenant configuration</th><td role="cell" data-label="How it is recovered">Reapply the baseline from your record or posture tool.</td><td role="cell" data-label="Target time to restore">8 hours</td><td role="cell" data-label="Proof of recovery">The baseline check passes.</td></tr>
 </tbody>
 </table>
 </div>
@@ -441,15 +442,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Leaver test</th><td>Access ends with employment.</td><td>Take a sample of leavers and check each application for live accounts and tokens.</td><td>Every quarter</td><td>Application administrator</td></tr>
-<tr><th scope="row">Baseline check</th><td>Tenant settings have not drifted.</td><td>Compare the settings with the written baseline.</td><td>Every month</td><td>Security engineering</td></tr>
-<tr><th scope="row">Sharing review</th><td>No sensitive data is public.</td><td>Report public links and external shares on sensitive data.</td><td>Every quarter</td><td>Business owner</td></tr>
-<tr><th scope="row">Integration review</th><td>Only needed applications have access.</td><td>List integrations and tokens with their rights and last use.</td><td>Every quarter</td><td>Application administrator</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Create a test forwarding rule, a public link and a test administrator.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Data export and restore test</th><td>You can get data back.</td><td>Export a data set and restore deleted test content.</td><td>Once a year</td><td>Application administrator</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Leaver test</th><td role="cell" data-label="What it proves">Access ends with employment.</td><td role="cell" data-label="How">Take a sample of leavers and check each application for live accounts and tokens.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Application administrator</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Baseline check</th><td role="cell" data-label="What it proves">Tenant settings have not drifted.</td><td role="cell" data-label="How">Compare the settings with the written baseline.</td><td role="cell" data-label="How often">Every month</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Sharing review</th><td role="cell" data-label="What it proves">No sensitive data is public.</td><td role="cell" data-label="How">Report public links and external shares on sensitive data.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Business owner</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Integration review</th><td role="cell" data-label="What it proves">Only needed applications have access.</td><td role="cell" data-label="How">List integrations and tokens with their rights and last use.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Application administrator</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Create a test forwarding rule, a public link and a test administrator.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data export and restore test</th><td role="cell" data-label="What it proves">You can get data back.</td><td role="cell" data-label="How">Export a data set and restore deleted test content.</td><td role="cell" data-label="How often">Once a year</td><td role="cell" data-label="Owner">Application administrator</td></tr>
 </tbody>
 </table>
 </div>
@@ -468,17 +469,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Applications behind single sign-on</td><td>Applications with single sign-on, divided by all approved applications.</td><td>98% or more</td><td>Where passwords still exist.</td></tr>
-<tr><th scope="row">Coverage</th><td>Applications sending audit logs</td><td>Applications with logs in the SIEM, divided by applications with sensitive data.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Unapproved applications in use</td><td>Count found by discovery with company data.</td><td>0 without an approved exception</td><td>Shadow use.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Accounts of leavers still active</td><td>Count across all applications.</td><td>0 without an approved exception</td><td>Broken offboarding.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Public links on sensitive data</td><td>Count from the sharing report.</td><td>0 without an approved exception</td><td>Data exposure.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Unused integrations</td><td>Integrations with no use in 90 days.</td><td>0 without an approved exception</td><td>Unneeded access paths.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to contain</td><td>Median time from alert to sessions revoked.</td><td>Under 30 minutes</td><td>Speed of response.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Applications behind single sign-on</td><td role="cell" data-label="How to measure it">Applications with single sign-on, divided by all approved applications.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where passwords still exist.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Applications sending audit logs</td><td role="cell" data-label="How to measure it">Applications with logs in the SIEM, divided by applications with sensitive data.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where the SOC is blind.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Unapproved applications in use</td><td role="cell" data-label="How to measure it">Count found by discovery with company data.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Shadow use.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Accounts of leavers still active</td><td role="cell" data-label="How to measure it">Count across all applications.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Broken offboarding.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Public links on sensitive data</td><td role="cell" data-label="How to measure it">Count from the sharing report.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Data exposure.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Unused integrations</td><td role="cell" data-label="How to measure it">Integrations with no use in 90 days.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Unneeded access paths.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to contain</td><td role="cell" data-label="How to measure it">Median time from alert to sessions revoked.</td><td role="cell" data-label="Target">Under 30 minutes</td><td role="cell" data-label="What it tells you">Speed of response.</td></tr>
 </tbody>
 </table>
 </div>

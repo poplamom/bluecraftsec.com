@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -178,15 +179,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Workload owner</th><th scope="col" style="width: 16%">Infrastructure team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Approve the platform design</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Harden and patch hosts</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Own a virtual machine and its data</th><td>Accountable</td><td>Consulted</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Retire hosts and wipe storage</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Workload owner</th><th role="columnheader" scope="col" style="width: 16%">Infrastructure team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Approve the platform design</th><td role="cell" data-label="Workload owner">Consulted</td><td role="cell" data-label="Infrastructure team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Harden and patch hosts</th><td role="cell" data-label="Workload owner">Informed</td><td role="cell" data-label="Infrastructure team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Own a virtual machine and its data</th><td role="cell" data-label="Workload owner">Accountable</td><td role="cell" data-label="Infrastructure team">Consulted</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Workload owner">Informed</td><td role="cell" data-label="Infrastructure team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Workload owner">Consulted</td><td role="cell" data-label="Infrastructure team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Retire hosts and wipe storage</th><td role="cell" data-label="Workload owner">Consulted</td><td role="cell" data-label="Infrastructure team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -205,15 +206,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Management server events</th><td>Logins, permission changes, machine create, delete, clone, export and snapshot events.</td><td>Most platform use cases.</td><td>Must have</td></tr>
-<tr><th scope="row">Hypervisor host logs</th><td>Authentication, shell and SSH activity, service changes and software package installs.</td><td>Host takeover and ransomware.</td><td>Must have</td></tr>
-<tr><th scope="row">Platform identity source</th><td>Sign-ins and group changes for the platform single sign-on domain or directory groups that grant admin rights.</td><td>Privilege abuse.</td><td>Must have</td></tr>
-<tr><th scope="row">Backup system audit log</th><td>Job results, deletions, retention changes and logins.</td><td>Backup tampering.</td><td>Must have</td></tr>
-<tr><th scope="row">Virtual network and firewall logs</th><td>Rule changes and denied flows between segments.</td><td>Lateral movement.</td><td>Should have</td></tr>
-<tr><th scope="row">Out-of-band controller logs</th><td>Logins and remote console sessions on hardware management controllers.</td><td>Hardware-level access.</td><td>Conditional</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Management server events</th><td role="cell" data-label="What to collect">Logins, permission changes, machine create, delete, clone, export and snapshot events.</td><td role="cell" data-label="What it supports">Most platform use cases.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hypervisor host logs</th><td role="cell" data-label="What to collect">Authentication, shell and SSH activity, service changes and software package installs.</td><td role="cell" data-label="What it supports">Host takeover and ransomware.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Platform identity source</th><td role="cell" data-label="What to collect">Sign-ins and group changes for the platform single sign-on domain or directory groups that grant admin rights.</td><td role="cell" data-label="What it supports">Privilege abuse.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup system audit log</th><td role="cell" data-label="What to collect">Job results, deletions, retention changes and logins.</td><td role="cell" data-label="What it supports">Backup tampering.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Virtual network and firewall logs</th><td role="cell" data-label="What to collect">Rule changes and denied flows between segments.</td><td role="cell" data-label="What it supports">Lateral movement.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Out-of-band controller logs</th><td role="cell" data-label="What to collect">Logins and remote console sessions on hardware management controllers.</td><td role="cell" data-label="What it supports">Hardware-level access.</td><td role="cell" data-label="Priority">Conditional</td></tr>
 </tbody>
 </table>
 </div>
@@ -221,14 +222,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Management server events</th><td>Set the event level to record tasks and permission changes.</td><td>Forward by syslog or the SIEM connector.</td><td>Take a test snapshot and find the event.</td></tr>
-<tr><th scope="row">Hypervisor host logs</th><td>Set a remote syslog target on every host, applied through a host profile.</td><td>Syslog over TLS to a collector.</td><td>Enable SSH on a test host and confirm the alert.</td></tr>
-<tr><th scope="row">Platform identity source</th><td>Enable audit of the platform administrator groups.</td><td>Same pipeline as the directory logs.</td><td>Add a test account to an admin group.</td></tr>
-<tr><th scope="row">Backup system audit log</th><td>Enable audit logging in the backup console.</td><td>Syslog or API collection.</td><td>Change a test job retention and find it.</td></tr>
-<tr><th scope="row">Virtual network logs</th><td>Enable logging on deny rules and rule changes.</td><td>Syslog to the SIEM.</td><td>Try a blocked connection between two test segments.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Management server events</th><td role="cell" data-label="1. Turn it on">Set the event level to record tasks and permission changes.</td><td role="cell" data-label="2. Send it to the SIEM">Forward by syslog or the SIEM connector.</td><td role="cell" data-label="3. Prove it works">Take a test snapshot and find the event.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hypervisor host logs</th><td role="cell" data-label="1. Turn it on">Set a remote syslog target on every host, applied through a host profile.</td><td role="cell" data-label="2. Send it to the SIEM">Syslog over TLS to a collector.</td><td role="cell" data-label="3. Prove it works">Enable SSH on a test host and confirm the alert.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Platform identity source</th><td role="cell" data-label="1. Turn it on">Enable audit of the platform administrator groups.</td><td role="cell" data-label="2. Send it to the SIEM">Same pipeline as the directory logs.</td><td role="cell" data-label="3. Prove it works">Add a test account to an admin group.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup system audit log</th><td role="cell" data-label="1. Turn it on">Enable audit logging in the backup console.</td><td role="cell" data-label="2. Send it to the SIEM">Syslog or API collection.</td><td role="cell" data-label="3. Prove it works">Change a test job retention and find it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Virtual network logs</th><td role="cell" data-label="1. Turn it on">Enable logging on deny rules and rule changes.</td><td role="cell" data-label="2. Send it to the SIEM">Syslog to the SIEM.</td><td role="cell" data-label="3. Prove it works">Try a blocked connection between two test segments.</td></tr>
 </tbody>
 </table>
 </div>
@@ -255,15 +256,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios for a virtualisation platform, where one compromise can reach every machine at once.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Ransomware encrypts virtual disks from the hypervisor</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1486, T1059.012</span></td><td>Hypervisor host logs, management events</td><td>SSH or the shell is enabled, then many machines are powered off and encryption runs on the datastore.</td><td>Level 2: isolate the host</td></tr>
-<tr><th scope="row">Management server exploited from the network</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1190</span></td><td>Management server events, network logs</td><td>Unexpected processes, web errors or new sessions on the management server from a non-admin network.</td><td>Level 2: isolate the management server</td></tr>
-<tr><th scope="row">Stolen administrator account</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1078</span></td><td>Platform identity source, management events</td><td>An admin signs in from a new source or outside hours and changes permissions or exports machines.</td><td>Level 1: disable the account</td></tr>
-<tr><th scope="row">Domain controller disk copied</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1003.003</span></td><td>Management events</td><td>A snapshot, clone or disk export is taken of a domain controller or other tier-zero machine.</td><td>Level 1: revoke the session</td></tr>
-<tr><th scope="row">Malicious software package installed on a host</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1505.006</span></td><td>Hypervisor host logs</td><td>A package is installed with a lowered acceptance level or outside a change window.</td><td>Level 2: isolate the host</td></tr>
-<tr><th scope="row">Backups deleted or retention shortened</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1490</span></td><td>Backup system audit log</td><td>Restore points are deleted or retention is reduced by an unusual account.</td><td>Level 1: lock the account</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Ransomware encrypts virtual disks from the hypervisor</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1486, T1059.012</span></td><td role="cell" data-label="Log sources">Hypervisor host logs, management events</td><td role="cell" data-label="Use case logic">SSH or the shell is enabled, then many machines are powered off and encryption runs on the datastore.</td><td role="cell" data-label="First containment">Level 2: isolate the host</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Management server exploited from the network</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1190</span></td><td role="cell" data-label="Log sources">Management server events, network logs</td><td role="cell" data-label="Use case logic">Unexpected processes, web errors or new sessions on the management server from a non-admin network.</td><td role="cell" data-label="First containment">Level 2: isolate the management server</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen administrator account</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1078</span></td><td role="cell" data-label="Log sources">Platform identity source, management events</td><td role="cell" data-label="Use case logic">An admin signs in from a new source or outside hours and changes permissions or exports machines.</td><td role="cell" data-label="First containment">Level 1: disable the account</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Domain controller disk copied</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1003.003</span></td><td role="cell" data-label="Log sources">Management events</td><td role="cell" data-label="Use case logic">A snapshot, clone or disk export is taken of a domain controller or other tier-zero machine.</td><td role="cell" data-label="First containment">Level 1: revoke the session</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Malicious software package installed on a host</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1505.006</span></td><td role="cell" data-label="Log sources">Hypervisor host logs</td><td role="cell" data-label="Use case logic">A package is installed with a lowered acceptance level or outside a change window.</td><td role="cell" data-label="First containment">Level 2: isolate the host</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backups deleted or retention shortened</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1490</span></td><td role="cell" data-label="Log sources">Backup system audit log</td><td role="cell" data-label="Use case logic">Restore points are deleted or retention is reduced by an unusual account.</td><td role="cell" data-label="First containment">Level 1: lock the account</td></tr>
 </tbody>
 </table>
 </div>
@@ -280,18 +281,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Raise logging and snapshot affected machines</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable an administrator account or session</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable SSH and the shell on hosts</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disconnect one virtual machine from the network</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Isolate a host or the management server</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Isolate a whole cluster or storage network</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Raise logging and snapshot affected machines</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable an administrator account or session</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable SSH and the shell on hosts</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disconnect one virtual machine from the network</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Isolate a host or the management server</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Isolate a whole cluster or storage network</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One account or machine is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">All machines on the host or cluster may stop</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One account or machine is interrupted</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">All machines on the host or cluster may stop</td></tr>
 </tfoot>
 </table>
 </div>
@@ -300,12 +301,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Test and development clusters</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Production clusters</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Management and backup systems</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Test and development clusters</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Production clusters</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Management and backup systems</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -402,15 +403,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Hypervisor ransomware</th><td>Confirm encryption on the datastore and which hosts are affected.</td><td>Check every host for SSH use, new packages and the same admin account.</td><td>Isolate the affected hosts and the management server. Protect the backups.</td><td>Rebuild hosts from clean media. The infrastructure team patches the entry point and resets all platform credentials.</td><td>Restore machines from immutable backups in priority order and monitor closely.</td></tr>
-<tr><th scope="row">Management server exploited</th><td>Confirm the exploit attempt succeeded and the patch level.</td><td>Review all actions taken through the server and all host connections.</td><td>Isolate the server from all but the response team.</td><td>Rebuild or restore the server to a patched version and rotate its service accounts.</td><td>Reconnect hosts and verify permissions against the baseline.</td></tr>
-<tr><th scope="row">Stolen administrator account</th><td>Ask the administrator. Check the source and the actions.</td><td>List all changes, exports and new accounts made in the session.</td><td>Disable the account and end its sessions.</td><td>Undo the changes and find how the credential was taken.</td><td>Reissue the account with multi-factor authentication and review other admins.</td></tr>
-<tr><th scope="row">Backup tampering</th><td>Confirm the deletion was not an approved change.</td><td>Check which restore points remain and what else the account did.</td><td>Lock the account and protect remaining copies.</td><td>Remove the access path and restore the retention settings.</td><td>Run a full backup and a restore test.</td></tr>
-<tr><th scope="row">Domain controller disk copied</th><td>Confirm who took the snapshot or export and whether a change exists.</td><td>Find where the copy went. Assume all directory credentials are exposed.</td><td>Revoke the administrator session and delete the copy.</td><td>Run the directory credential reset in the Identity guide. Remove the excess platform rights.</td><td>Restrict snapshot and export rights on tier-zero machines and alert on them.</td></tr>
-<tr><th scope="row">Malicious software package on a host</th><td>Compare installed packages and the acceptance level with the baseline.</td><td>Check every host for the same package and the same administrator.</td><td>Move workloads off and isolate the host.</td><td>Reinstall the host from clean media. The infrastructure team resets host credentials and enforces signed packages.</td><td>Return the host after the hardening scan passes.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Hypervisor ransomware</th><td role="cell" data-label="Verify and triage">Confirm encryption on the datastore and which hosts are affected.</td><td role="cell" data-label="Scope">Check every host for SSH use, new packages and the same admin account.</td><td role="cell" data-label="Contain">Isolate the affected hosts and the management server. Protect the backups.</td><td role="cell" data-label="Eradicate">Rebuild hosts from clean media. The infrastructure team patches the entry point and resets all platform credentials.</td><td role="cell" data-label="Recover">Restore machines from immutable backups in priority order and monitor closely.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Management server exploited</th><td role="cell" data-label="Verify and triage">Confirm the exploit attempt succeeded and the patch level.</td><td role="cell" data-label="Scope">Review all actions taken through the server and all host connections.</td><td role="cell" data-label="Contain">Isolate the server from all but the response team.</td><td role="cell" data-label="Eradicate">Rebuild or restore the server to a patched version and rotate its service accounts.</td><td role="cell" data-label="Recover">Reconnect hosts and verify permissions against the baseline.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen administrator account</th><td role="cell" data-label="Verify and triage">Ask the administrator. Check the source and the actions.</td><td role="cell" data-label="Scope">List all changes, exports and new accounts made in the session.</td><td role="cell" data-label="Contain">Disable the account and end its sessions.</td><td role="cell" data-label="Eradicate">Undo the changes and find how the credential was taken.</td><td role="cell" data-label="Recover">Reissue the account with multi-factor authentication and review other admins.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup tampering</th><td role="cell" data-label="Verify and triage">Confirm the deletion was not an approved change.</td><td role="cell" data-label="Scope">Check which restore points remain and what else the account did.</td><td role="cell" data-label="Contain">Lock the account and protect remaining copies.</td><td role="cell" data-label="Eradicate">Remove the access path and restore the retention settings.</td><td role="cell" data-label="Recover">Run a full backup and a restore test.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Domain controller disk copied</th><td role="cell" data-label="Verify and triage">Confirm who took the snapshot or export and whether a change exists.</td><td role="cell" data-label="Scope">Find where the copy went. Assume all directory credentials are exposed.</td><td role="cell" data-label="Contain">Revoke the administrator session and delete the copy.</td><td role="cell" data-label="Eradicate">Run the directory credential reset in the Identity guide. Remove the excess platform rights.</td><td role="cell" data-label="Recover">Restrict snapshot and export rights on tier-zero machines and alert on them.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Malicious software package on a host</th><td role="cell" data-label="Verify and triage">Compare installed packages and the acceptance level with the baseline.</td><td role="cell" data-label="Scope">Check every host for the same package and the same administrator.</td><td role="cell" data-label="Contain">Move workloads off and isolate the host.</td><td role="cell" data-label="Eradicate">Reinstall the host from clean media. The infrastructure team resets host credentials and enforces signed packages.</td><td role="cell" data-label="Recover">Return the host after the hardening scan passes.</td></tr>
 </tbody>
 </table>
 </div>
@@ -419,12 +420,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Management plane</th><td>Rebuild or restore the management server first, on an isolated network.</td><td>8 hours</td><td>Permissions and host list match the baseline.</td></tr>
-<tr><th scope="row">Hypervisor hosts</th><td>Reinstall from clean media and reapply the host profile.</td><td>24 hours</td><td>The hardening scan passes.</td></tr>
-<tr><th scope="row">Virtual machines</th><td>Restore from immutable backups, tier-zero systems first.</td><td>Tier zero 24 hours, others 72 hours</td><td>The owner confirms the service and data.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Management plane</th><td role="cell" data-label="How it is recovered">Rebuild or restore the management server first, on an isolated network.</td><td role="cell" data-label="Target time to restore">8 hours</td><td role="cell" data-label="Proof of recovery">Permissions and host list match the baseline.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hypervisor hosts</th><td role="cell" data-label="How it is recovered">Reinstall from clean media and reapply the host profile.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">The hardening scan passes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Virtual machines</th><td role="cell" data-label="How it is recovered">Restore from immutable backups, tier-zero systems first.</td><td role="cell" data-label="Target time to restore">Tier zero 24 hours, others 72 hours</td><td role="cell" data-label="Proof of recovery">The owner confirms the service and data.</td></tr>
 </tbody>
 </table>
 </div>
@@ -443,15 +444,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Hardening scan</th><td>Hosts match the baseline.</td><td>Run the benchmark scan on every host and the management server.</td><td>Every month</td><td>Infrastructure team</td></tr>
-<tr><th scope="row">Management reachability test</th><td>The management plane is isolated.</td><td>Try to reach management interfaces from a user network.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Enable SSH on a test host, take a snapshot of a tagged machine and delete a test backup.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Backup isolation test</th><td>Backups survive a platform compromise.</td><td>Try to delete a restore point with a platform administrator account.</td><td>Twice a year</td><td>Security engineering</td></tr>
-<tr><th scope="row">Full restore test</th><td>Recovery order works.</td><td>Restore a tier-zero machine and one application into an isolated network.</td><td>Twice a year</td><td>Infrastructure team</td></tr>
-<tr><th scope="row">Log coverage check</th><td>No host is silent.</td><td>Compare the host inventory with hosts seen in the SIEM in 24 hours.</td><td>Every week</td><td>SOC</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Hardening scan</th><td role="cell" data-label="What it proves">Hosts match the baseline.</td><td role="cell" data-label="How">Run the benchmark scan on every host and the management server.</td><td role="cell" data-label="How often">Every month</td><td role="cell" data-label="Owner">Infrastructure team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Management reachability test</th><td role="cell" data-label="What it proves">The management plane is isolated.</td><td role="cell" data-label="How">Try to reach management interfaces from a user network.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Enable SSH on a test host, take a snapshot of a tagged machine and delete a test backup.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup isolation test</th><td role="cell" data-label="What it proves">Backups survive a platform compromise.</td><td role="cell" data-label="How">Try to delete a restore point with a platform administrator account.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Full restore test</th><td role="cell" data-label="What it proves">Recovery order works.</td><td role="cell" data-label="How">Restore a tier-zero machine and one application into an isolated network.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Infrastructure team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Log coverage check</th><td role="cell" data-label="What it proves">No host is silent.</td><td role="cell" data-label="How">Compare the host inventory with hosts seen in the SIEM in 24 hours.</td><td role="cell" data-label="How often">Every week</td><td role="cell" data-label="Owner">SOC</td></tr>
 </tbody>
 </table>
 </div>
@@ -470,17 +471,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Hosts sending logs</td><td>Hosts seen in the SIEM in 24 hours, divided by all hosts.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
-<tr><th scope="row">Coverage</th><td>Machines with an owner and backup policy</td><td>Machines with both recorded, divided by all machines.</td><td>98% or more</td><td>Orphaned workloads.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Hosts on the current patch level</td><td>Hosts within the agreed patch age, divided by all hosts.</td><td>95% within 30 days</td><td>Exposure to known exploits.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Hosts passing the hardening scan</td><td>Passing hosts divided by all hosts.</td><td>98% or more</td><td>Configuration drift.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Snapshots older than 7 days</td><td>Count of old snapshots.</td><td>0 without an approved exception</td><td>Hidden data copies and storage risk.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to contain</td><td>Median time from alert to containment.</td><td>Under 1 hour</td><td>Whether pre-approved levels work.</td></tr>
-<tr><th scope="row">Recovery</th><td>Restore test pass rate</td><td>Restore tests passed, divided by tests run.</td><td>95% or more</td><td>Whether recovery can be trusted.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Hosts sending logs</td><td role="cell" data-label="How to measure it">Hosts seen in the SIEM in 24 hours, divided by all hosts.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where the SOC is blind.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Machines with an owner and backup policy</td><td role="cell" data-label="How to measure it">Machines with both recorded, divided by all machines.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Orphaned workloads.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Hosts on the current patch level</td><td role="cell" data-label="How to measure it">Hosts within the agreed patch age, divided by all hosts.</td><td role="cell" data-label="Target">95% within 30 days</td><td role="cell" data-label="What it tells you">Exposure to known exploits.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Hosts passing the hardening scan</td><td role="cell" data-label="How to measure it">Passing hosts divided by all hosts.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Configuration drift.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Snapshots older than 7 days</td><td role="cell" data-label="How to measure it">Count of old snapshots.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Hidden data copies and storage risk.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to contain</td><td role="cell" data-label="How to measure it">Median time from alert to containment.</td><td role="cell" data-label="Target">Under 1 hour</td><td role="cell" data-label="What it tells you">Whether pre-approved levels work.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Recovery</th><td role="cell" data-label="Metric">Restore test pass rate</td><td role="cell" data-label="How to measure it">Restore tests passed, divided by tests run.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Whether recovery can be trusted.</td></tr>
 </tbody>
 </table>
 </div>

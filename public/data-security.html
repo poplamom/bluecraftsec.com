@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -176,15 +177,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Data owner</th><th scope="col" style="width: 16%">Data custodian</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Classify data and approve access</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Apply encryption and access controls</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Run discovery and data loss prevention</th><td>Consulted</td><td>Consulted</td><td>Responsible</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Destroy data after retention</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Data owner</th><th role="columnheader" scope="col" style="width: 16%">Data custodian</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Classify data and approve access</th><td role="cell" data-label="Data owner">Responsible</td><td role="cell" data-label="Data custodian">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Apply encryption and access controls</th><td role="cell" data-label="Data owner">Accountable</td><td role="cell" data-label="Data custodian">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Run discovery and data loss prevention</th><td role="cell" data-label="Data owner">Consulted</td><td role="cell" data-label="Data custodian">Consulted</td><td role="cell" data-label="Security engineering">Responsible</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Data owner">Informed</td><td role="cell" data-label="Data custodian">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Data owner">Consulted</td><td role="cell" data-label="Data custodian">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Destroy data after retention</th><td role="cell" data-label="Data owner">Accountable</td><td role="cell" data-label="Data custodian">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -203,15 +204,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Data loss prevention events</th><td>Policy matches on email, web, cloud, endpoint and print, with user, data type and action.</td><td>Leakage use cases.</td><td>Must have</td></tr>
-<tr><th scope="row">File and object access log</th><td>Read, download, share and permission changes on stores with confidential or restricted data.</td><td>Bulk access and theft.</td><td>Must have</td></tr>
-<tr><th scope="row">Key management log</th><td>Key use, policy changes, key deletion and disabled keys.</td><td>Key misuse and destruction.</td><td>Must have</td></tr>
-<tr><th scope="row">Data discovery findings</th><td>Sensitive data found in unapproved locations, with owner.</td><td>Exposure before an incident.</td><td>Should have</td></tr>
-<tr><th scope="row">Web proxy upload log</th><td>Uploads by destination category and size.</td><td>Exfiltration to personal cloud storage.</td><td>Should have</td></tr>
-<tr><th scope="row">Removable media events</th><td>Devices connected and files written.</td><td>Exfiltration by USB.</td><td>Should have</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Data loss prevention events</th><td role="cell" data-label="What to collect">Policy matches on email, web, cloud, endpoint and print, with user, data type and action.</td><td role="cell" data-label="What it supports">Leakage use cases.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">File and object access log</th><td role="cell" data-label="What to collect">Read, download, share and permission changes on stores with confidential or restricted data.</td><td role="cell" data-label="What it supports">Bulk access and theft.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Key management log</th><td role="cell" data-label="What to collect">Key use, policy changes, key deletion and disabled keys.</td><td role="cell" data-label="What it supports">Key misuse and destruction.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data discovery findings</th><td role="cell" data-label="What to collect">Sensitive data found in unapproved locations, with owner.</td><td role="cell" data-label="What it supports">Exposure before an incident.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Web proxy upload log</th><td role="cell" data-label="What to collect">Uploads by destination category and size.</td><td role="cell" data-label="What it supports">Exfiltration to personal cloud storage.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Removable media events</th><td role="cell" data-label="What to collect">Devices connected and files written.</td><td role="cell" data-label="What it supports">Exfiltration by USB.</td><td role="cell" data-label="Priority">Should have</td></tr>
 </tbody>
 </table>
 </div>
@@ -219,14 +220,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Data loss prevention events</th><td>Enable policies in monitor mode for restricted data types first.</td><td>Vendor connector.</td><td>Send a message with sample restricted test data.</td></tr>
-<tr><th scope="row">File and object access log</th><td>Enable auditing on stores tagged confidential or restricted.</td><td>Cloud connector or agent.</td><td>Download a tagged test file.</td></tr>
-<tr><th scope="row">Key management log</th><td>Enable audit of key use and administration.</td><td>Cloud connector or syslog.</td><td>Disable and re-enable a test key.</td></tr>
-<tr><th scope="row">Data discovery findings</th><td>Schedule scans and assign findings to owners.</td><td>Tool connector or report.</td><td>Place a test file with sample data in an open share.</td></tr>
-<tr><th scope="row">Removable media events</th><td>Enable device control auditing on endpoints.</td><td>Endpoint agent.</td><td>Copy a test file to a USB drive.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Data loss prevention events</th><td role="cell" data-label="1. Turn it on">Enable policies in monitor mode for restricted data types first.</td><td role="cell" data-label="2. Send it to the SIEM">Vendor connector.</td><td role="cell" data-label="3. Prove it works">Send a message with sample restricted test data.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">File and object access log</th><td role="cell" data-label="1. Turn it on">Enable auditing on stores tagged confidential or restricted.</td><td role="cell" data-label="2. Send it to the SIEM">Cloud connector or agent.</td><td role="cell" data-label="3. Prove it works">Download a tagged test file.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Key management log</th><td role="cell" data-label="1. Turn it on">Enable audit of key use and administration.</td><td role="cell" data-label="2. Send it to the SIEM">Cloud connector or syslog.</td><td role="cell" data-label="3. Prove it works">Disable and re-enable a test key.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data discovery findings</th><td role="cell" data-label="1. Turn it on">Schedule scans and assign findings to owners.</td><td role="cell" data-label="2. Send it to the SIEM">Tool connector or report.</td><td role="cell" data-label="3. Prove it works">Place a test file with sample data in an open share.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Removable media events</th><td role="cell" data-label="1. Turn it on">Enable device control auditing on endpoints.</td><td role="cell" data-label="2. Send it to the SIEM">Endpoint agent.</td><td role="cell" data-label="3. Prove it works">Copy a test file to a USB drive.</td></tr>
 </tbody>
 </table>
 </div>
@@ -253,15 +254,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios in which data leaves, or could leave, your control.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Bulk download before leaving the company</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1530, T1213</span></td><td>File and object access log</td><td>A user in a notice period downloads far more than their baseline.</td><td>Level 1: suspend sharing and sync</td></tr>
-<tr><th scope="row">Upload to personal cloud storage or webmail</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1567.002</span></td><td>Data loss prevention, proxy upload log</td><td>Confidential data is uploaded to a non-company destination.</td><td>Level 1: block the destination</td></tr>
-<tr><th scope="row">Copy to removable media</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1052.001</span></td><td>Removable media events, data loss prevention</td><td>Restricted files are written to a USB device.</td><td>Level 1: block the device</td></tr>
-<tr><th scope="row">Sensitive data sent by email to the wrong or a personal address</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1048</span></td><td>Data loss prevention events</td><td>A message with restricted data goes to an outside or personal address.</td><td>Level 1: recall or quarantine</td></tr>
-<tr><th scope="row">Restricted data found in an open location</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1530</span></td><td>Data discovery findings</td><td>Discovery finds restricted data in a share or bucket open to everyone.</td><td>Level 1: restrict the location</td></tr>
-<tr><th scope="row">Encryption key disabled or scheduled for deletion</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1485</span></td><td>Key management log</td><td>A key that protects production data is disabled or set for deletion outside a change.</td><td>Level 1: cancel and lock the key</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Bulk download before leaving the company</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1530, T1213</span></td><td role="cell" data-label="Log sources">File and object access log</td><td role="cell" data-label="Use case logic">A user in a notice period downloads far more than their baseline.</td><td role="cell" data-label="First containment">Level 1: suspend sharing and sync</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Upload to personal cloud storage or webmail</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1567.002</span></td><td role="cell" data-label="Log sources">Data loss prevention, proxy upload log</td><td role="cell" data-label="Use case logic">Confidential data is uploaded to a non-company destination.</td><td role="cell" data-label="First containment">Level 1: block the destination</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Copy to removable media</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1052.001</span></td><td role="cell" data-label="Log sources">Removable media events, data loss prevention</td><td role="cell" data-label="Use case logic">Restricted files are written to a USB device.</td><td role="cell" data-label="First containment">Level 1: block the device</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Sensitive data sent by email to the wrong or a personal address</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1048</span></td><td role="cell" data-label="Log sources">Data loss prevention events</td><td role="cell" data-label="Use case logic">A message with restricted data goes to an outside or personal address.</td><td role="cell" data-label="First containment">Level 1: recall or quarantine</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Restricted data found in an open location</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1530</span></td><td role="cell" data-label="Log sources">Data discovery findings</td><td role="cell" data-label="Use case logic">Discovery finds restricted data in a share or bucket open to everyone.</td><td role="cell" data-label="First containment">Level 1: restrict the location</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Encryption key disabled or scheduled for deletion</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1485</span></td><td role="cell" data-label="Log sources">Key management log</td><td role="cell" data-label="Use case logic">A key that protects production data is disabled or set for deletion outside a change.</td><td role="cell" data-label="First containment">Level 1: cancel and lock the key</td></tr>
 </tbody>
 </table>
 </div>
@@ -278,18 +279,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Raise monitoring on a user or data set</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Quarantine a message or remove a share or link</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block one destination, device or upload channel</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Suspend sync and sharing for one user</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Suspend the user account</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Lock a data store to the response team</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Raise monitoring on a user or data set</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Quarantine a message or remove a share or link</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block one destination, device or upload channel</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Suspend sync and sharing for one user</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Suspend the user account</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Lock a data store to the response team</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One message, share or channel is blocked</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One user or one data store is unavailable</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One message, share or channel is blocked</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One user or one data store is unavailable</td></tr>
 </tfoot>
 </table>
 </div>
@@ -298,12 +299,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Internal data</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Confidential data</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Restricted and regulated data</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Internal data</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Confidential data</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Restricted and regulated data</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -400,15 +401,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Bulk download before leaving</th><td>Confirm the notice period with HR and the content with the data owner.</td><td>List what was taken and check email, cloud and USB for onward transfer.</td><td>Suspend sync and sharing. Suspend the account if transfer has begun.</td><td>Recover the device and company data. HR and legal handle the agreement with the person.</td><td>Review access for others in the same team.</td></tr>
-<tr><th scope="row">Upload to personal storage</th><td>Confirm the content and ask the user for the business reason.</td><td>Check for earlier uploads to the same destination.</td><td>Block the destination for the user or for everyone.</td><td>Ask the user to delete the copy and confirm in writing. Provide an approved way to share.</td><td>Tune the policy from monitor to block.</td></tr>
-<tr><th scope="row">Copy to removable media</th><td>Confirm the files and the device.</td><td>Check what else was copied to that device and others.</td><td>Block the device.</td><td>Recover the media and wipe it. Limit removable media to approved, encrypted devices.</td><td>Return access where there is a real need.</td></tr>
-<tr><th scope="row">Email to the wrong address</th><td>Confirm the recipient and the content.</td><td>Check whether the message was opened or forwarded.</td><td>Recall or quarantine the message.</td><td>Ask the recipient to delete it and confirm. Add a warning or block for that data type.</td><td>Assess notification duties with the privacy team.</td></tr>
-<tr><th scope="row">Restricted data in an open location</th><td>Confirm the class with the data owner.</td><td>Read the access log to see who opened it while it was open.</td><td>Restrict the location at once.</td><td>Move the data to an approved store. The custodian fixes the default permission.</td><td>Rerun discovery on similar locations.</td></tr>
-<tr><th scope="row">Key disabled or set for deletion</th><td>Check the change record and ask the actor.</td><td>List the data and services that depend on the key.</td><td>Cancel the deletion, re-enable the key and lock its policy.</td><td>Find how the actor gained key rights and remove them.</td><td>Separate key administration from data administration and alert on key state changes.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Bulk download before leaving</th><td role="cell" data-label="Verify and triage">Confirm the notice period with HR and the content with the data owner.</td><td role="cell" data-label="Scope">List what was taken and check email, cloud and USB for onward transfer.</td><td role="cell" data-label="Contain">Suspend sync and sharing. Suspend the account if transfer has begun.</td><td role="cell" data-label="Eradicate">Recover the device and company data. HR and legal handle the agreement with the person.</td><td role="cell" data-label="Recover">Review access for others in the same team.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Upload to personal storage</th><td role="cell" data-label="Verify and triage">Confirm the content and ask the user for the business reason.</td><td role="cell" data-label="Scope">Check for earlier uploads to the same destination.</td><td role="cell" data-label="Contain">Block the destination for the user or for everyone.</td><td role="cell" data-label="Eradicate">Ask the user to delete the copy and confirm in writing. Provide an approved way to share.</td><td role="cell" data-label="Recover">Tune the policy from monitor to block.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Copy to removable media</th><td role="cell" data-label="Verify and triage">Confirm the files and the device.</td><td role="cell" data-label="Scope">Check what else was copied to that device and others.</td><td role="cell" data-label="Contain">Block the device.</td><td role="cell" data-label="Eradicate">Recover the media and wipe it. Limit removable media to approved, encrypted devices.</td><td role="cell" data-label="Recover">Return access where there is a real need.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Email to the wrong address</th><td role="cell" data-label="Verify and triage">Confirm the recipient and the content.</td><td role="cell" data-label="Scope">Check whether the message was opened or forwarded.</td><td role="cell" data-label="Contain">Recall or quarantine the message.</td><td role="cell" data-label="Eradicate">Ask the recipient to delete it and confirm. Add a warning or block for that data type.</td><td role="cell" data-label="Recover">Assess notification duties with the privacy team.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Restricted data in an open location</th><td role="cell" data-label="Verify and triage">Confirm the class with the data owner.</td><td role="cell" data-label="Scope">Read the access log to see who opened it while it was open.</td><td role="cell" data-label="Contain">Restrict the location at once.</td><td role="cell" data-label="Eradicate">Move the data to an approved store. The custodian fixes the default permission.</td><td role="cell" data-label="Recover">Rerun discovery on similar locations.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Key disabled or set for deletion</th><td role="cell" data-label="Verify and triage">Check the change record and ask the actor.</td><td role="cell" data-label="Scope">List the data and services that depend on the key.</td><td role="cell" data-label="Contain">Cancel the deletion, re-enable the key and lock its policy.</td><td role="cell" data-label="Eradicate">Find how the actor gained key rights and remove them.</td><td role="cell" data-label="Recover">Separate key administration from data administration and alert on key state changes.</td></tr>
 </tbody>
 </table>
 </div>
@@ -417,12 +418,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Leaked data</th><td>Recover or confirm deletion of outside copies where possible, and rotate any credentials in the data.</td><td>72 hours</td><td>Written confirmation or a risk decision by the data owner.</td></tr>
-<tr><th scope="row">Damaged or deleted data</th><td>Restore from backup or version history.</td><td>24 hours</td><td>The data owner confirms integrity.</td></tr>
-<tr><th scope="row">Keys</th><td>Restore or rotate the key and re-encrypt.</td><td>4 hours</td><td>All dependent services read and write normally.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Leaked data</th><td role="cell" data-label="How it is recovered">Recover or confirm deletion of outside copies where possible, and rotate any credentials in the data.</td><td role="cell" data-label="Target time to restore">72 hours</td><td role="cell" data-label="Proof of recovery">Written confirmation or a risk decision by the data owner.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Damaged or deleted data</th><td role="cell" data-label="How it is recovered">Restore from backup or version history.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">The data owner confirms integrity.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Keys</th><td role="cell" data-label="How it is recovered">Restore or rotate the key and re-encrypt.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">All dependent services read and write normally.</td></tr>
 </tbody>
 </table>
 </div>
@@ -441,15 +442,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Exit test</th><td>Leakage controls block.</td><td>Send sample restricted data by email, web upload, cloud share and USB.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Discovery accuracy test</th><td>Discovery finds sensitive data.</td><td>Plant test files in several stores and check they are found.</td><td>Twice a year</td><td>Security engineering</td></tr>
-<tr><th scope="row">Access review</th><td>Access matches need.</td><td>Data owners recertify access to restricted data.</td><td>Every quarter</td><td>Data owner</td></tr>
-<tr><th scope="row">Encryption check</th><td>Stores and keys meet the standard.</td><td>Report unencrypted stores and keys older than 12 months.</td><td>Every quarter</td><td>Data custodian</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Download many tagged test files and disable a test key.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Retention check</th><td>Old data is destroyed.</td><td>Sample data sets past retention and check for deletion records.</td><td>Once a year</td><td>Data owner</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Exit test</th><td role="cell" data-label="What it proves">Leakage controls block.</td><td role="cell" data-label="How">Send sample restricted data by email, web upload, cloud share and USB.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Discovery accuracy test</th><td role="cell" data-label="What it proves">Discovery finds sensitive data.</td><td role="cell" data-label="How">Plant test files in several stores and check they are found.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Access review</th><td role="cell" data-label="What it proves">Access matches need.</td><td role="cell" data-label="How">Data owners recertify access to restricted data.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Data owner</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Encryption check</th><td role="cell" data-label="What it proves">Stores and keys meet the standard.</td><td role="cell" data-label="How">Report unencrypted stores and keys older than 12 months.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Data custodian</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Download many tagged test files and disable a test key.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Retention check</th><td role="cell" data-label="What it proves">Old data is destroyed.</td><td role="cell" data-label="How">Sample data sets past retention and check for deletion records.</td><td role="cell" data-label="How often">Once a year</td><td role="cell" data-label="Owner">Data owner</td></tr>
 </tbody>
 </table>
 </div>
@@ -468,17 +469,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Data stores scanned</td><td>Stores scanned in 90 days, divided by all in-scope stores.</td><td>98% or more</td><td>Where sensitive data may hide.</td></tr>
-<tr><th scope="row">Coverage</th><td>Exits under data loss prevention</td><td>Exit channels with an active policy, divided by all channels.</td><td>98% or more</td><td>Open exits.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Restricted data in open locations</td><td>Count of discovery findings.</td><td>0 without an approved exception</td><td>Exposure.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Unencrypted restricted stores</td><td>Count.</td><td>0 without an approved exception</td><td>Protection gaps.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Access reviews completed</td><td>Reviews done on time, divided by reviews due.</td><td>95% or more</td><td>Governance.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Data past retention</td><td>Count of data sets past retention without a reason.</td><td>0 without an approved exception</td><td>Unneeded risk.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to establish scope</td><td>Median time from alert to knowing what data and how many records.</td><td>Under 24 hours</td><td>Readiness for legal deadlines.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Data stores scanned</td><td role="cell" data-label="How to measure it">Stores scanned in 90 days, divided by all in-scope stores.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where sensitive data may hide.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Exits under data loss prevention</td><td role="cell" data-label="How to measure it">Exit channels with an active policy, divided by all channels.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Open exits.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Restricted data in open locations</td><td role="cell" data-label="How to measure it">Count of discovery findings.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Exposure.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Unencrypted restricted stores</td><td role="cell" data-label="How to measure it">Count.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Protection gaps.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Access reviews completed</td><td role="cell" data-label="How to measure it">Reviews done on time, divided by reviews due.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Governance.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Data past retention</td><td role="cell" data-label="How to measure it">Count of data sets past retention without a reason.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Unneeded risk.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to establish scope</td><td role="cell" data-label="How to measure it">Median time from alert to knowing what data and how many records.</td><td role="cell" data-label="Target">Under 24 hours</td><td role="cell" data-label="What it tells you">Readiness for legal deadlines.</td></tr>
 </tbody>
 </table>
 </div>

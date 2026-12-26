@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -176,15 +177,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Application team</th><th scope="col" style="width: 16%">Platform team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Approve base images</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Fix vulnerabilities in an image</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Run the pipeline and registry</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Retire images</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Application team</th><th role="columnheader" scope="col" style="width: 16%">Platform team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Approve base images</th><td role="cell" data-label="Application team">Consulted</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Fix vulnerabilities in an image</th><td role="cell" data-label="Application team">Responsible</td><td role="cell" data-label="Platform team">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Run the pipeline and registry</th><td role="cell" data-label="Application team">Informed</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Application team">Informed</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Application team">Consulted</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Retire images</th><td role="cell" data-label="Application team">Accountable</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -203,15 +204,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Registry audit log</th><td>Push, pull, delete and tag changes, with identity and source address.</td><td>Image tampering and theft.</td><td>Must have</td></tr>
-<tr><th scope="row">Pipeline and source control audit log</th><td>Pipeline definition changes, secret access, runner registration, branch protection changes and token creation.</td><td>Build compromise.</td><td>Must have</td></tr>
-<tr><th scope="row">Image scan results</th><td>Findings by image digest, with severity and fix availability.</td><td>Vulnerable image use cases.</td><td>Must have</td></tr>
-<tr><th scope="row">Runtime security events</th><td>Process, file and network activity inside containers.</td><td>Drift from the image and compromise.</td><td>Must have</td></tr>
-<tr><th scope="row">Admission and signature verification log</th><td>Accepted and rejected deployments with the reason.</td><td>Unsigned or untrusted images.</td><td>Should have</td></tr>
-<tr><th scope="row">Container host logs</th><td>Container runtime daemon events on hosts outside Kubernetes.</td><td>Stand-alone container hosts.</td><td>Conditional</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Registry audit log</th><td role="cell" data-label="What to collect">Push, pull, delete and tag changes, with identity and source address.</td><td role="cell" data-label="What it supports">Image tampering and theft.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline and source control audit log</th><td role="cell" data-label="What to collect">Pipeline definition changes, secret access, runner registration, branch protection changes and token creation.</td><td role="cell" data-label="What it supports">Build compromise.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Image scan results</th><td role="cell" data-label="What to collect">Findings by image digest, with severity and fix availability.</td><td role="cell" data-label="What it supports">Vulnerable image use cases.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Runtime security events</th><td role="cell" data-label="What to collect">Process, file and network activity inside containers.</td><td role="cell" data-label="What it supports">Drift from the image and compromise.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Admission and signature verification log</th><td role="cell" data-label="What to collect">Accepted and rejected deployments with the reason.</td><td role="cell" data-label="What it supports">Unsigned or untrusted images.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Container host logs</th><td role="cell" data-label="What to collect">Container runtime daemon events on hosts outside Kubernetes.</td><td role="cell" data-label="What it supports">Stand-alone container hosts.</td><td role="cell" data-label="Priority">Conditional</td></tr>
 </tbody>
 </table>
 </div>
@@ -219,14 +220,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Registry audit log</th><td>Enable audit or data access logging on the registry.</td><td>Cloud connector or the registry API.</td><td>Push and delete a test image.</td></tr>
-<tr><th scope="row">Pipeline and source control audit log</th><td>Enable the organisation audit log and streaming if the platform offers it.</td><td>Audit log stream or API polling.</td><td>Change a test pipeline file and create a test token.</td></tr>
-<tr><th scope="row">Image scan results</th><td>Scan on push and on a daily schedule.</td><td>Send findings by webhook or API.</td><td>Push a known vulnerable test image.</td></tr>
-<tr><th scope="row">Runtime security events</th><td>Deploy the sensor on every host that runs containers.</td><td>Vendor connector or syslog.</td><td>Write a new binary inside a test container and run it.</td></tr>
-<tr><th scope="row">Signature verification log</th><td>Enable verification in audit mode, then enforce.</td><td>Ship the admission controller logs.</td><td>Deploy an unsigned test image.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Registry audit log</th><td role="cell" data-label="1. Turn it on">Enable audit or data access logging on the registry.</td><td role="cell" data-label="2. Send it to the SIEM">Cloud connector or the registry API.</td><td role="cell" data-label="3. Prove it works">Push and delete a test image.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline and source control audit log</th><td role="cell" data-label="1. Turn it on">Enable the organisation audit log and streaming if the platform offers it.</td><td role="cell" data-label="2. Send it to the SIEM">Audit log stream or API polling.</td><td role="cell" data-label="3. Prove it works">Change a test pipeline file and create a test token.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Image scan results</th><td role="cell" data-label="1. Turn it on">Scan on push and on a daily schedule.</td><td role="cell" data-label="2. Send it to the SIEM">Send findings by webhook or API.</td><td role="cell" data-label="3. Prove it works">Push a known vulnerable test image.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Runtime security events</th><td role="cell" data-label="1. Turn it on">Deploy the sensor on every host that runs containers.</td><td role="cell" data-label="2. Send it to the SIEM">Vendor connector or syslog.</td><td role="cell" data-label="3. Prove it works">Write a new binary inside a test container and run it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Signature verification log</th><td role="cell" data-label="1. Turn it on">Enable verification in audit mode, then enforce.</td><td role="cell" data-label="2. Send it to the SIEM">Ship the admission controller logs.</td><td role="cell" data-label="3. Prove it works">Deploy an unsigned test image.</td></tr>
 </tbody>
 </table>
 </div>
@@ -253,15 +254,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios across build, store and run.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Malicious or tampered image in the registry</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1525</span></td><td>Registry audit log</td><td>An existing tag is overwritten, or an image is pushed by an identity that is not the pipeline.</td><td>Level 1: block the image</td></tr>
-<tr><th scope="row">Compromised dependency or base image</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1195.001</span></td><td>Image scan results, pipeline log</td><td>A build pulls a new unpinned dependency or base, or a scan finds malware in a layer.</td><td>Level 1: block the image</td></tr>
-<tr><th scope="row">Pipeline changed to steal secrets</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1677, T1552</span></td><td>Pipeline and source control audit log</td><td>A pipeline definition changes to print or send secrets, or a new runner is registered by an unusual account.</td><td>Level 2: stop the pipeline</td></tr>
-<tr><th scope="row">Unsigned or unknown image deployed</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1204.003</span></td><td>Admission log, runtime events</td><td>A container starts from a registry or digest that is not approved.</td><td>Level 1: stop the container</td></tr>
-<tr><th scope="row">New program runs inside a container</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1059, T1105</span></td><td>Runtime security events</td><td>A binary that is not in the image is written and executed, or a package manager runs in production.</td><td>Level 1: quarantine the container</td></tr>
-<tr><th scope="row">Container escapes to the host</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1611</span></td><td>Runtime security events, host logs</td><td>A container process touches the runtime socket, host mounts or kernel modules.</td><td>Level 2: isolate the host</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Malicious or tampered image in the registry</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1525</span></td><td role="cell" data-label="Log sources">Registry audit log</td><td role="cell" data-label="Use case logic">An existing tag is overwritten, or an image is pushed by an identity that is not the pipeline.</td><td role="cell" data-label="First containment">Level 1: block the image</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Compromised dependency or base image</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1195.001</span></td><td role="cell" data-label="Log sources">Image scan results, pipeline log</td><td role="cell" data-label="Use case logic">A build pulls a new unpinned dependency or base, or a scan finds malware in a layer.</td><td role="cell" data-label="First containment">Level 1: block the image</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline changed to steal secrets</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1677, T1552</span></td><td role="cell" data-label="Log sources">Pipeline and source control audit log</td><td role="cell" data-label="Use case logic">A pipeline definition changes to print or send secrets, or a new runner is registered by an unusual account.</td><td role="cell" data-label="First containment">Level 2: stop the pipeline</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Unsigned or unknown image deployed</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1204.003</span></td><td role="cell" data-label="Log sources">Admission log, runtime events</td><td role="cell" data-label="Use case logic">A container starts from a registry or digest that is not approved.</td><td role="cell" data-label="First containment">Level 1: stop the container</td></tr>
+<tr role="row"><th role="rowheader" scope="row">New program runs inside a container</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1059, T1105</span></td><td role="cell" data-label="Log sources">Runtime security events</td><td role="cell" data-label="Use case logic">A binary that is not in the image is written and executed, or a package manager runs in production.</td><td role="cell" data-label="First containment">Level 1: quarantine the container</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Container escapes to the host</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1611</span></td><td role="cell" data-label="Log sources">Runtime security events, host logs</td><td role="cell" data-label="Use case logic">A container process touches the runtime socket, host mounts or kernel modules.</td><td role="cell" data-label="First containment">Level 2: isolate the host</td></tr>
 </tbody>
 </table>
 </div>
@@ -278,18 +279,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Keep the image and capture the container file system</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block one image digest in the registry and at admission</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Stop or quarantine one container</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke a pipeline token or registry credential</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Stop the pipeline for a repository</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Isolate the host or freeze the registry</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Keep the image and capture the container file system</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block one image digest in the registry and at admission</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stop or quarantine one container</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke a pipeline token or registry credential</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stop the pipeline for a repository</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Isolate the host or freeze the registry</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One image or container is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Releases stop or a host is offline</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One image or container is interrupted</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Releases stop or a host is offline</td></tr>
 </tfoot>
 </table>
 </div>
@@ -298,12 +299,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Development images and pipelines</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Production images</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Shared base images and signing keys</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Development images and pipelines</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Production images</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Shared base images and signing keys</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -400,15 +401,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Tampered image</th><td>Compare the digest with the pipeline record. Confirm who pushed it.</td><td>Find every cluster and host that pulled the digest.</td><td>Block the digest and stop the containers.</td><td>Delete the image. Find how push rights were gained. The platform team rotates the credential.</td><td>Rebuild from source, sign and redeploy.</td></tr>
-<tr><th scope="row">Compromised dependency</th><td>Confirm the finding with a second scanner or the advisory.</td><td>Use the bill of materials to find every image with the component.</td><td>Block affected digests.</td><td>The application team pins a clean version and rebuilds.</td><td>Redeploy and rotate secrets the workload held.</td></tr>
-<tr><th scope="row">Pipeline secret theft</th><td>Review the change and its author.</td><td>List all secrets the pipeline could read and all runs since the change.</td><td>Stop the pipeline and revoke its tokens.</td><td>Revert the change. Rotate every exposed secret.</td><td>Re-enable with branch protection and review rules.</td></tr>
-<tr><th scope="row">Container escape</th><td>Confirm host-level activity from the container.</td><td>Check the host and its neighbours for new processes and credentials.</td><td>Isolate the host.</td><td>Replace the host. Find the flaw or setting that allowed the escape. The platform team fixes it.</td><td>Move workloads to clean hosts and monitor.</td></tr>
-<tr><th scope="row">Unsigned or unknown image deployed</th><td>Confirm the registry and digest are not approved.</td><td>Find who deployed it and every place it runs.</td><td>Stop the containers and block the registry.</td><td>Remove the workload. Find how admission was bypassed. The platform team enforces verification.</td><td>Deploy the approved image and test the policy.</td></tr>
-<tr><th scope="row">New program runs inside a container</th><td>Compare the running files with the image.</td><td>Check the same workload elsewhere and outbound connections.</td><td>Quarantine the container and keep its file system.</td><td>Find the entry point, usually an application flaw. The application team fixes it and rebuilds.</td><td>Redeploy with a read-only file system and rotate its secrets.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Tampered image</th><td role="cell" data-label="Verify and triage">Compare the digest with the pipeline record. Confirm who pushed it.</td><td role="cell" data-label="Scope">Find every cluster and host that pulled the digest.</td><td role="cell" data-label="Contain">Block the digest and stop the containers.</td><td role="cell" data-label="Eradicate">Delete the image. Find how push rights were gained. The platform team rotates the credential.</td><td role="cell" data-label="Recover">Rebuild from source, sign and redeploy.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Compromised dependency</th><td role="cell" data-label="Verify and triage">Confirm the finding with a second scanner or the advisory.</td><td role="cell" data-label="Scope">Use the bill of materials to find every image with the component.</td><td role="cell" data-label="Contain">Block affected digests.</td><td role="cell" data-label="Eradicate">The application team pins a clean version and rebuilds.</td><td role="cell" data-label="Recover">Redeploy and rotate secrets the workload held.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline secret theft</th><td role="cell" data-label="Verify and triage">Review the change and its author.</td><td role="cell" data-label="Scope">List all secrets the pipeline could read and all runs since the change.</td><td role="cell" data-label="Contain">Stop the pipeline and revoke its tokens.</td><td role="cell" data-label="Eradicate">Revert the change. Rotate every exposed secret.</td><td role="cell" data-label="Recover">Re-enable with branch protection and review rules.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Container escape</th><td role="cell" data-label="Verify and triage">Confirm host-level activity from the container.</td><td role="cell" data-label="Scope">Check the host and its neighbours for new processes and credentials.</td><td role="cell" data-label="Contain">Isolate the host.</td><td role="cell" data-label="Eradicate">Replace the host. Find the flaw or setting that allowed the escape. The platform team fixes it.</td><td role="cell" data-label="Recover">Move workloads to clean hosts and monitor.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Unsigned or unknown image deployed</th><td role="cell" data-label="Verify and triage">Confirm the registry and digest are not approved.</td><td role="cell" data-label="Scope">Find who deployed it and every place it runs.</td><td role="cell" data-label="Contain">Stop the containers and block the registry.</td><td role="cell" data-label="Eradicate">Remove the workload. Find how admission was bypassed. The platform team enforces verification.</td><td role="cell" data-label="Recover">Deploy the approved image and test the policy.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">New program runs inside a container</th><td role="cell" data-label="Verify and triage">Compare the running files with the image.</td><td role="cell" data-label="Scope">Check the same workload elsewhere and outbound connections.</td><td role="cell" data-label="Contain">Quarantine the container and keep its file system.</td><td role="cell" data-label="Eradicate">Find the entry point, usually an application flaw. The application team fixes it and rebuilds.</td><td role="cell" data-label="Recover">Redeploy with a read-only file system and rotate its secrets.</td></tr>
 </tbody>
 </table>
 </div>
@@ -417,12 +418,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Application images</th><td>Rebuild from source on a clean base and redeploy.</td><td>4 hours</td><td>Signature valid and scan clean.</td></tr>
-<tr><th scope="row">Base images</th><td>Publish a fixed base and trigger rebuilds of every dependent image.</td><td>24 hours</td><td>No dependent image uses the old digest.</td></tr>
-<tr><th scope="row">Pipeline and signing</th><td>Rotate signing keys and pipeline credentials, then re-sign current images.</td><td>24 hours</td><td>Verification passes with the new key only.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Application images</th><td role="cell" data-label="How it is recovered">Rebuild from source on a clean base and redeploy.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">Signature valid and scan clean.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Base images</th><td role="cell" data-label="How it is recovered">Publish a fixed base and trigger rebuilds of every dependent image.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">No dependent image uses the old digest.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline and signing</th><td role="cell" data-label="How it is recovered">Rotate signing keys and pipeline credentials, then re-sign current images.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">Verification passes with the new key only.</td></tr>
 </tbody>
 </table>
 </div>
@@ -441,15 +442,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Gate test</th><td>The pipeline blocks bad images.</td><td>Build a test image with a known critical vulnerability and a fake secret.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Signature test</th><td>Unsigned images cannot run.</td><td>Deploy an unsigned image and an image signed with the wrong key.</td><td>Every quarter</td><td>Platform team</td></tr>
-<tr><th scope="row">Registry rights review</th><td>Only the pipeline can push.</td><td>List identities with push or delete rights on production repositories.</td><td>Every quarter</td><td>Platform team</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Overwrite a test tag, run a new binary in a test container and change a test pipeline.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Bill of materials search</th><td>A component can be found fast.</td><td>Pick a library and time how long it takes to list every image that contains it.</td><td>Twice a year</td><td>Security engineering</td></tr>
-<tr><th scope="row">Rebuild drill</th><td>Everything can be rebuilt.</td><td>Rebuild all images of one service after a base image change and measure the time.</td><td>Twice a year</td><td>Application team</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Gate test</th><td role="cell" data-label="What it proves">The pipeline blocks bad images.</td><td role="cell" data-label="How">Build a test image with a known critical vulnerability and a fake secret.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Signature test</th><td role="cell" data-label="What it proves">Unsigned images cannot run.</td><td role="cell" data-label="How">Deploy an unsigned image and an image signed with the wrong key.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Platform team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Registry rights review</th><td role="cell" data-label="What it proves">Only the pipeline can push.</td><td role="cell" data-label="How">List identities with push or delete rights on production repositories.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Platform team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Overwrite a test tag, run a new binary in a test container and change a test pipeline.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Bill of materials search</th><td role="cell" data-label="What it proves">A component can be found fast.</td><td role="cell" data-label="How">Pick a library and time how long it takes to list every image that contains it.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Rebuild drill</th><td role="cell" data-label="What it proves">Everything can be rebuilt.</td><td role="cell" data-label="How">Rebuild all images of one service after a base image change and measure the time.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Application team</td></tr>
 </tbody>
 </table>
 </div>
@@ -468,17 +469,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Images built by the pipeline</td><td>Running images with a pipeline record, divided by all running images.</td><td>98% or more</td><td>Shadow builds.</td></tr>
-<tr><th scope="row">Coverage</th><td>Images with signature and bill of materials</td><td>Running images with both, divided by all running images.</td><td>98% or more</td><td>Traceability.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Critical fixable vulnerabilities running</td><td>Count of running images with a critical finding past the fix time.</td><td>0 without an approved exception</td><td>Real exposure, not registry noise.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Image age</td><td>Median age of running images.</td><td>30 days or less</td><td>How often teams rebuild.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Containers running as root</td><td>Count of production containers with root or privileged settings.</td><td>0 without an approved exception</td><td>Blast radius of a compromise.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to block an image</td><td>Median time from alert to the digest being blocked everywhere.</td><td>Under 1 hour</td><td>Speed of supply chain response.</td></tr>
-<tr><th scope="row">Response</th><td>Time to rebuild</td><td>Median time from a fixed base to all dependent images redeployed.</td><td>Under 24 hours</td><td>Recovery capacity.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Images built by the pipeline</td><td role="cell" data-label="How to measure it">Running images with a pipeline record, divided by all running images.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Shadow builds.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Images with signature and bill of materials</td><td role="cell" data-label="How to measure it">Running images with both, divided by all running images.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Traceability.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Critical fixable vulnerabilities running</td><td role="cell" data-label="How to measure it">Count of running images with a critical finding past the fix time.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Real exposure, not registry noise.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Image age</td><td role="cell" data-label="How to measure it">Median age of running images.</td><td role="cell" data-label="Target">30 days or less</td><td role="cell" data-label="What it tells you">How often teams rebuild.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Containers running as root</td><td role="cell" data-label="How to measure it">Count of production containers with root or privileged settings.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Blast radius of a compromise.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to block an image</td><td role="cell" data-label="How to measure it">Median time from alert to the digest being blocked everywhere.</td><td role="cell" data-label="Target">Under 1 hour</td><td role="cell" data-label="What it tells you">Speed of supply chain response.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to rebuild</td><td role="cell" data-label="How to measure it">Median time from a fixed base to all dependent images redeployed.</td><td role="cell" data-label="Target">Under 24 hours</td><td role="cell" data-label="What it tells you">Recovery capacity.</td></tr>
 </tbody>
 </table>
 </div>

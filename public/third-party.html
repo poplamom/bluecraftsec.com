@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -176,15 +177,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Business owner</th><th scope="col" style="width: 16%">Vendor management team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Own the supplier relationship and risk</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Run assessments</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Negotiate security terms</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Grant and review supplier access</th><td>Accountable</td><td>Consulted</td><td>Responsible</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Consulted</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Respond to a supplier incident</th><td>Accountable</td><td>Consulted</td><td>Consulted</td><td>Responsible</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Business owner</th><th role="columnheader" scope="col" style="width: 16%">Vendor management team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Own the supplier relationship and risk</th><td role="cell" data-label="Business owner">Responsible</td><td role="cell" data-label="Vendor management team">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Run assessments</th><td role="cell" data-label="Business owner">Consulted</td><td role="cell" data-label="Vendor management team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Negotiate security terms</th><td role="cell" data-label="Business owner">Accountable</td><td role="cell" data-label="Vendor management team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Grant and review supplier access</th><td role="cell" data-label="Business owner">Accountable</td><td role="cell" data-label="Vendor management team">Consulted</td><td role="cell" data-label="Security engineering">Responsible</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Business owner">Informed</td><td role="cell" data-label="Vendor management team">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Respond to a supplier incident</th><td role="cell" data-label="Business owner">Accountable</td><td role="cell" data-label="Vendor management team">Consulted</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Responsible</td></tr>
 </tbody>
 </table>
 </div>
@@ -203,15 +204,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Supplier account sign-ins</th><td>Sign-ins by supplier identities with source, time and multi-factor result.</td><td>Compromised supplier accounts.</td><td>Must have</td></tr>
-<tr><th scope="row">Remote access and privileged session log</th><td>Sessions through the supplier access gateway, with target and recording.</td><td>Misuse of access.</td><td>Must have</td></tr>
-<tr><th scope="row">Supplier integration and API logs</th><td>Calls made with supplier keys and service accounts, and data volumes.</td><td>Abuse of trusted connections.</td><td>Must have</td></tr>
-<tr><th scope="row">Email from supplier domains</th><td>Messages from supplier domains, with authentication results.</td><td>Phishing from a compromised supplier.</td><td>Should have</td></tr>
-<tr><th scope="row">Outside-in risk ratings and breach intelligence</th><td>Rating changes, leaked credentials and breach reports about your suppliers.</td><td>Early warning.</td><td>Should have</td></tr>
-<tr><th scope="row">Supplier incident notices</th><td>Formal notices from suppliers, recorded as tickets.</td><td>Tracking and deadlines.</td><td>Must have</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Supplier account sign-ins</th><td role="cell" data-label="What to collect">Sign-ins by supplier identities with source, time and multi-factor result.</td><td role="cell" data-label="What it supports">Compromised supplier accounts.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Remote access and privileged session log</th><td role="cell" data-label="What to collect">Sessions through the supplier access gateway, with target and recording.</td><td role="cell" data-label="What it supports">Misuse of access.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Supplier integration and API logs</th><td role="cell" data-label="What to collect">Calls made with supplier keys and service accounts, and data volumes.</td><td role="cell" data-label="What it supports">Abuse of trusted connections.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Email from supplier domains</th><td role="cell" data-label="What to collect">Messages from supplier domains, with authentication results.</td><td role="cell" data-label="What it supports">Phishing from a compromised supplier.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Outside-in risk ratings and breach intelligence</th><td role="cell" data-label="What to collect">Rating changes, leaked credentials and breach reports about your suppliers.</td><td role="cell" data-label="What it supports">Early warning.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Supplier incident notices</th><td role="cell" data-label="What to collect">Formal notices from suppliers, recorded as tickets.</td><td role="cell" data-label="What it supports">Tracking and deadlines.</td><td role="cell" data-label="Priority">Must have</td></tr>
 </tbody>
 </table>
 </div>
@@ -219,14 +220,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Supplier account sign-ins</th><td>Tag supplier identities in the directory so that they can be filtered.</td><td>Existing identity connector.</td><td>Sign in with a test supplier account.</td></tr>
-<tr><th scope="row">Remote access session log</th><td>Send all supplier access through one gateway.</td><td>Syslog or API.</td><td>Open a test session.</td></tr>
-<tr><th scope="row">Integration and API logs</th><td>Issue a separate key or account for each supplier.</td><td>Gateway or cloud connector.</td><td>Call a test endpoint with a supplier test key.</td></tr>
-<tr><th scope="row">Risk ratings and intelligence</th><td>Load the tier-one supplier list into the rating and intelligence tools.</td><td>Tool connector or webhook.</td><td>Confirm an alert on a test watch-list entry.</td></tr>
-<tr><th scope="row">Supplier incident notices</th><td>Publish one mailbox for supplier notices and link it to the ticket system.</td><td>Mailbox connector.</td><td>Send a test notice.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Supplier account sign-ins</th><td role="cell" data-label="1. Turn it on">Tag supplier identities in the directory so that they can be filtered.</td><td role="cell" data-label="2. Send it to the SIEM">Existing identity connector.</td><td role="cell" data-label="3. Prove it works">Sign in with a test supplier account.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Remote access session log</th><td role="cell" data-label="1. Turn it on">Send all supplier access through one gateway.</td><td role="cell" data-label="2. Send it to the SIEM">Syslog or API.</td><td role="cell" data-label="3. Prove it works">Open a test session.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Integration and API logs</th><td role="cell" data-label="1. Turn it on">Issue a separate key or account for each supplier.</td><td role="cell" data-label="2. Send it to the SIEM">Gateway or cloud connector.</td><td role="cell" data-label="3. Prove it works">Call a test endpoint with a supplier test key.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Risk ratings and intelligence</th><td role="cell" data-label="1. Turn it on">Load the tier-one supplier list into the rating and intelligence tools.</td><td role="cell" data-label="2. Send it to the SIEM">Tool connector or webhook.</td><td role="cell" data-label="3. Prove it works">Confirm an alert on a test watch-list entry.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Supplier incident notices</th><td role="cell" data-label="1. Turn it on">Publish one mailbox for supplier notices and link it to the ticket system.</td><td role="cell" data-label="2. Send it to the SIEM">Mailbox connector.</td><td role="cell" data-label="3. Prove it works">Send a test notice.</td></tr>
 </tbody>
 </table>
 </div>
@@ -253,15 +254,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios in which the attack arrives through someone you trust.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Supplier announces a breach</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1199</span></td><td>Supplier incident notices, breach intelligence</td><td>A supplier with your data or with access to you reports or is reported to be compromised.</td><td>Level 1: limit the connection</td></tr>
-<tr><th scope="row">Supplier account used unusually</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1199, T1078</span></td><td>Supplier sign-ins, session log</td><td>A supplier account signs in from a new country, outside hours, or reaches systems outside its scope.</td><td>Level 1: disable the account</td></tr>
-<tr><th scope="row">Compromised software update from a supplier</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1195.002</span></td><td>Endpoint and network logs, advisories</td><td>A supplier product starts unusual processes or connections after an update, or the vendor issues an advisory.</td><td>Level 2: isolate the product</td></tr>
-<tr><th scope="row">Phishing or payment fraud from a supplier mailbox</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1566.002</span></td><td>Email logs</td><td>A real supplier address sends a link, an attachment or a change of bank details that does not fit the pattern.</td><td>Level 1: quarantine the messages</td></tr>
-<tr><th scope="row">Supplier integration pulls unusual data</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1199</span></td><td>Integration and API logs</td><td>A supplier key reads far more data than its baseline or calls new endpoints.</td><td>Level 1: revoke the key</td></tr>
-<tr><th scope="row">Critical supplier service is down</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1499</span></td><td>Service monitoring, supplier notices</td><td>A critical supplier service is unavailable, with or without a stated security cause.</td><td>Level 0: start the fallback</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Supplier announces a breach</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1199</span></td><td role="cell" data-label="Log sources">Supplier incident notices, breach intelligence</td><td role="cell" data-label="Use case logic">A supplier with your data or with access to you reports or is reported to be compromised.</td><td role="cell" data-label="First containment">Level 1: limit the connection</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Supplier account used unusually</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1199, T1078</span></td><td role="cell" data-label="Log sources">Supplier sign-ins, session log</td><td role="cell" data-label="Use case logic">A supplier account signs in from a new country, outside hours, or reaches systems outside its scope.</td><td role="cell" data-label="First containment">Level 1: disable the account</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Compromised software update from a supplier</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1195.002</span></td><td role="cell" data-label="Log sources">Endpoint and network logs, advisories</td><td role="cell" data-label="Use case logic">A supplier product starts unusual processes or connections after an update, or the vendor issues an advisory.</td><td role="cell" data-label="First containment">Level 2: isolate the product</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Phishing or payment fraud from a supplier mailbox</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1566.002</span></td><td role="cell" data-label="Log sources">Email logs</td><td role="cell" data-label="Use case logic">A real supplier address sends a link, an attachment or a change of bank details that does not fit the pattern.</td><td role="cell" data-label="First containment">Level 1: quarantine the messages</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Supplier integration pulls unusual data</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1199</span></td><td role="cell" data-label="Log sources">Integration and API logs</td><td role="cell" data-label="Use case logic">A supplier key reads far more data than its baseline or calls new endpoints.</td><td role="cell" data-label="First containment">Level 1: revoke the key</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Critical supplier service is down</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1499</span></td><td role="cell" data-label="Log sources">Service monitoring, supplier notices</td><td role="cell" data-label="Use case logic">A critical supplier service is unavailable, with or without a stated security cause.</td><td role="cell" data-label="First containment">Level 0: start the fallback</td></tr>
 </tbody>
 </table>
 </div>
@@ -278,18 +279,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Raise monitoring on supplier activity</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable one supplier account or end a session</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke one supplier key or token</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Quarantine mail from the supplier domain</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable all accounts and integrations for the supplier</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block network connections to and from the supplier</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Raise monitoring on supplier activity</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable one supplier account or end a session</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke one supplier key or token</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Quarantine mail from the supplier domain</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable all accounts and integrations for the supplier</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block network connections to and from the supplier</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One supplier user or integration is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The supplier cannot support you and linked processes stop</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One supplier user or integration is interrupted</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The supplier cannot support you and linked processes stop</td></tr>
 </tfoot>
 </table>
 </div>
@@ -298,12 +299,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Tier three: low-risk suppliers</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Tier two: suppliers with data or access</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Tier one: critical suppliers</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Tier three: low-risk suppliers</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Tier two: suppliers with data or access</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Tier one: critical suppliers</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -400,15 +401,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Supplier announces a breach</th><td>Call the supplier security contact. Ask what data and access of yours is affected.</td><td>List everything shared with and reachable by the supplier. Review their recent activity in your systems.</td><td>Limit the connection and rotate shared credentials.</td><td>Remove unneeded access. Ask for the supplier's findings and fixes in writing.</td><td>Reconnect in steps. Assess notification duties if your data was involved.</td></tr>
-<tr><th scope="row">Supplier account used unusually</th><td>Call the supplier contact to confirm who used the account.</td><td>Review the session and everything the account reached.</td><td>Disable the account and end sessions.</td><td>Undo changes made. The supplier resets and secures the account.</td><td>Reissue access through the gateway with approval for each session.</td></tr>
-<tr><th scope="row">Compromised software update</th><td>Confirm with the vendor advisory and your own telemetry.</td><td>Find every system running the affected version and hunt for the published indicators.</td><td>Isolate the product or block its outbound connections.</td><td>Remove or roll back the version and rotate credentials the product held. Use the Endpoint playbook for compromised hosts.</td><td>Install the fixed version after vendor confirmation.</td></tr>
-<tr><th scope="row">Phishing from a supplier mailbox</th><td>Call the supplier on a known number.</td><td>Find all recipients and anyone who clicked, replied or paid.</td><td>Quarantine the messages and hold further mail from the sender.</td><td>Run the Email playbook for affected users. Tell the supplier.</td><td>Release the hold after the supplier confirms the mailbox is secured. Verify any payment change by call-back.</td></tr>
-<tr><th scope="row">Integration pulls unusual data</th><td>Ask the supplier whether a change was made on their side.</td><td>List the data read and compare with the contract scope.</td><td>Revoke the key.</td><td>Reduce the integration to the scope it needs and add limits.</td><td>Issue a new key and monitor volumes.</td></tr>
-<tr><th scope="row">Critical supplier is down</th><td>Confirm the outage and ask whether it is a security incident.</td><td>Identify the business processes that depend on the service.</td><td>None on the supplier. Start the fallback.</td><td>If the cause is an attack, treat the connection as untrusted until told otherwise in writing.</td><td>Return to the service in steps and review the fallback.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Supplier announces a breach</th><td role="cell" data-label="Verify and triage">Call the supplier security contact. Ask what data and access of yours is affected.</td><td role="cell" data-label="Scope">List everything shared with and reachable by the supplier. Review their recent activity in your systems.</td><td role="cell" data-label="Contain">Limit the connection and rotate shared credentials.</td><td role="cell" data-label="Eradicate">Remove unneeded access. Ask for the supplier's findings and fixes in writing.</td><td role="cell" data-label="Recover">Reconnect in steps. Assess notification duties if your data was involved.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Supplier account used unusually</th><td role="cell" data-label="Verify and triage">Call the supplier contact to confirm who used the account.</td><td role="cell" data-label="Scope">Review the session and everything the account reached.</td><td role="cell" data-label="Contain">Disable the account and end sessions.</td><td role="cell" data-label="Eradicate">Undo changes made. The supplier resets and secures the account.</td><td role="cell" data-label="Recover">Reissue access through the gateway with approval for each session.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Compromised software update</th><td role="cell" data-label="Verify and triage">Confirm with the vendor advisory and your own telemetry.</td><td role="cell" data-label="Scope">Find every system running the affected version and hunt for the published indicators.</td><td role="cell" data-label="Contain">Isolate the product or block its outbound connections.</td><td role="cell" data-label="Eradicate">Remove or roll back the version and rotate credentials the product held. Use the Endpoint playbook for compromised hosts.</td><td role="cell" data-label="Recover">Install the fixed version after vendor confirmation.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Phishing from a supplier mailbox</th><td role="cell" data-label="Verify and triage">Call the supplier on a known number.</td><td role="cell" data-label="Scope">Find all recipients and anyone who clicked, replied or paid.</td><td role="cell" data-label="Contain">Quarantine the messages and hold further mail from the sender.</td><td role="cell" data-label="Eradicate">Run the Email playbook for affected users. Tell the supplier.</td><td role="cell" data-label="Recover">Release the hold after the supplier confirms the mailbox is secured. Verify any payment change by call-back.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Integration pulls unusual data</th><td role="cell" data-label="Verify and triage">Ask the supplier whether a change was made on their side.</td><td role="cell" data-label="Scope">List the data read and compare with the contract scope.</td><td role="cell" data-label="Contain">Revoke the key.</td><td role="cell" data-label="Eradicate">Reduce the integration to the scope it needs and add limits.</td><td role="cell" data-label="Recover">Issue a new key and monitor volumes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Critical supplier is down</th><td role="cell" data-label="Verify and triage">Confirm the outage and ask whether it is a security incident.</td><td role="cell" data-label="Scope">Identify the business processes that depend on the service.</td><td role="cell" data-label="Contain">None on the supplier. Start the fallback.</td><td role="cell" data-label="Eradicate">If the cause is an attack, treat the connection as untrusted until told otherwise in writing.</td><td role="cell" data-label="Recover">Return to the service in steps and review the fallback.</td></tr>
 </tbody>
 </table>
 </div>
@@ -417,12 +418,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Supplier access</th><td>Reissue named accounts and keys through the gateway after written assurance.</td><td>24 hours</td><td>An access review by the business owner.</td></tr>
-<tr><th scope="row">Shared data</th><td>Confirm with the supplier what was exposed and what was deleted.</td><td>72 hours</td><td>A written statement from the supplier.</td></tr>
-<tr><th scope="row">Dependent business process</th><td>Run on the fallback, then return to the supplier.</td><td>Within the recovery time of the process</td><td>The business owner confirms normal operation.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Supplier access</th><td role="cell" data-label="How it is recovered">Reissue named accounts and keys through the gateway after written assurance.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">An access review by the business owner.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Shared data</th><td role="cell" data-label="How it is recovered">Confirm with the supplier what was exposed and what was deleted.</td><td role="cell" data-label="Target time to restore">72 hours</td><td role="cell" data-label="Proof of recovery">A written statement from the supplier.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Dependent business process</th><td role="cell" data-label="How it is recovered">Run on the fallback, then return to the supplier.</td><td role="cell" data-label="Target time to restore">Within the recovery time of the process</td><td role="cell" data-label="Proof of recovery">The business owner confirms normal operation.</td></tr>
 </tbody>
 </table>
 </div>
@@ -441,15 +442,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Inventory check</th><td>No unknown suppliers.</td><td>Compare the inventory with payment records and with accounts and connections in your systems.</td><td>Twice a year</td><td>Vendor management team</td></tr>
-<tr><th scope="row">Assessment audit</th><td>Assessments are current.</td><td>Sample tier-one suppliers for a current assessment and tracked findings.</td><td>Every quarter</td><td>Vendor management team</td></tr>
-<tr><th scope="row">Access review</th><td>Supplier access matches need.</td><td>List supplier accounts, keys and connections with last use.</td><td>Every quarter</td><td>Business owner</td></tr>
-<tr><th scope="row">Contract check</th><td>Security terms are in place.</td><td>Sample contracts for incident notice, audit and exit clauses.</td><td>Once a year</td><td>Vendor management team</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Sign in with a test supplier account from an unusual location and call an API above baseline.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Supplier incident exercise</th><td>People and contacts work.</td><td>Tabletop a breach at a tier-one supplier, including a call to their real contact.</td><td>Once a year</td><td>Business owner</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Inventory check</th><td role="cell" data-label="What it proves">No unknown suppliers.</td><td role="cell" data-label="How">Compare the inventory with payment records and with accounts and connections in your systems.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Vendor management team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Assessment audit</th><td role="cell" data-label="What it proves">Assessments are current.</td><td role="cell" data-label="How">Sample tier-one suppliers for a current assessment and tracked findings.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Vendor management team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Access review</th><td role="cell" data-label="What it proves">Supplier access matches need.</td><td role="cell" data-label="How">List supplier accounts, keys and connections with last use.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Business owner</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contract check</th><td role="cell" data-label="What it proves">Security terms are in place.</td><td role="cell" data-label="How">Sample contracts for incident notice, audit and exit clauses.</td><td role="cell" data-label="How often">Once a year</td><td role="cell" data-label="Owner">Vendor management team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Sign in with a test supplier account from an unusual location and call an API above baseline.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Supplier incident exercise</th><td role="cell" data-label="What it proves">People and contacts work.</td><td role="cell" data-label="How">Tabletop a breach at a tier-one supplier, including a call to their real contact.</td><td role="cell" data-label="How often">Once a year</td><td role="cell" data-label="Owner">Business owner</td></tr>
 </tbody>
 </table>
 </div>
@@ -468,17 +469,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Suppliers in the inventory with a tier</td><td>Tiered suppliers divided by suppliers found in payment and access records.</td><td>98% or more</td><td>Unknown suppliers.</td></tr>
-<tr><th scope="row">Coverage</th><td>Tier-one suppliers assessed in 12 months</td><td>Count divided by all tier-one suppliers.</td><td>98% or more</td><td>Stale assurance.</td></tr>
-<tr><th scope="row">Coverage</th><td>Tier-one contracts with incident notice terms</td><td>Count divided by all tier-one contracts.</td><td>98% or more</td><td>Whether you would be told.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Open high-risk findings past due</td><td>Count across suppliers.</td><td>0 without an approved exception</td><td>Whether gaps get fixed.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Unused supplier accounts</td><td>Accounts with no use in 90 days.</td><td>0 without an approved exception</td><td>Standing access.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Suppliers without a security contact</td><td>Count in tier one.</td><td>0 without an approved exception</td><td>Readiness.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to limit a supplier connection</td><td>Median time from decision to access removed.</td><td>Under 1 hour</td><td>Speed of response.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Suppliers in the inventory with a tier</td><td role="cell" data-label="How to measure it">Tiered suppliers divided by suppliers found in payment and access records.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Unknown suppliers.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Tier-one suppliers assessed in 12 months</td><td role="cell" data-label="How to measure it">Count divided by all tier-one suppliers.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Stale assurance.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Tier-one contracts with incident notice terms</td><td role="cell" data-label="How to measure it">Count divided by all tier-one contracts.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Whether you would be told.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Open high-risk findings past due</td><td role="cell" data-label="How to measure it">Count across suppliers.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Whether gaps get fixed.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Unused supplier accounts</td><td role="cell" data-label="How to measure it">Accounts with no use in 90 days.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Standing access.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Suppliers without a security contact</td><td role="cell" data-label="How to measure it">Count in tier one.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Readiness.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to limit a supplier connection</td><td role="cell" data-label="How to measure it">Median time from decision to access removed.</td><td role="cell" data-label="Target">Under 1 hour</td><td role="cell" data-label="What it tells you">Speed of response.</td></tr>
 </tbody>
 </table>
 </div>

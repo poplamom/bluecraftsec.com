@@ -54,3 +54,24 @@ test("every guide has two flows that fit the window", () => {
     /[^-]width: \d{4}px/.test(t) ? "fixed width over 999px" : "",
   ].filter(Boolean)), []);
 });
+
+test("every table can turn into cards on a narrow screen", () => {
+  // tables.css shows data-label beside each value, so it must match the column heading.
+  const text = (s) => s.replace(/<[^>]+>/g, "").trim();
+  const bad = each((t, p) => {
+    const tables = t.match(/<table[\s>].*?<\/table>/gs) ?? [];
+    const out = tables.length && !t.includes('href="tables.css"') ? ["tables.css is not linked"] : [];
+    if (p !== "index.html" && !tables.length) out.push("no tables");
+    if (/<(table|tbody|thead|tfoot|tr|td)(?![^>]* role=)[\s>]/.test(tables.join(""))) out.push("table part without a role");
+    if (/<table[^>]*min-width/.test(t)) out.push("table with a fixed minimum width");
+    for (const table of tables) {
+      const heads = [...table.matchAll(/<th [^>]*scope="col"[^>]*>(.*?)<\/th>/gs)].map((m) => text(m[1]));
+      for (const [row] of table.split("</thead>")[1].matchAll(/<tr[\s>].*?<\/tr>/gs)) {
+        const labels = [...row.matchAll(/<td([^>]*)>/g)].map((m) => m[1].match(/data-label="([^"]*)"/)?.[1]);
+        if (labels.join("|") !== heads.slice(1).join("|")) out.push(`labels do not match: ${text(row).slice(0, 40)}`);
+      }
+    }
+    return out;
+  });
+  assert.deepEqual(bad, []);
+});
