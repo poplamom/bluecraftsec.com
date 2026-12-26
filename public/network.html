@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -178,15 +179,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Service owner</th><th scope="col" style="width: 16%">Network team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Approve the network design</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Harden and patch devices</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Approve a new flow between zones</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Decommission and wipe devices</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Service owner</th><th role="columnheader" scope="col" style="width: 16%">Network team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Approve the network design</th><td role="cell" data-label="Service owner">Consulted</td><td role="cell" data-label="Network team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Harden and patch devices</th><td role="cell" data-label="Service owner">Informed</td><td role="cell" data-label="Network team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Approve a new flow between zones</th><td role="cell" data-label="Service owner">Responsible</td><td role="cell" data-label="Network team">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Service owner">Informed</td><td role="cell" data-label="Network team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Service owner">Consulted</td><td role="cell" data-label="Network team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Decommission and wipe devices</th><td role="cell" data-label="Service owner">Informed</td><td role="cell" data-label="Network team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -205,16 +206,16 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">DNS query log</th><td>Client address, query name, type and response, from your resolvers.</td><td>Command and control, tunnelling, phishing clicks.</td><td>Must have</td></tr>
-<tr><th scope="row">Remote access gateway log</th><td>Sign-ins, failures, assigned address, device check result and session length.</td><td>Account takeover and edge exploitation.</td><td>Must have</td></tr>
-<tr><th scope="row">Network device administration log</th><td>Logins, commands run and configuration changes, from the central authentication server and syslog.</td><td>Device takeover and unapproved change.</td><td>Must have</td></tr>
-<tr><th scope="row">Web proxy or secure gateway log</th><td>User, destination, category, action and bytes.</td><td>Malware download and exfiltration.</td><td>Must have</td></tr>
-<tr><th scope="row">Flow records</th><td>Source, destination, port, bytes and duration at zone boundaries and the internet edge.</td><td>Scanning, lateral movement, exfiltration.</td><td>Should have</td></tr>
-<tr><th scope="row">DHCP and network access control log</th><td>Address leases, device identity and access decisions.</td><td>Finding which device had an address, and rogue devices.</td><td>Should have</td></tr>
-<tr><th scope="row">Network detection alerts</th><td>Alerts from an intrusion detection or network detection and response sensor.</td><td>Detection without tuning.</td><td>Conditional</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">DNS query log</th><td role="cell" data-label="What to collect">Client address, query name, type and response, from your resolvers.</td><td role="cell" data-label="What it supports">Command and control, tunnelling, phishing clicks.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Remote access gateway log</th><td role="cell" data-label="What to collect">Sign-ins, failures, assigned address, device check result and session length.</td><td role="cell" data-label="What it supports">Account takeover and edge exploitation.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Network device administration log</th><td role="cell" data-label="What to collect">Logins, commands run and configuration changes, from the central authentication server and syslog.</td><td role="cell" data-label="What it supports">Device takeover and unapproved change.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Web proxy or secure gateway log</th><td role="cell" data-label="What to collect">User, destination, category, action and bytes.</td><td role="cell" data-label="What it supports">Malware download and exfiltration.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Flow records</th><td role="cell" data-label="What to collect">Source, destination, port, bytes and duration at zone boundaries and the internet edge.</td><td role="cell" data-label="What it supports">Scanning, lateral movement, exfiltration.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">DHCP and network access control log</th><td role="cell" data-label="What to collect">Address leases, device identity and access decisions.</td><td role="cell" data-label="What it supports">Finding which device had an address, and rogue devices.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Network detection alerts</th><td role="cell" data-label="What to collect">Alerts from an intrusion detection or network detection and response sensor.</td><td role="cell" data-label="What it supports">Detection without tuning.</td><td role="cell" data-label="Priority">Conditional</td></tr>
 </tbody>
 </table>
 </div>
@@ -222,14 +223,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">DNS query log</th><td>Enable query logging or the analytic log on resolvers, or use a DNS security service.</td><td>Agent on the resolver or the service connector.</td><td>Resolve a test domain and find the client address.</td></tr>
-<tr><th scope="row">Remote access gateway log</th><td>Set logging for authentication and session events.</td><td>Syslog over TLS.</td><td>Sign in, then fail a sign-in with a test account.</td></tr>
-<tr><th scope="row">Device administration log</th><td>Enable command accounting to the central authentication server and syslog for configuration changes.</td><td>Syslog and the authentication server log.</td><td>Change a description on a test interface.</td></tr>
-<tr><th scope="row">Flow records</th><td>Export flows from boundary routers, firewalls or cloud flow logs.</td><td>Flow collector, with sampling noted.</td><td>Run a port scan between two test hosts.</td></tr>
-<tr><th scope="row">DHCP and access control log</th><td>Enable audit logging on DHCP servers and the access control system.</td><td>Agent or syslog.</td><td>Connect an unknown test device.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">DNS query log</th><td role="cell" data-label="1. Turn it on">Enable query logging or the analytic log on resolvers, or use a DNS security service.</td><td role="cell" data-label="2. Send it to the SIEM">Agent on the resolver or the service connector.</td><td role="cell" data-label="3. Prove it works">Resolve a test domain and find the client address.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Remote access gateway log</th><td role="cell" data-label="1. Turn it on">Set logging for authentication and session events.</td><td role="cell" data-label="2. Send it to the SIEM">Syslog over TLS.</td><td role="cell" data-label="3. Prove it works">Sign in, then fail a sign-in with a test account.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Device administration log</th><td role="cell" data-label="1. Turn it on">Enable command accounting to the central authentication server and syslog for configuration changes.</td><td role="cell" data-label="2. Send it to the SIEM">Syslog and the authentication server log.</td><td role="cell" data-label="3. Prove it works">Change a description on a test interface.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Flow records</th><td role="cell" data-label="1. Turn it on">Export flows from boundary routers, firewalls or cloud flow logs.</td><td role="cell" data-label="2. Send it to the SIEM">Flow collector, with sampling noted.</td><td role="cell" data-label="3. Prove it works">Run a port scan between two test hosts.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">DHCP and access control log</th><td role="cell" data-label="1. Turn it on">Enable audit logging on DHCP servers and the access control system.</td><td role="cell" data-label="2. Send it to the SIEM">Agent or syslog.</td><td role="cell" data-label="3. Prove it works">Connect an unknown test device.</td></tr>
 </tbody>
 </table>
 </div>
@@ -256,15 +257,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios that the network can see even when the endpoint cannot.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Internal network scan</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1046</span></td><td>Flow records, firewall logs</td><td>One source contacts many hosts or ports in a short time, outside known scanners.</td><td>Level 1: block the source port</td></tr>
-<tr><th scope="row">Command and control over DNS</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1071.004, T1568.002</span></td><td>DNS query log</td><td>Many long or random-looking subdomain queries to one domain, or queries to newly registered domains.</td><td>Level 1: sinkhole the domain</td></tr>
-<tr><th scope="row">Large outbound transfer</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1048, T1567</span></td><td>Proxy log, flow records</td><td>Outbound volume from one host is far above its baseline, or goes to a new destination.</td><td>Level 1: block the destination</td></tr>
-<tr><th scope="row">Edge device exploited</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1190, T1133</span></td><td>Remote access gateway log, device log</td><td>A VPN gateway shows web errors, new files or admin sessions from the internet, or a sign-in with no multi-factor step.</td><td>Level 2: isolate the device</td></tr>
-<tr><th scope="row">Unapproved change on a network device</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1601, T1685</span></td><td>Device administration log</td><td>A configuration change, new local account or image change with no change record.</td><td>Level 1: revoke the account</td></tr>
-<tr><th scope="row">Rogue device or traffic interception</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1557, T1200</span></td><td>DHCP and access control log</td><td>An unknown device joins a production network, or a second DHCP server or address conflict appears.</td><td>Level 1: shut the switch port</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Internal network scan</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1046</span></td><td role="cell" data-label="Log sources">Flow records, firewall logs</td><td role="cell" data-label="Use case logic">One source contacts many hosts or ports in a short time, outside known scanners.</td><td role="cell" data-label="First containment">Level 1: block the source port</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Command and control over DNS</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1071.004, T1568.002</span></td><td role="cell" data-label="Log sources">DNS query log</td><td role="cell" data-label="Use case logic">Many long or random-looking subdomain queries to one domain, or queries to newly registered domains.</td><td role="cell" data-label="First containment">Level 1: sinkhole the domain</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Large outbound transfer</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1048, T1567</span></td><td role="cell" data-label="Log sources">Proxy log, flow records</td><td role="cell" data-label="Use case logic">Outbound volume from one host is far above its baseline, or goes to a new destination.</td><td role="cell" data-label="First containment">Level 1: block the destination</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Edge device exploited</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1190, T1133</span></td><td role="cell" data-label="Log sources">Remote access gateway log, device log</td><td role="cell" data-label="Use case logic">A VPN gateway shows web errors, new files or admin sessions from the internet, or a sign-in with no multi-factor step.</td><td role="cell" data-label="First containment">Level 2: isolate the device</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Unapproved change on a network device</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1601, T1685</span></td><td role="cell" data-label="Log sources">Device administration log</td><td role="cell" data-label="Use case logic">A configuration change, new local account or image change with no change record.</td><td role="cell" data-label="First containment">Level 1: revoke the account</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Rogue device or traffic interception</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1557, T1200</span></td><td role="cell" data-label="Log sources">DHCP and access control log</td><td role="cell" data-label="Use case logic">An unknown device joins a production network, or a second DHCP server or address conflict appears.</td><td role="cell" data-label="First containment">Level 1: shut the switch port</td></tr>
 </tbody>
 </table>
 </div>
@@ -281,18 +282,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Capture packets and raise logging</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block one address, domain or URL</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Shut one switch port or move a device to quarantine</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable one remote access account</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block a whole segment at the zone boundary</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Isolate a network device or disable remote access for all users</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Capture packets and raise logging</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block one address, domain or URL</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Shut one switch port or move a device to quarantine</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable one remote access account</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block a whole segment at the zone boundary</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Isolate a network device or disable remote access for all users</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One device or destination is cut off</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">A site, segment or service is offline</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One device or destination is cut off</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">A site, segment or service is offline</td></tr>
 </tfoot>
 </table>
 </div>
@@ -301,12 +302,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">User and guest networks</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Server and data centre networks</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Core, internet edge and remote access</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">User and guest networks</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Server and data centre networks</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Core, internet edge and remote access</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -403,15 +404,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Command and control over DNS</th><td>Check the domain reputation and which clients query it.</td><td>Find every client that resolved the domain and what else they contacted.</td><td>Sinkhole the domain and isolate the clients.</td><td>Hand the clients to the Endpoint playbook to remove the malware.</td><td>Remove the sinkhole entry only when no client queries it.</td></tr>
-<tr><th scope="row">Edge device exploited</th><td>Compare the device version with the advisory. Check for known signs of compromise.</td><td>Review all sessions and accounts that used the device since the exposure began.</td><td>Isolate the device and move users to a backup gateway.</td><td>The network team reinstalls a patched image. Reset every credential that passed through it.</td><td>Return to service and watch sign-ins closely.</td></tr>
-<tr><th scope="row">Unapproved device change</th><td>Ask the administrator and check the change record.</td><td>Compare the configuration with the last backup. Check other devices for the same account.</td><td>Revoke the account and block management access.</td><td>Restore the configuration. Find how the account was gained.</td><td>Verify against the template and rotate device credentials.</td></tr>
-<tr><th scope="row">Large outbound transfer</th><td>Ask the owner whether the transfer is expected.</td><td>Identify the data, the destination and other hosts sending to it.</td><td>Block the destination and isolate the host.</td><td>Remove the tool or access used. Close the path in the proxy policy.</td><td>Follow your notification duties if data left.</td></tr>
-<tr><th scope="row">Internal network scan</th><td>Check the source against approved scanners and change records.</td><td>List what the source reached and any logins that followed.</td><td>Shut the source port or quarantine the device.</td><td>Hand the device to the Endpoint playbook. Close flows the scan showed should not exist.</td><td>Return the device when clean and tune the scanner allow list.</td></tr>
-<tr><th scope="row">Rogue device or traffic interception</th><td>Locate the switch port and inspect the device.</td><td>Check for interception: duplicate addresses, a second DHCP server, changed gateways.</td><td>Shut the port and remove the device.</td><td>Reset credentials that crossed the segment. The network team enables access control and DHCP protection on the port.</td><td>Bring the port back under access control and review the site.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Command and control over DNS</th><td role="cell" data-label="Verify and triage">Check the domain reputation and which clients query it.</td><td role="cell" data-label="Scope">Find every client that resolved the domain and what else they contacted.</td><td role="cell" data-label="Contain">Sinkhole the domain and isolate the clients.</td><td role="cell" data-label="Eradicate">Hand the clients to the Endpoint playbook to remove the malware.</td><td role="cell" data-label="Recover">Remove the sinkhole entry only when no client queries it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Edge device exploited</th><td role="cell" data-label="Verify and triage">Compare the device version with the advisory. Check for known signs of compromise.</td><td role="cell" data-label="Scope">Review all sessions and accounts that used the device since the exposure began.</td><td role="cell" data-label="Contain">Isolate the device and move users to a backup gateway.</td><td role="cell" data-label="Eradicate">The network team reinstalls a patched image. Reset every credential that passed through it.</td><td role="cell" data-label="Recover">Return to service and watch sign-ins closely.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Unapproved device change</th><td role="cell" data-label="Verify and triage">Ask the administrator and check the change record.</td><td role="cell" data-label="Scope">Compare the configuration with the last backup. Check other devices for the same account.</td><td role="cell" data-label="Contain">Revoke the account and block management access.</td><td role="cell" data-label="Eradicate">Restore the configuration. Find how the account was gained.</td><td role="cell" data-label="Recover">Verify against the template and rotate device credentials.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Large outbound transfer</th><td role="cell" data-label="Verify and triage">Ask the owner whether the transfer is expected.</td><td role="cell" data-label="Scope">Identify the data, the destination and other hosts sending to it.</td><td role="cell" data-label="Contain">Block the destination and isolate the host.</td><td role="cell" data-label="Eradicate">Remove the tool or access used. Close the path in the proxy policy.</td><td role="cell" data-label="Recover">Follow your notification duties if data left.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Internal network scan</th><td role="cell" data-label="Verify and triage">Check the source against approved scanners and change records.</td><td role="cell" data-label="Scope">List what the source reached and any logins that followed.</td><td role="cell" data-label="Contain">Shut the source port or quarantine the device.</td><td role="cell" data-label="Eradicate">Hand the device to the Endpoint playbook. Close flows the scan showed should not exist.</td><td role="cell" data-label="Recover">Return the device when clean and tune the scanner allow list.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Rogue device or traffic interception</th><td role="cell" data-label="Verify and triage">Locate the switch port and inspect the device.</td><td role="cell" data-label="Scope">Check for interception: duplicate addresses, a second DHCP server, changed gateways.</td><td role="cell" data-label="Contain">Shut the port and remove the device.</td><td role="cell" data-label="Eradicate">Reset credentials that crossed the segment. The network team enables access control and DHCP protection on the port.</td><td role="cell" data-label="Recover">Bring the port back under access control and review the site.</td></tr>
 </tbody>
 </table>
 </div>
@@ -420,12 +421,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Edge and remote access</th><td>Reinstall a patched image, restore configuration, rotate certificates and credentials.</td><td>8 hours</td><td>Integrity check from the vendor passes.</td></tr>
-<tr><th scope="row">Core and distribution</th><td>Restore the last known good configuration from backup.</td><td>4 hours</td><td>Configuration matches the template.</td></tr>
-<tr><th scope="row">Segments placed in isolation</th><td>Remove blocks in steps, the most critical service first.</td><td>24 hours</td><td>No alert returns in the watch period.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Edge and remote access</th><td role="cell" data-label="How it is recovered">Reinstall a patched image, restore configuration, rotate certificates and credentials.</td><td role="cell" data-label="Target time to restore">8 hours</td><td role="cell" data-label="Proof of recovery">Integrity check from the vendor passes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Core and distribution</th><td role="cell" data-label="How it is recovered">Restore the last known good configuration from backup.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">Configuration matches the template.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Segments placed in isolation</th><td role="cell" data-label="How it is recovered">Remove blocks in steps, the most critical service first.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">No alert returns in the watch period.</td></tr>
 </tbody>
 </table>
 </div>
@@ -444,15 +445,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Segmentation test</th><td>Zones are separated.</td><td>Scan from each zone to the others and compare with the approved flow list.</td><td>Twice a year</td><td>Security engineering</td></tr>
-<tr><th scope="row">Configuration compliance</th><td>Devices match the template.</td><td>Compare running configurations with the standard.</td><td>Every month</td><td>Network team</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Run a scan, query a test tunnelling domain and send a large test file out.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Remote access test</th><td>Multi-factor and device checks hold.</td><td>Try to connect with a password only and from an unmanaged device.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Restore test</th><td>Devices can be rebuilt.</td><td>Rebuild a spare device from the image and configuration backup.</td><td>Twice a year</td><td>Network team</td></tr>
-<tr><th scope="row">Containment drill</th><td>Blocks are fast.</td><td>Time a domain sinkhole, a port shutdown and a segment block.</td><td>Twice a year</td><td>SOC</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Segmentation test</th><td role="cell" data-label="What it proves">Zones are separated.</td><td role="cell" data-label="How">Scan from each zone to the others and compare with the approved flow list.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Configuration compliance</th><td role="cell" data-label="What it proves">Devices match the template.</td><td role="cell" data-label="How">Compare running configurations with the standard.</td><td role="cell" data-label="How often">Every month</td><td role="cell" data-label="Owner">Network team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Run a scan, query a test tunnelling domain and send a large test file out.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Remote access test</th><td role="cell" data-label="What it proves">Multi-factor and device checks hold.</td><td role="cell" data-label="How">Try to connect with a password only and from an unmanaged device.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Restore test</th><td role="cell" data-label="What it proves">Devices can be rebuilt.</td><td role="cell" data-label="How">Rebuild a spare device from the image and configuration backup.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Network team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Containment drill</th><td role="cell" data-label="What it proves">Blocks are fast.</td><td role="cell" data-label="How">Time a domain sinkhole, a port shutdown and a segment block.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">SOC</td></tr>
 </tbody>
 </table>
 </div>
@@ -471,17 +472,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Devices sending logs</td><td>Devices seen in the SIEM in 24 hours, divided by the inventory.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
-<tr><th scope="row">Coverage</th><td>DNS through logged resolvers</td><td>Clients using approved resolvers, divided by all clients.</td><td>98% or more</td><td>DNS visibility.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Devices past vendor support</td><td>Count of devices with no security updates.</td><td>0 without an approved exception</td><td>Unfixable exposure.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Edge devices patched in time</td><td>Edge devices patched within the target, divided by all edge devices.</td><td>95% within 7 days for critical</td><td>The most attacked surface.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Configuration drift</td><td>Devices that differ from the template, divided by all devices.</td><td>Under 5%</td><td>Unmanaged change.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to block</td><td>Median time from decision to a block in place.</td><td>Under 15 minutes</td><td>Speed of containment.</td></tr>
-<tr><th scope="row">Recovery</th><td>Restore test pass rate</td><td>Restore tests passed, divided by tests run.</td><td>95% or more</td><td>Whether devices can be rebuilt.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Devices sending logs</td><td role="cell" data-label="How to measure it">Devices seen in the SIEM in 24 hours, divided by the inventory.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where the SOC is blind.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">DNS through logged resolvers</td><td role="cell" data-label="How to measure it">Clients using approved resolvers, divided by all clients.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">DNS visibility.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Devices past vendor support</td><td role="cell" data-label="How to measure it">Count of devices with no security updates.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Unfixable exposure.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Edge devices patched in time</td><td role="cell" data-label="How to measure it">Edge devices patched within the target, divided by all edge devices.</td><td role="cell" data-label="Target">95% within 7 days for critical</td><td role="cell" data-label="What it tells you">The most attacked surface.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Configuration drift</td><td role="cell" data-label="How to measure it">Devices that differ from the template, divided by all devices.</td><td role="cell" data-label="Target">Under 5%</td><td role="cell" data-label="What it tells you">Unmanaged change.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to block</td><td role="cell" data-label="How to measure it">Median time from decision to a block in place.</td><td role="cell" data-label="Target">Under 15 minutes</td><td role="cell" data-label="What it tells you">Speed of containment.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Recovery</th><td role="cell" data-label="Metric">Restore test pass rate</td><td role="cell" data-label="How to measure it">Restore tests passed, divided by tests run.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Whether devices can be rebuilt.</td></tr>
 </tbody>
 </table>
 </div>

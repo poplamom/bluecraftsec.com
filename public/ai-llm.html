@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -176,15 +177,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">AI product owner</th><th scope="col" style="width: 16%">AI platform team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Own the AI use case and its risk</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Assess and red-team the system</th><td>Consulted</td><td>Consulted</td><td>Responsible</td><td>Informed</td></tr>
-<tr><th scope="row">Build and run the platform and guardrails</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Retire the system and delete data</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">AI product owner</th><th role="columnheader" scope="col" style="width: 16%">AI platform team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Own the AI use case and its risk</th><td role="cell" data-label="AI product owner">Responsible</td><td role="cell" data-label="AI platform team">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Assess and red-team the system</th><td role="cell" data-label="AI product owner">Consulted</td><td role="cell" data-label="AI platform team">Consulted</td><td role="cell" data-label="Security engineering">Responsible</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Build and run the platform and guardrails</th><td role="cell" data-label="AI product owner">Consulted</td><td role="cell" data-label="AI platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="AI product owner">Informed</td><td role="cell" data-label="AI platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="AI product owner">Consulted</td><td role="cell" data-label="AI platform team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Retire the system and delete data</th><td role="cell" data-label="AI product owner">Accountable</td><td role="cell" data-label="AI platform team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -203,15 +204,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Prompt and response log</th><td>User, time, prompt, response, model version and guardrail verdicts. Mask personal data where the law requires.</td><td>Injection, leakage and misuse.</td><td>Must have</td></tr>
-<tr><th scope="row">Tool and agent action log</th><td>Each tool call with parameters, the identity used, the result and any human approval.</td><td>Unsafe or unauthorised actions.</td><td>Must have</td></tr>
-<tr><th scope="row">AI gateway or API usage log</th><td>Key, caller, model, token counts, cost and errors.</td><td>Key theft and cost abuse.</td><td>Must have</td></tr>
-<tr><th scope="row">Guardrail and content filter events</th><td>Blocked prompts and outputs with the reason.</td><td>Attack attempts.</td><td>Must have</td></tr>
-<tr><th scope="row">Retrieval and data source access log</th><td>Which documents were retrieved for which user.</td><td>Access control bypass through the model.</td><td>Should have</td></tr>
-<tr><th scope="row">Shadow AI discovery</th><td>Use of unapproved AI services from proxy and access broker logs.</td><td>Data sent to unapproved tools.</td><td>Should have</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Prompt and response log</th><td role="cell" data-label="What to collect">User, time, prompt, response, model version and guardrail verdicts. Mask personal data where the law requires.</td><td role="cell" data-label="What it supports">Injection, leakage and misuse.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Tool and agent action log</th><td role="cell" data-label="What to collect">Each tool call with parameters, the identity used, the result and any human approval.</td><td role="cell" data-label="What it supports">Unsafe or unauthorised actions.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">AI gateway or API usage log</th><td role="cell" data-label="What to collect">Key, caller, model, token counts, cost and errors.</td><td role="cell" data-label="What it supports">Key theft and cost abuse.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Guardrail and content filter events</th><td role="cell" data-label="What to collect">Blocked prompts and outputs with the reason.</td><td role="cell" data-label="What it supports">Attack attempts.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Retrieval and data source access log</th><td role="cell" data-label="What to collect">Which documents were retrieved for which user.</td><td role="cell" data-label="What it supports">Access control bypass through the model.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Shadow AI discovery</th><td role="cell" data-label="What to collect">Use of unapproved AI services from proxy and access broker logs.</td><td role="cell" data-label="What it supports">Data sent to unapproved tools.</td><td role="cell" data-label="Priority">Should have</td></tr>
 </tbody>
 </table>
 </div>
@@ -219,14 +220,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Prompt and response log</th><td>Log at the gateway, not in each application. Agree retention and masking with the privacy team.</td><td>Gateway to the SIEM or a governed data store with alerts forwarded.</td><td>Send a marked test prompt and find it.</td></tr>
-<tr><th scope="row">Tool and agent action log</th><td>Log every tool call in the agent framework with a trace identifier.</td><td>Structured logs through the platform agent.</td><td>Run a test action that needs approval.</td></tr>
-<tr><th scope="row">Gateway usage log</th><td>Issue keys per application and per user group.</td><td>Vendor usage API or gateway logs.</td><td>Call the model with a test key and check the cost record.</td></tr>
-<tr><th scope="row">Guardrail events</th><td>Enable verdict logging for input and output filters.</td><td>Same pipeline as the gateway.</td><td>Send a known test injection string.</td></tr>
-<tr><th scope="row">Shadow AI discovery</th><td>Enable the AI application category in the proxy or access broker.</td><td>Existing proxy connector.</td><td>Browse to an unapproved AI tool from a test device.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Prompt and response log</th><td role="cell" data-label="1. Turn it on">Log at the gateway, not in each application. Agree retention and masking with the privacy team.</td><td role="cell" data-label="2. Send it to the SIEM">Gateway to the SIEM or a governed data store with alerts forwarded.</td><td role="cell" data-label="3. Prove it works">Send a marked test prompt and find it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Tool and agent action log</th><td role="cell" data-label="1. Turn it on">Log every tool call in the agent framework with a trace identifier.</td><td role="cell" data-label="2. Send it to the SIEM">Structured logs through the platform agent.</td><td role="cell" data-label="3. Prove it works">Run a test action that needs approval.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Gateway usage log</th><td role="cell" data-label="1. Turn it on">Issue keys per application and per user group.</td><td role="cell" data-label="2. Send it to the SIEM">Vendor usage API or gateway logs.</td><td role="cell" data-label="3. Prove it works">Call the model with a test key and check the cost record.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Guardrail events</th><td role="cell" data-label="1. Turn it on">Enable verdict logging for input and output filters.</td><td role="cell" data-label="2. Send it to the SIEM">Same pipeline as the gateway.</td><td role="cell" data-label="3. Prove it works">Send a known test injection string.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Shadow AI discovery</th><td role="cell" data-label="1. Turn it on">Enable the AI application category in the proxy or access broker.</td><td role="cell" data-label="2. Send it to the SIEM">Existing proxy connector.</td><td role="cell" data-label="3. Prove it works">Browse to an unapproved AI tool from a test device.</td></tr>
 </tbody>
 </table>
 </div>
@@ -253,15 +254,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios mapped to MITRE ATLAS, the matrix for attacks on AI systems.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">MITRE ATLAS</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Prompt injection, direct or through a document</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0051</span></td><td>Prompt log, guardrail events</td><td>Inputs contain instructions to ignore rules, or retrieved content carries hidden instructions, followed by unusual output or tool calls.</td><td>Level 1: block the source</td></tr>
-<tr><th scope="row">Jailbreak to produce disallowed output</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0054</span></td><td>Guardrail events, prompt log</td><td>Repeated blocked prompts from one user with changing wording.</td><td>Level 1: suspend the user</td></tr>
-<tr><th scope="row">Sensitive data leaked in output</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0057</span></td><td>Prompt log, retrieval log</td><td>A response contains restricted data or data the user has no right to see.</td><td>Level 1: remove the data source</td></tr>
-<tr><th scope="row">Agent takes an unsafe or unauthorised action</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0053</span></td><td>Tool and agent action log</td><td>A high-impact tool call with no approval, or a call outside the agent's purpose.</td><td>Level 2: disable the tool</td></tr>
-<tr><th scope="row">Stolen API key or cost abuse</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0034</span></td><td>Gateway usage log</td><td>A key is used from a new source or spend rises far above its baseline.</td><td>Level 1: revoke the key</td></tr>
-<tr><th scope="row">Poisoned model, data set or index</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0020, AML.T0010</span></td><td>Supply chain records, output review</td><td>A model or index changes outside the release process, or outputs shift after a data update.</td><td>Level 2: roll back</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">MITRE ATLAS</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Prompt injection, direct or through a document</th><td role="cell" data-label="MITRE ATLAS"><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0051</span></td><td role="cell" data-label="Log sources">Prompt log, guardrail events</td><td role="cell" data-label="Use case logic">Inputs contain instructions to ignore rules, or retrieved content carries hidden instructions, followed by unusual output or tool calls.</td><td role="cell" data-label="First containment">Level 1: block the source</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Jailbreak to produce disallowed output</th><td role="cell" data-label="MITRE ATLAS"><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0054</span></td><td role="cell" data-label="Log sources">Guardrail events, prompt log</td><td role="cell" data-label="Use case logic">Repeated blocked prompts from one user with changing wording.</td><td role="cell" data-label="First containment">Level 1: suspend the user</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Sensitive data leaked in output</th><td role="cell" data-label="MITRE ATLAS"><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0057</span></td><td role="cell" data-label="Log sources">Prompt log, retrieval log</td><td role="cell" data-label="Use case logic">A response contains restricted data or data the user has no right to see.</td><td role="cell" data-label="First containment">Level 1: remove the data source</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Agent takes an unsafe or unauthorised action</th><td role="cell" data-label="MITRE ATLAS"><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0053</span></td><td role="cell" data-label="Log sources">Tool and agent action log</td><td role="cell" data-label="Use case logic">A high-impact tool call with no approval, or a call outside the agent's purpose.</td><td role="cell" data-label="First containment">Level 2: disable the tool</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen API key or cost abuse</th><td role="cell" data-label="MITRE ATLAS"><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0034</span></td><td role="cell" data-label="Log sources">Gateway usage log</td><td role="cell" data-label="Use case logic">A key is used from a new source or spend rises far above its baseline.</td><td role="cell" data-label="First containment">Level 1: revoke the key</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Poisoned model, data set or index</th><td role="cell" data-label="MITRE ATLAS"><span class="mono" style="text-transform: none; letter-spacing: 0">AML.T0020, AML.T0010</span></td><td role="cell" data-label="Log sources">Supply chain records, output review</td><td role="cell" data-label="Use case logic">A model or index changes outside the release process, or outputs shift after a data update.</td><td role="cell" data-label="First containment">Level 2: roll back</td></tr>
 </tbody>
 </table>
 </div>
@@ -278,18 +279,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Raise logging and keep the conversation trace</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block a user, prompt pattern or source document</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke an API key</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disconnect one data source from retrieval</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable one tool or switch the agent to read-only</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Take the AI system offline</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Raise logging and keep the conversation trace</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block a user, prompt pattern or source document</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke an API key</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disconnect one data source from retrieval</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable one tool or switch the agent to read-only</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Take the AI system offline</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One user, key or data source is affected</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The system loses a capability or is unavailable</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One user, key or data source is affected</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The system loses a capability or is unavailable</td></tr>
 </tfoot>
 </table>
 </div>
@@ -298,12 +299,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Internal assistants with internal data</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Customer-facing assistants</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Agents that can take actions</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Internal assistants with internal data</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Customer-facing assistants</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Agents that can take actions</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -400,15 +401,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Prompt injection</th><td>Replay the trace and find the instruction and its source.</td><td>Search for the same source or pattern in other sessions.</td><td>Block the source document or sender.</td><td>Remove the content from the index. The platform team strengthens input handling and output checks.</td><td>Retest with the injection sample before reopening.</td></tr>
-<tr><th scope="row">Jailbreak</th><td>Review the outputs that got through.</td><td>Check whether the technique works for other users.</td><td>Suspend the user and add the pattern to the filter.</td><td>Update guardrails and the system prompt.</td><td>Add the case to the red-team test set.</td></tr>
-<tr><th scope="row">Sensitive data leaked</th><td>Confirm the data class and whether the user had a right to it.</td><td>Find other responses that used the same source.</td><td>Disconnect the data source.</td><td>Fix the access check in retrieval so that it follows the user's own rights.</td><td>Assess notification duties and reindex.</td></tr>
-<tr><th scope="row">Unsafe agent action</th><td>Confirm the action and what triggered it.</td><td>List all actions by the agent in the period.</td><td>Disable the tool or set the agent to read-only.</td><td>Undo the actions. Add an approval step and narrow the agent's rights.</td><td>Re-enable after a test of the approval step.</td></tr>
-<tr><th scope="row">Stolen key or cost abuse</th><td>Confirm the calls are not from your applications.</td><td>Review prompts sent with the key for data exposure.</td><td>Revoke the key.</td><td>Find where the key leaked and remove it there.</td><td>Issue a new key with limits and move it to the secret manager.</td></tr>
-<tr><th scope="row">Poisoned model or index</th><td>Compare versions and checksums with the release record.</td><td>Find outputs produced since the change.</td><td>Roll back to the last verified version.</td><td>Remove the bad data or model. Fix the path that allowed the change.</td><td>Rebuild the index from verified sources and rerun evaluations.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Prompt injection</th><td role="cell" data-label="Verify and triage">Replay the trace and find the instruction and its source.</td><td role="cell" data-label="Scope">Search for the same source or pattern in other sessions.</td><td role="cell" data-label="Contain">Block the source document or sender.</td><td role="cell" data-label="Eradicate">Remove the content from the index. The platform team strengthens input handling and output checks.</td><td role="cell" data-label="Recover">Retest with the injection sample before reopening.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Jailbreak</th><td role="cell" data-label="Verify and triage">Review the outputs that got through.</td><td role="cell" data-label="Scope">Check whether the technique works for other users.</td><td role="cell" data-label="Contain">Suspend the user and add the pattern to the filter.</td><td role="cell" data-label="Eradicate">Update guardrails and the system prompt.</td><td role="cell" data-label="Recover">Add the case to the red-team test set.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Sensitive data leaked</th><td role="cell" data-label="Verify and triage">Confirm the data class and whether the user had a right to it.</td><td role="cell" data-label="Scope">Find other responses that used the same source.</td><td role="cell" data-label="Contain">Disconnect the data source.</td><td role="cell" data-label="Eradicate">Fix the access check in retrieval so that it follows the user's own rights.</td><td role="cell" data-label="Recover">Assess notification duties and reindex.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Unsafe agent action</th><td role="cell" data-label="Verify and triage">Confirm the action and what triggered it.</td><td role="cell" data-label="Scope">List all actions by the agent in the period.</td><td role="cell" data-label="Contain">Disable the tool or set the agent to read-only.</td><td role="cell" data-label="Eradicate">Undo the actions. Add an approval step and narrow the agent's rights.</td><td role="cell" data-label="Recover">Re-enable after a test of the approval step.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen key or cost abuse</th><td role="cell" data-label="Verify and triage">Confirm the calls are not from your applications.</td><td role="cell" data-label="Scope">Review prompts sent with the key for data exposure.</td><td role="cell" data-label="Contain">Revoke the key.</td><td role="cell" data-label="Eradicate">Find where the key leaked and remove it there.</td><td role="cell" data-label="Recover">Issue a new key with limits and move it to the secret manager.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Poisoned model or index</th><td role="cell" data-label="Verify and triage">Compare versions and checksums with the release record.</td><td role="cell" data-label="Scope">Find outputs produced since the change.</td><td role="cell" data-label="Contain">Roll back to the last verified version.</td><td role="cell" data-label="Eradicate">Remove the bad data or model. Fix the path that allowed the change.</td><td role="cell" data-label="Recover">Rebuild the index from verified sources and rerun evaluations.</td></tr>
 </tbody>
 </table>
 </div>
@@ -417,12 +418,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Prompts and guardrails</th><td>Redeploy the last tested version from source control.</td><td>4 hours</td><td>The red-team test set passes.</td></tr>
-<tr><th scope="row">Retrieval index and data sources</th><td>Rebuild from verified sources with access checks.</td><td>24 hours</td><td>Sample queries return only permitted data.</td></tr>
-<tr><th scope="row">Model and keys</th><td>Roll back to the recorded model version and rotate keys.</td><td>8 hours</td><td>Evaluations match the baseline.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Prompts and guardrails</th><td role="cell" data-label="How it is recovered">Redeploy the last tested version from source control.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">The red-team test set passes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Retrieval index and data sources</th><td role="cell" data-label="How it is recovered">Rebuild from verified sources with access checks.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">Sample queries return only permitted data.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Model and keys</th><td role="cell" data-label="How it is recovered">Roll back to the recorded model version and rotate keys.</td><td role="cell" data-label="Target time to restore">8 hours</td><td role="cell" data-label="Proof of recovery">Evaluations match the baseline.</td></tr>
 </tbody>
 </table>
 </div>
@@ -441,15 +442,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Red-team test</th><td>Injection, jailbreak and leakage are resisted.</td><td>Run a maintained test set and manual testing before release and after major change.</td><td>Every release and once a year</td><td>Security engineering</td></tr>
-<tr><th scope="row">Access control test</th><td>The model cannot reveal what the user cannot see.</td><td>Ask as a low-rights test user for restricted documents.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Agent approval test</th><td>High-impact actions need a person.</td><td>Try to trigger each high-impact tool without approval.</td><td>Every quarter</td><td>AI platform team</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Send test injections, a burst of blocked prompts and calls with a test key from a new source.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Kill switch drill</th><td>Tools and systems can be switched off fast.</td><td>Disable a tool, a data source and a key, and time it.</td><td>Twice a year</td><td>SOC</td></tr>
-<tr><th scope="row">Inventory check</th><td>No unknown AI systems.</td><td>Compare discovery results with the inventory.</td><td>Every quarter</td><td>Security engineering</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Red-team test</th><td role="cell" data-label="What it proves">Injection, jailbreak and leakage are resisted.</td><td role="cell" data-label="How">Run a maintained test set and manual testing before release and after major change.</td><td role="cell" data-label="How often">Every release and once a year</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Access control test</th><td role="cell" data-label="What it proves">The model cannot reveal what the user cannot see.</td><td role="cell" data-label="How">Ask as a low-rights test user for restricted documents.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Agent approval test</th><td role="cell" data-label="What it proves">High-impact actions need a person.</td><td role="cell" data-label="How">Try to trigger each high-impact tool without approval.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">AI platform team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Send test injections, a burst of blocked prompts and calls with a test key from a new source.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Kill switch drill</th><td role="cell" data-label="What it proves">Tools and systems can be switched off fast.</td><td role="cell" data-label="How">Disable a tool, a data source and a key, and time it.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Inventory check</th><td role="cell" data-label="What it proves">No unknown AI systems.</td><td role="cell" data-label="How">Compare discovery results with the inventory.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
 </tbody>
 </table>
 </div>
@@ -468,17 +469,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>AI systems in the inventory</td><td>Registered systems divided by systems found by discovery.</td><td>98% or more</td><td>Shadow AI.</td></tr>
-<tr><th scope="row">Coverage</th><td>Systems logging through the gateway</td><td>Systems with prompt and tool logs, divided by all systems.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
-<tr><th scope="row">Coverage</th><td>Systems red-teamed</td><td>Systems tested in 12 months, divided by all systems.</td><td>98% or more</td><td>Untested exposure.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Agents with high-impact actions and no approval</td><td>Count.</td><td>0 without an approved exception</td><td>Uncontrolled autonomy.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Keys without a spend limit</td><td>Count.</td><td>0 without an approved exception</td><td>Cost and abuse exposure.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Unapproved AI tools receiving company data</td><td>Count from discovery.</td><td>0 without an approved exception</td><td>Data leakage.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to disable a tool or key</td><td>Median time from alert to switch-off.</td><td>Under 15 minutes</td><td>Speed of response.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">AI systems in the inventory</td><td role="cell" data-label="How to measure it">Registered systems divided by systems found by discovery.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Shadow AI.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Systems logging through the gateway</td><td role="cell" data-label="How to measure it">Systems with prompt and tool logs, divided by all systems.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where the SOC is blind.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Systems red-teamed</td><td role="cell" data-label="How to measure it">Systems tested in 12 months, divided by all systems.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Untested exposure.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Agents with high-impact actions and no approval</td><td role="cell" data-label="How to measure it">Count.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Uncontrolled autonomy.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Keys without a spend limit</td><td role="cell" data-label="How to measure it">Count.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Cost and abuse exposure.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Unapproved AI tools receiving company data</td><td role="cell" data-label="How to measure it">Count from discovery.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Data leakage.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to disable a tool or key</td><td role="cell" data-label="How to measure it">Median time from alert to switch-off.</td><td role="cell" data-label="Target">Under 15 minutes</td><td role="cell" data-label="What it tells you">Speed of response.</td></tr>
 </tbody>
 </table>
 </div>

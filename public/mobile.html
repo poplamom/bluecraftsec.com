@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -176,15 +177,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Device user</th><th scope="col" style="width: 16%">Mobility team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Set the mobile policy</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Enrol and keep the device compliant</th><td>Responsible</td><td>Accountable</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Report a lost device</th><td>Responsible</td><td>Informed</td><td>Informed</td><td>Accountable</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Informed</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Retire and wipe devices</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Device user</th><th role="columnheader" scope="col" style="width: 16%">Mobility team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Set the mobile policy</th><td role="cell" data-label="Device user">Consulted</td><td role="cell" data-label="Mobility team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Enrol and keep the device compliant</th><td role="cell" data-label="Device user">Responsible</td><td role="cell" data-label="Mobility team">Accountable</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Report a lost device</th><td role="cell" data-label="Device user">Responsible</td><td role="cell" data-label="Mobility team">Informed</td><td role="cell" data-label="Security engineering">Informed</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Device user">Informed</td><td role="cell" data-label="Mobility team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Device user">Informed</td><td role="cell" data-label="Mobility team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Retire and wipe devices</th><td role="cell" data-label="Device user">Consulted</td><td role="cell" data-label="Mobility team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -203,15 +204,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Device management events</th><td>Enrolment, compliance state changes, policy failures, wipe and lock actions.</td><td>Compliance drift and proof of response.</td><td>Must have</td></tr>
-<tr><th scope="row">Mobile threat defence alerts</th><td>Malicious apps, phishing links, risky networks, jailbreak or root detection.</td><td>Device compromise.</td><td>Must have</td></tr>
-<tr><th scope="row">Identity provider sign-in log</th><td>Sign-ins from mobile clients with device identity and compliance state.</td><td>Account takeover from a phone.</td><td>Must have</td></tr>
-<tr><th scope="row">Managed app protection events</th><td>Blocked copy, save or share actions and wipe of app data.</td><td>Data leakage.</td><td>Should have</td></tr>
-<tr><th scope="row">Mobile carrier or SIM change signals</th><td>SIM swap or number port notices, where your carrier or identity provider offers them.</td><td>SIM swap fraud.</td><td>Conditional</td></tr>
-<tr><th scope="row">Secure access or per-app VPN log</th><td>Connections from mobile apps to internal services.</td><td>Lateral access from a phone.</td><td>Should have</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Device management events</th><td role="cell" data-label="What to collect">Enrolment, compliance state changes, policy failures, wipe and lock actions.</td><td role="cell" data-label="What it supports">Compliance drift and proof of response.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mobile threat defence alerts</th><td role="cell" data-label="What to collect">Malicious apps, phishing links, risky networks, jailbreak or root detection.</td><td role="cell" data-label="What it supports">Device compromise.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Identity provider sign-in log</th><td role="cell" data-label="What to collect">Sign-ins from mobile clients with device identity and compliance state.</td><td role="cell" data-label="What it supports">Account takeover from a phone.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Managed app protection events</th><td role="cell" data-label="What to collect">Blocked copy, save or share actions and wipe of app data.</td><td role="cell" data-label="What it supports">Data leakage.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mobile carrier or SIM change signals</th><td role="cell" data-label="What to collect">SIM swap or number port notices, where your carrier or identity provider offers them.</td><td role="cell" data-label="What it supports">SIM swap fraud.</td><td role="cell" data-label="Priority">Conditional</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Secure access or per-app VPN log</th><td role="cell" data-label="What to collect">Connections from mobile apps to internal services.</td><td role="cell" data-label="What it supports">Lateral access from a phone.</td><td role="cell" data-label="Priority">Should have</td></tr>
 </tbody>
 </table>
 </div>
@@ -219,14 +220,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Device management events</th><td>Enable audit and compliance export in the management console.</td><td>Vendor connector or API.</td><td>Mark a test device non-compliant and find the event.</td></tr>
-<tr><th scope="row">Mobile threat defence alerts</th><td>Deploy the agent through device management and link it to compliance.</td><td>Vendor connector.</td><td>Open the vendor test phishing link on a test device.</td></tr>
-<tr><th scope="row">Identity provider sign-in log</th><td>Already covered if the Identity guide is in place.</td><td>Vendor connector.</td><td>Sign in from a test phone and check the device fields.</td></tr>
-<tr><th scope="row">Managed app protection events</th><td>Enable app protection reporting.</td><td>Same connector as device management.</td><td>Try to paste work text into a personal app.</td></tr>
-<tr><th scope="row">Secure access log</th><td>Enable connection logging for mobile clients.</td><td>Syslog or connector.</td><td>Open an internal site from a test phone.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Device management events</th><td role="cell" data-label="1. Turn it on">Enable audit and compliance export in the management console.</td><td role="cell" data-label="2. Send it to the SIEM">Vendor connector or API.</td><td role="cell" data-label="3. Prove it works">Mark a test device non-compliant and find the event.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mobile threat defence alerts</th><td role="cell" data-label="1. Turn it on">Deploy the agent through device management and link it to compliance.</td><td role="cell" data-label="2. Send it to the SIEM">Vendor connector.</td><td role="cell" data-label="3. Prove it works">Open the vendor test phishing link on a test device.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Identity provider sign-in log</th><td role="cell" data-label="1. Turn it on">Already covered if the Identity guide is in place.</td><td role="cell" data-label="2. Send it to the SIEM">Vendor connector.</td><td role="cell" data-label="3. Prove it works">Sign in from a test phone and check the device fields.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Managed app protection events</th><td role="cell" data-label="1. Turn it on">Enable app protection reporting.</td><td role="cell" data-label="2. Send it to the SIEM">Same connector as device management.</td><td role="cell" data-label="3. Prove it works">Try to paste work text into a personal app.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Secure access log</th><td role="cell" data-label="1. Turn it on">Enable connection logging for mobile clients.</td><td role="cell" data-label="2. Send it to the SIEM">Syslog or connector.</td><td role="cell" data-label="3. Prove it works">Open an internal site from a test phone.</td></tr>
 </tbody>
 </table>
 </div>
@@ -253,15 +254,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios from the ATT&amp;CK Mobile matrix and from common fraud against phone users.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK Mobile</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Phishing by text message or chat</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1660</span></td><td>Mobile threat defence, sign-in log</td><td>A user opens a link flagged as phishing, followed by a sign-in from a new device.</td><td>Level 1: revoke sessions</td></tr>
-<tr><th scope="row">Malicious or risky app installed</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1476</span></td><td>Mobile threat defence, device management</td><td>An app from outside the store or with known malicious behaviour is found on a device.</td><td>Level 1: block access</td></tr>
-<tr><th scope="row">Jailbroken or rooted device</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1404</span></td><td>Mobile threat defence, device management</td><td>The device reports a broken integrity check or root access.</td><td>Level 1: block access</td></tr>
-<tr><th scope="row">Lost or stolen device</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1461</span></td><td>User report, device management</td><td>A user reports a loss, or a device shows failed unlock attempts in a new location.</td><td>Level 2: remote lock and wipe</td></tr>
-<tr><th scope="row">SIM swap</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1451</span></td><td>Carrier signal, sign-in log</td><td>A number change notice is followed by password resets or one-time codes by text.</td><td>Level 1: remove text message as a factor</td></tr>
-<tr><th scope="row">Work data moved to personal apps</th><td>None: policy misuse</td><td>Managed app protection events</td><td>Repeated blocked attempts to copy, save or back up work data.</td><td>Level 0: observe and coach</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK Mobile</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Phishing by text message or chat</th><td role="cell" data-label="ATT&amp;CK Mobile"><span class="mono" style="text-transform: none; letter-spacing: 0">T1660</span></td><td role="cell" data-label="Log sources">Mobile threat defence, sign-in log</td><td role="cell" data-label="Use case logic">A user opens a link flagged as phishing, followed by a sign-in from a new device.</td><td role="cell" data-label="First containment">Level 1: revoke sessions</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Malicious or risky app installed</th><td role="cell" data-label="ATT&amp;CK Mobile"><span class="mono" style="text-transform: none; letter-spacing: 0">T1476</span></td><td role="cell" data-label="Log sources">Mobile threat defence, device management</td><td role="cell" data-label="Use case logic">An app from outside the store or with known malicious behaviour is found on a device.</td><td role="cell" data-label="First containment">Level 1: block access</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Jailbroken or rooted device</th><td role="cell" data-label="ATT&amp;CK Mobile"><span class="mono" style="text-transform: none; letter-spacing: 0">T1404</span></td><td role="cell" data-label="Log sources">Mobile threat defence, device management</td><td role="cell" data-label="Use case logic">The device reports a broken integrity check or root access.</td><td role="cell" data-label="First containment">Level 1: block access</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Lost or stolen device</th><td role="cell" data-label="ATT&amp;CK Mobile"><span class="mono" style="text-transform: none; letter-spacing: 0">T1461</span></td><td role="cell" data-label="Log sources">User report, device management</td><td role="cell" data-label="Use case logic">A user reports a loss, or a device shows failed unlock attempts in a new location.</td><td role="cell" data-label="First containment">Level 2: remote lock and wipe</td></tr>
+<tr role="row"><th role="rowheader" scope="row">SIM swap</th><td role="cell" data-label="ATT&amp;CK Mobile"><span class="mono" style="text-transform: none; letter-spacing: 0">T1451</span></td><td role="cell" data-label="Log sources">Carrier signal, sign-in log</td><td role="cell" data-label="Use case logic">A number change notice is followed by password resets or one-time codes by text.</td><td role="cell" data-label="First containment">Level 1: remove text message as a factor</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Work data moved to personal apps</th><td role="cell" data-label="ATT&amp;CK Mobile">None: policy misuse</td><td role="cell" data-label="Log sources">Managed app protection events</td><td role="cell" data-label="Use case logic">Repeated blocked attempts to copy, save or back up work data.</td><td role="cell" data-label="First containment">Level 0: observe and coach</td></tr>
 </tbody>
 </table>
 </div>
@@ -278,18 +279,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Raise monitoring and ask the user to confirm</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke sessions and tokens for the user</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block the device through conditional access</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Remove one managed app and its data</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Wipe the work profile or all managed apps</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Remote lock a company device</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Raise monitoring and ask the user to confirm</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke sessions and tokens for the user</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block the device through conditional access</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Remove one managed app and its data</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Wipe the work profile or all managed apps</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Remote lock a company device</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The user must sign in again or loses one app</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The user loses work access on that device</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The user must sign in again or loses one app</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">The user loses work access on that device</td></tr>
 </tfoot>
 </table>
 </div>
@@ -298,12 +299,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Personal devices with a work profile</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Company devices</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Executive and high-risk user devices</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Personal devices with a work profile</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Company devices</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Executive and high-risk user devices</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -400,15 +401,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Phishing on mobile</th><td>Check whether the user entered credentials.</td><td>Review sign-ins and account changes after the click.</td><td>Revoke sessions and reset credentials.</td><td>Remove any attacker device or method from the account.</td><td>Coach the user and watch the account.</td></tr>
-<tr><th scope="row">Malicious app</th><td>Confirm the verdict and how the app arrived.</td><td>Search all devices for the same app.</td><td>Block the device and remove the app.</td><td>The mobility team blocks the app in policy.</td><td>Restore access when the device is clean.</td></tr>
-<tr><th scope="row">Lost or stolen device</th><td>Confirm with the user and get the last known time.</td><td>Check for sign-ins or data access after the loss.</td><td>Revoke tokens, then lock and wipe.</td><td>Remove the device from the account and the directory.</td><td>Issue and enrol a replacement.</td></tr>
-<tr><th scope="row">SIM swap</th><td>Call the user on another channel.</td><td>Review resets and sign-ins since the number changed.</td><td>Remove text message factors and revoke sessions.</td><td>The user recovers the number with the carrier.</td><td>Re-enrol with an app or passkey factor.</td></tr>
-<tr><th scope="row">Jailbroken or rooted device</th><td>Confirm the integrity signal and ask the user.</td><td>Check what company data the device opened while in that state.</td><td>Block the device and wipe work data.</td><td>The user restores the device to factory state.</td><td>Re-enrol after the integrity check passes.</td></tr>
-<tr><th scope="row">Work data moved to personal apps</th><td>Review the blocked attempts and ask the user what they need.</td><td>Check for successful transfers by other routes such as mail or screenshots.</td><td>Usually none. Raise monitoring.</td><td>Give the user an approved way to do the task, or correct the behaviour with the manager.</td><td>Tune the app protection policy if a real need was blocked.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Phishing on mobile</th><td role="cell" data-label="Verify and triage">Check whether the user entered credentials.</td><td role="cell" data-label="Scope">Review sign-ins and account changes after the click.</td><td role="cell" data-label="Contain">Revoke sessions and reset credentials.</td><td role="cell" data-label="Eradicate">Remove any attacker device or method from the account.</td><td role="cell" data-label="Recover">Coach the user and watch the account.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Malicious app</th><td role="cell" data-label="Verify and triage">Confirm the verdict and how the app arrived.</td><td role="cell" data-label="Scope">Search all devices for the same app.</td><td role="cell" data-label="Contain">Block the device and remove the app.</td><td role="cell" data-label="Eradicate">The mobility team blocks the app in policy.</td><td role="cell" data-label="Recover">Restore access when the device is clean.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Lost or stolen device</th><td role="cell" data-label="Verify and triage">Confirm with the user and get the last known time.</td><td role="cell" data-label="Scope">Check for sign-ins or data access after the loss.</td><td role="cell" data-label="Contain">Revoke tokens, then lock and wipe.</td><td role="cell" data-label="Eradicate">Remove the device from the account and the directory.</td><td role="cell" data-label="Recover">Issue and enrol a replacement.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">SIM swap</th><td role="cell" data-label="Verify and triage">Call the user on another channel.</td><td role="cell" data-label="Scope">Review resets and sign-ins since the number changed.</td><td role="cell" data-label="Contain">Remove text message factors and revoke sessions.</td><td role="cell" data-label="Eradicate">The user recovers the number with the carrier.</td><td role="cell" data-label="Recover">Re-enrol with an app or passkey factor.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Jailbroken or rooted device</th><td role="cell" data-label="Verify and triage">Confirm the integrity signal and ask the user.</td><td role="cell" data-label="Scope">Check what company data the device opened while in that state.</td><td role="cell" data-label="Contain">Block the device and wipe work data.</td><td role="cell" data-label="Eradicate">The user restores the device to factory state.</td><td role="cell" data-label="Recover">Re-enrol after the integrity check passes.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Work data moved to personal apps</th><td role="cell" data-label="Verify and triage">Review the blocked attempts and ask the user what they need.</td><td role="cell" data-label="Scope">Check for successful transfers by other routes such as mail or screenshots.</td><td role="cell" data-label="Contain">Usually none. Raise monitoring.</td><td role="cell" data-label="Eradicate">Give the user an approved way to do the task, or correct the behaviour with the manager.</td><td role="cell" data-label="Recover">Tune the app protection policy if a real need was blocked.</td></tr>
 </tbody>
 </table>
 </div>
@@ -417,12 +418,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Personal device</th><td>Re-create the work profile and reinstall managed apps.</td><td>4 hours</td><td>The device reports compliant.</td></tr>
-<tr><th scope="row">Company device</th><td>Factory reset, automatic enrolment and app restore.</td><td>1 working day</td><td>The device reports compliant and the user confirms access.</td></tr>
-<tr><th scope="row">User account</th><td>Reset credentials and re-register sign-in methods.</td><td>4 hours</td><td>The user confirms the registered devices.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Personal device</th><td role="cell" data-label="How it is recovered">Re-create the work profile and reinstall managed apps.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">The device reports compliant.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Company device</th><td role="cell" data-label="How it is recovered">Factory reset, automatic enrolment and app restore.</td><td role="cell" data-label="Target time to restore">1 working day</td><td role="cell" data-label="Proof of recovery">The device reports compliant and the user confirms access.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">User account</th><td role="cell" data-label="How it is recovered">Reset credentials and re-register sign-in methods.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">The user confirms the registered devices.</td></tr>
 </tbody>
 </table>
 </div>
@@ -441,15 +442,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Unmanaged device test</th><td>Conditional access holds.</td><td>Try to open company mail from an unenrolled phone.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Compliance test</th><td>Old or weak devices are blocked.</td><td>Use a test device with an old version and no passcode.</td><td>Every quarter</td><td>Mobility team</td></tr>
-<tr><th scope="row">Data separation test</th><td>Work data stays in work apps.</td><td>Try copy, save and share from a work app to personal apps.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Lost device drill</th><td>Wipe is fast and complete.</td><td>Report a test device lost and time the revoke, lock and wipe.</td><td>Twice a year</td><td>SOC</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Open a test phishing link and install a test app flagged by the tool.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Leaver check</th><td>Work data leaves with the job.</td><td>Sample leavers and confirm their devices were wiped of work data.</td><td>Every quarter</td><td>Mobility team</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Unmanaged device test</th><td role="cell" data-label="What it proves">Conditional access holds.</td><td role="cell" data-label="How">Try to open company mail from an unenrolled phone.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Compliance test</th><td role="cell" data-label="What it proves">Old or weak devices are blocked.</td><td role="cell" data-label="How">Use a test device with an old version and no passcode.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Mobility team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data separation test</th><td role="cell" data-label="What it proves">Work data stays in work apps.</td><td role="cell" data-label="How">Try copy, save and share from a work app to personal apps.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Lost device drill</th><td role="cell" data-label="What it proves">Wipe is fast and complete.</td><td role="cell" data-label="How">Report a test device lost and time the revoke, lock and wipe.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Open a test phishing link and install a test app flagged by the tool.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Leaver check</th><td role="cell" data-label="What it proves">Work data leaves with the job.</td><td role="cell" data-label="How">Sample leavers and confirm their devices were wiped of work data.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Mobility team</td></tr>
 </tbody>
 </table>
 </div>
@@ -468,17 +469,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Devices enrolled</td><td>Devices under management, divided by devices seen signing in.</td><td>98% or more</td><td>Unmanaged access.</td></tr>
-<tr><th scope="row">Coverage</th><td>Devices with threat defence</td><td>Devices with an active agent, divided by enrolled devices.</td><td>98% or more</td><td>Detection gaps.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Devices on a current version</td><td>Devices within the update target, divided by all devices.</td><td>95% or more</td><td>Exposure to known flaws.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Non-compliant devices</td><td>Count of devices non-compliant for more than 7 days.</td><td>0 without an approved exception</td><td>Policy follow-through.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Unsupported models</td><td>Count of devices that no longer get updates.</td><td>0 without an approved exception</td><td>Unfixable exposure.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to wipe a lost device</td><td>Median time from report to tokens revoked and wipe sent.</td><td>Under 15 minutes</td><td>Speed of response.</td></tr>
-<tr><th scope="row">Response</th><td>Leaver devices wiped on time</td><td>Wipes completed by the last day, divided by leavers with devices.</td><td>98% or more</td><td>Offboarding quality.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Devices enrolled</td><td role="cell" data-label="How to measure it">Devices under management, divided by devices seen signing in.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Unmanaged access.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Devices with threat defence</td><td role="cell" data-label="How to measure it">Devices with an active agent, divided by enrolled devices.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Detection gaps.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Devices on a current version</td><td role="cell" data-label="How to measure it">Devices within the update target, divided by all devices.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Exposure to known flaws.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Non-compliant devices</td><td role="cell" data-label="How to measure it">Count of devices non-compliant for more than 7 days.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Policy follow-through.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Unsupported models</td><td role="cell" data-label="How to measure it">Count of devices that no longer get updates.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Unfixable exposure.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to wipe a lost device</td><td role="cell" data-label="How to measure it">Median time from report to tokens revoked and wipe sent.</td><td role="cell" data-label="Target">Under 15 minutes</td><td role="cell" data-label="What it tells you">Speed of response.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Leaver devices wiped on time</td><td role="cell" data-label="How to measure it">Wipes completed by the last day, divided by leavers with devices.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Offboarding quality.</td></tr>
 </tbody>
 </table>
 </div>

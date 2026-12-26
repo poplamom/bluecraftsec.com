@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -178,15 +179,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Application team</th><th scope="col" style="width: 16%">Platform team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Approve the cluster design</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Build and upgrade the cluster</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Fix findings in a workload</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Delete the cluster and its data</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Application team</th><th role="columnheader" scope="col" style="width: 16%">Platform team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Approve the cluster design</th><td role="cell" data-label="Application team">Consulted</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Build and upgrade the cluster</th><td role="cell" data-label="Application team">Informed</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Fix findings in a workload</th><td role="cell" data-label="Application team">Responsible</td><td role="cell" data-label="Platform team">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Application team">Informed</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Application team">Consulted</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Delete the cluster and its data</th><td role="cell" data-label="Application team">Accountable</td><td role="cell" data-label="Platform team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -205,15 +206,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">API server audit log</th><td>Who called which verb on which resource, from where, and the response code.</td><td>Almost every cluster use case.</td><td>Must have</td></tr>
-<tr><th scope="row">Runtime security events</th><td>Process starts, shells, file writes and network connections inside containers, from a sensor such as an eBPF agent.</td><td>Container compromise and escape.</td><td>Must have</td></tr>
-<tr><th scope="row">Cloud control plane audit log</th><td>Cluster create, update, node pool and role changes for managed clusters.</td><td>Changes made outside Kubernetes.</td><td>Must have</td></tr>
-<tr><th scope="row">Admission controller decisions</th><td>Denied and audited requests with the policy name.</td><td>Policy bypass attempts and drift.</td><td>Should have</td></tr>
-<tr><th scope="row">Ingress and network flow logs</th><td>Requests through the ingress controller and allowed or denied flows between pods.</td><td>Exploitation and lateral movement.</td><td>Should have</td></tr>
-<tr><th scope="row">Node operating system logs</th><td>Authentication, kubelet and container runtime logs from each node.</td><td>Node takeover.</td><td>Conditional</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">API server audit log</th><td role="cell" data-label="What to collect">Who called which verb on which resource, from where, and the response code.</td><td role="cell" data-label="What it supports">Almost every cluster use case.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Runtime security events</th><td role="cell" data-label="What to collect">Process starts, shells, file writes and network connections inside containers, from a sensor such as an eBPF agent.</td><td role="cell" data-label="What it supports">Container compromise and escape.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Cloud control plane audit log</th><td role="cell" data-label="What to collect">Cluster create, update, node pool and role changes for managed clusters.</td><td role="cell" data-label="What it supports">Changes made outside Kubernetes.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Admission controller decisions</th><td role="cell" data-label="What to collect">Denied and audited requests with the policy name.</td><td role="cell" data-label="What it supports">Policy bypass attempts and drift.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Ingress and network flow logs</th><td role="cell" data-label="What to collect">Requests through the ingress controller and allowed or denied flows between pods.</td><td role="cell" data-label="What it supports">Exploitation and lateral movement.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Node operating system logs</th><td role="cell" data-label="What to collect">Authentication, kubelet and container runtime logs from each node.</td><td role="cell" data-label="What it supports">Node takeover.</td><td role="cell" data-label="Priority">Conditional</td></tr>
 </tbody>
 </table>
 </div>
@@ -221,14 +222,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">API server audit log</th><td>Enable audit logging with a policy that records metadata for all requests and full requests for secrets access, role changes and exec.</td><td>On managed clusters, switch on the audit log type and export it. On your own clusters, ship the log file or use a webhook.</td><td>Run exec into a test pod and find the event.</td></tr>
-<tr><th scope="row">Runtime security events</th><td>Deploy the sensor as a daemon set on every node pool.</td><td>Send alerts through the vendor connector or syslog.</td><td>Start a shell in a test container.</td></tr>
-<tr><th scope="row">Cloud control plane audit log</th><td>Already covered if the Cloud guide is in place.</td><td>Cloud connector.</td><td>Change a test node pool.</td></tr>
-<tr><th scope="row">Admission decisions</th><td>Run policies in audit mode first, then enforce.</td><td>Ship the controller logs with the cluster log agent.</td><td>Apply a privileged test pod.</td></tr>
-<tr><th scope="row">Ingress and flow logs</th><td>Enable access logs on the ingress controller and flow logs in the network plugin.</td><td>Cluster log agent.</td><td>Send a test request and a blocked flow.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">API server audit log</th><td role="cell" data-label="1. Turn it on">Enable audit logging with a policy that records metadata for all requests and full requests for secrets access, role changes and exec.</td><td role="cell" data-label="2. Send it to the SIEM">On managed clusters, switch on the audit log type and export it. On your own clusters, ship the log file or use a webhook.</td><td role="cell" data-label="3. Prove it works">Run exec into a test pod and find the event.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Runtime security events</th><td role="cell" data-label="1. Turn it on">Deploy the sensor as a daemon set on every node pool.</td><td role="cell" data-label="2. Send it to the SIEM">Send alerts through the vendor connector or syslog.</td><td role="cell" data-label="3. Prove it works">Start a shell in a test container.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Cloud control plane audit log</th><td role="cell" data-label="1. Turn it on">Already covered if the Cloud guide is in place.</td><td role="cell" data-label="2. Send it to the SIEM">Cloud connector.</td><td role="cell" data-label="3. Prove it works">Change a test node pool.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Admission decisions</th><td role="cell" data-label="1. Turn it on">Run policies in audit mode first, then enforce.</td><td role="cell" data-label="2. Send it to the SIEM">Ship the controller logs with the cluster log agent.</td><td role="cell" data-label="3. Prove it works">Apply a privileged test pod.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Ingress and flow logs</th><td role="cell" data-label="1. Turn it on">Enable access logs on the ingress controller and flow logs in the network plugin.</td><td role="cell" data-label="2. Send it to the SIEM">Cluster log agent.</td><td role="cell" data-label="3. Prove it works">Send a test request and a blocked flow.</td></tr>
 </tbody>
 </table>
 </div>
@@ -255,15 +256,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios drawn from the ATT&amp;CK Containers matrix.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Shell opened inside a running container</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1609</span></td><td>API audit log, runtime events</td><td>An exec or attach request to a production pod by a person, or an interactive shell process inside a container.</td><td>Level 1: remove the access</td></tr>
-<tr><th scope="row">Privileged pod created to reach the node</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1610, T1611</span></td><td>API audit log, admission decisions</td><td>A pod is created with privileged mode, host namespaces or a host path mount outside system namespaces.</td><td>Level 1: delete the pod</td></tr>
-<tr><th scope="row">Service account token used from outside the cluster</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1552.007, T1078</span></td><td>API audit log</td><td>A service account calls the API from an address that is not a pod or node range.</td><td>Level 1: revoke the token</td></tr>
-<tr><th scope="row">Secrets listed or read in bulk</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1552.007</span></td><td>API audit log</td><td>One identity lists or gets secrets across namespaces in a short time.</td><td>Level 1: revoke the identity</td></tr>
-<tr><th scope="row">Cluster administrator rights granted</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1098.006</span></td><td>API audit log</td><td>A role binding to cluster administrator or a wildcard role is created outside the pipeline.</td><td>Level 1: remove the binding</td></tr>
-<tr><th scope="row">Unknown image runs and mines cryptocurrency</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1204.003, T1496</span></td><td>Runtime events, API audit log</td><td>A pod runs an image from outside the approved registry, or connects to mining pools with high CPU use.</td><td>Level 2: isolate the namespace</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Shell opened inside a running container</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1609</span></td><td role="cell" data-label="Log sources">API audit log, runtime events</td><td role="cell" data-label="Use case logic">An exec or attach request to a production pod by a person, or an interactive shell process inside a container.</td><td role="cell" data-label="First containment">Level 1: remove the access</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Privileged pod created to reach the node</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1610, T1611</span></td><td role="cell" data-label="Log sources">API audit log, admission decisions</td><td role="cell" data-label="Use case logic">A pod is created with privileged mode, host namespaces or a host path mount outside system namespaces.</td><td role="cell" data-label="First containment">Level 1: delete the pod</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Service account token used from outside the cluster</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1552.007, T1078</span></td><td role="cell" data-label="Log sources">API audit log</td><td role="cell" data-label="Use case logic">A service account calls the API from an address that is not a pod or node range.</td><td role="cell" data-label="First containment">Level 1: revoke the token</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Secrets listed or read in bulk</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1552.007</span></td><td role="cell" data-label="Log sources">API audit log</td><td role="cell" data-label="Use case logic">One identity lists or gets secrets across namespaces in a short time.</td><td role="cell" data-label="First containment">Level 1: revoke the identity</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Cluster administrator rights granted</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1098.006</span></td><td role="cell" data-label="Log sources">API audit log</td><td role="cell" data-label="Use case logic">A role binding to cluster administrator or a wildcard role is created outside the pipeline.</td><td role="cell" data-label="First containment">Level 1: remove the binding</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Unknown image runs and mines cryptocurrency</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1204.003, T1496</span></td><td role="cell" data-label="Log sources">Runtime events, API audit log</td><td role="cell" data-label="Use case logic">A pod runs an image from outside the approved registry, or connects to mining pools with high CPU use.</td><td role="cell" data-label="First containment">Level 2: isolate the namespace</td></tr>
 </tbody>
 </table>
 </div>
@@ -280,18 +281,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Raise audit detail and capture pod logs and specification</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke a token, role binding or user access</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Label a pod for quarantine with a deny-all network policy</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Scale a workload to zero</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Apply deny-all to a namespace</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Cordon and drain a node, then isolate it</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Raise audit detail and capture pod logs and specification</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke a token, role binding or user access</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Label a pod for quarantine with a deny-all network policy</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Scale a workload to zero</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Apply deny-all to a namespace</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Cordon and drain a node, then isolate it</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One pod or identity is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">An application or node is offline</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One pod or identity is interrupted</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">An application or node is offline</td></tr>
 </tfoot>
 </table>
 </div>
@@ -300,12 +301,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Development clusters</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Production application namespaces</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Control plane and system namespaces</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Development clusters</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Production application namespaces</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Control plane and system namespaces</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -402,15 +403,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Shell in a container</th><td>Ask the named user. Check for an approved change.</td><td>Review what the session ran and whether secrets were read.</td><td>Remove the user access and quarantine the pod.</td><td>Delete the pod. Find out why exec was allowed. The platform team tightens the role.</td><td>Redeploy from the pipeline and rotate secrets the pod could read.</td></tr>
-<tr><th scope="row">Privileged pod</th><td>Check the creator and the image. Treat as hostile if outside the pipeline.</td><td>Check the node for new processes, and other nodes for the same pod.</td><td>Delete the pod and cordon the node.</td><td>Replace the node. The platform team enforces the admission policy that should have blocked it.</td><td>Confirm the policy by test and watch the namespace.</td></tr>
-<tr><th scope="row">Token used outside the cluster</th><td>Confirm the source is not a known tool or pipeline.</td><td>List every call by the token and what it could reach.</td><td>Delete the service account token and binding.</td><td>Find where the token leaked. The application team removes it from that place.</td><td>Issue a short-lived bound token and monitor.</td></tr>
-<tr><th scope="row">Unknown image or mining</th><td>Confirm the image is not approved.</td><td>Search all namespaces for the image and its network destinations.</td><td>Isolate the namespace and scale the workload to zero.</td><td>Remove the workload. Find the entry point, often an exposed dashboard or stolen credential.</td><td>Enforce the registry policy and redeploy clean workloads.</td></tr>
-<tr><th scope="row">Secrets listed or read in bulk</th><td>Confirm the identity is not a controller that needs the access.</td><td>List which secrets were read and where each one is used.</td><td>Revoke the identity and its bindings.</td><td>Rotate every secret that was read. Find how the identity was obtained.</td><td>Scope secret access by namespace and move secrets to an external manager.</td></tr>
-<tr><th scope="row">Cluster administrator rights granted</th><td>Check the pipeline and ask the creator of the binding.</td><td>Review every action by the newly privileged subject.</td><td>Remove the binding and revoke the creator's access.</td><td>Undo changes made with the rights. Find how the creator account was taken.</td><td>Limit who can create cluster-wide bindings and alert on it.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Shell in a container</th><td role="cell" data-label="Verify and triage">Ask the named user. Check for an approved change.</td><td role="cell" data-label="Scope">Review what the session ran and whether secrets were read.</td><td role="cell" data-label="Contain">Remove the user access and quarantine the pod.</td><td role="cell" data-label="Eradicate">Delete the pod. Find out why exec was allowed. The platform team tightens the role.</td><td role="cell" data-label="Recover">Redeploy from the pipeline and rotate secrets the pod could read.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Privileged pod</th><td role="cell" data-label="Verify and triage">Check the creator and the image. Treat as hostile if outside the pipeline.</td><td role="cell" data-label="Scope">Check the node for new processes, and other nodes for the same pod.</td><td role="cell" data-label="Contain">Delete the pod and cordon the node.</td><td role="cell" data-label="Eradicate">Replace the node. The platform team enforces the admission policy that should have blocked it.</td><td role="cell" data-label="Recover">Confirm the policy by test and watch the namespace.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Token used outside the cluster</th><td role="cell" data-label="Verify and triage">Confirm the source is not a known tool or pipeline.</td><td role="cell" data-label="Scope">List every call by the token and what it could reach.</td><td role="cell" data-label="Contain">Delete the service account token and binding.</td><td role="cell" data-label="Eradicate">Find where the token leaked. The application team removes it from that place.</td><td role="cell" data-label="Recover">Issue a short-lived bound token and monitor.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Unknown image or mining</th><td role="cell" data-label="Verify and triage">Confirm the image is not approved.</td><td role="cell" data-label="Scope">Search all namespaces for the image and its network destinations.</td><td role="cell" data-label="Contain">Isolate the namespace and scale the workload to zero.</td><td role="cell" data-label="Eradicate">Remove the workload. Find the entry point, often an exposed dashboard or stolen credential.</td><td role="cell" data-label="Recover">Enforce the registry policy and redeploy clean workloads.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Secrets listed or read in bulk</th><td role="cell" data-label="Verify and triage">Confirm the identity is not a controller that needs the access.</td><td role="cell" data-label="Scope">List which secrets were read and where each one is used.</td><td role="cell" data-label="Contain">Revoke the identity and its bindings.</td><td role="cell" data-label="Eradicate">Rotate every secret that was read. Find how the identity was obtained.</td><td role="cell" data-label="Recover">Scope secret access by namespace and move secrets to an external manager.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Cluster administrator rights granted</th><td role="cell" data-label="Verify and triage">Check the pipeline and ask the creator of the binding.</td><td role="cell" data-label="Scope">Review every action by the newly privileged subject.</td><td role="cell" data-label="Contain">Remove the binding and revoke the creator's access.</td><td role="cell" data-label="Eradicate">Undo changes made with the rights. Find how the creator account was taken.</td><td role="cell" data-label="Recover">Limit who can create cluster-wide bindings and alert on it.</td></tr>
 </tbody>
 </table>
 </div>
@@ -419,12 +420,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Stateless workloads</th><td>Redeploy from the pipeline onto fresh nodes.</td><td>2 hours</td><td>Image signature and smoke test pass.</td></tr>
-<tr><th scope="row">Stateful workloads</th><td>Restore the volume from a backup taken before the incident.</td><td>8 hours</td><td>The application team confirms the data.</td></tr>
-<tr><th scope="row">The cluster itself</th><td>Recreate from code and restore resources from the cluster backup.</td><td>24 hours</td><td>The benchmark scan passes and all secrets are rotated.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Stateless workloads</th><td role="cell" data-label="How it is recovered">Redeploy from the pipeline onto fresh nodes.</td><td role="cell" data-label="Target time to restore">2 hours</td><td role="cell" data-label="Proof of recovery">Image signature and smoke test pass.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stateful workloads</th><td role="cell" data-label="How it is recovered">Restore the volume from a backup taken before the incident.</td><td role="cell" data-label="Target time to restore">8 hours</td><td role="cell" data-label="Proof of recovery">The application team confirms the data.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">The cluster itself</th><td role="cell" data-label="How it is recovered">Recreate from code and restore resources from the cluster backup.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">The benchmark scan passes and all secrets are rotated.</td></tr>
 </tbody>
 </table>
 </div>
@@ -443,15 +444,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Benchmark scan</th><td>The cluster and nodes match the baseline.</td><td>Run a CIS Benchmark scanner against every cluster.</td><td>Every month</td><td>Platform team</td></tr>
-<tr><th scope="row">Admission policy test</th><td>Bad pods are rejected.</td><td>Apply a set of test manifests that should fail: privileged, host path, root, unsigned image.</td><td>Every month</td><td>Security engineering</td></tr>
-<tr><th scope="row">Network policy test</th><td>Namespaces are isolated.</td><td>Try connections between test pods in different namespaces and to the internet.</td><td>Every quarter</td><td>Platform team</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Run exec, create a privileged pod in a test namespace, list secrets and bind an admin role.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Access review</th><td>Least privilege is real.</td><td>Report subjects with cluster-wide or wildcard rights.</td><td>Every quarter</td><td>Platform team</td></tr>
-<tr><th scope="row">Rebuild drill</th><td>The cluster can be recreated.</td><td>Rebuild a non-production cluster from code and restore workloads.</td><td>Twice a year</td><td>Platform team</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Benchmark scan</th><td role="cell" data-label="What it proves">The cluster and nodes match the baseline.</td><td role="cell" data-label="How">Run a CIS Benchmark scanner against every cluster.</td><td role="cell" data-label="How often">Every month</td><td role="cell" data-label="Owner">Platform team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Admission policy test</th><td role="cell" data-label="What it proves">Bad pods are rejected.</td><td role="cell" data-label="How">Apply a set of test manifests that should fail: privileged, host path, root, unsigned image.</td><td role="cell" data-label="How often">Every month</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Network policy test</th><td role="cell" data-label="What it proves">Namespaces are isolated.</td><td role="cell" data-label="How">Try connections between test pods in different namespaces and to the internet.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Platform team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Run exec, create a privileged pod in a test namespace, list secrets and bind an admin role.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Access review</th><td role="cell" data-label="What it proves">Least privilege is real.</td><td role="cell" data-label="How">Report subjects with cluster-wide or wildcard rights.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Platform team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Rebuild drill</th><td role="cell" data-label="What it proves">The cluster can be recreated.</td><td role="cell" data-label="How">Rebuild a non-production cluster from code and restore workloads.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Platform team</td></tr>
 </tbody>
 </table>
 </div>
@@ -470,17 +471,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Clusters sending audit logs</td><td>Clusters seen in the SIEM in 24 hours, divided by all clusters.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
-<tr><th scope="row">Coverage</th><td>Nodes with the runtime sensor</td><td>Nodes with a healthy sensor, divided by all nodes.</td><td>98% or more</td><td>Gaps in runtime detection.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Clusters on a supported version</td><td>Supported clusters divided by all clusters.</td><td>98% or more</td><td>Exposure to unpatched flaws.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Benchmark pass rate</td><td>Passed checks divided by all checks, per cluster.</td><td>95% or more</td><td>Configuration drift.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Namespaces without default deny</td><td>Count of application namespaces with no network policy.</td><td>0 without an approved exception</td><td>Open lateral movement paths.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Subjects with cluster administrator</td><td>Count of users and service accounts with the role.</td><td>5 or fewer, all named</td><td>Standing privilege.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to contain</td><td>Median time from alert to containment.</td><td>Under 30 minutes</td><td>Whether pre-approved levels work.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Clusters sending audit logs</td><td role="cell" data-label="How to measure it">Clusters seen in the SIEM in 24 hours, divided by all clusters.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where the SOC is blind.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Nodes with the runtime sensor</td><td role="cell" data-label="How to measure it">Nodes with a healthy sensor, divided by all nodes.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Gaps in runtime detection.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Clusters on a supported version</td><td role="cell" data-label="How to measure it">Supported clusters divided by all clusters.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Exposure to unpatched flaws.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Benchmark pass rate</td><td role="cell" data-label="How to measure it">Passed checks divided by all checks, per cluster.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Configuration drift.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Namespaces without default deny</td><td role="cell" data-label="How to measure it">Count of application namespaces with no network policy.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Open lateral movement paths.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Subjects with cluster administrator</td><td role="cell" data-label="How to measure it">Count of users and service accounts with the role.</td><td role="cell" data-label="Target">5 or fewer, all named</td><td role="cell" data-label="What it tells you">Standing privilege.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to contain</td><td role="cell" data-label="How to measure it">Median time from alert to containment.</td><td role="cell" data-label="Target">Under 30 minutes</td><td role="cell" data-label="What it tells you">Whether pre-approved levels work.</td></tr>
 </tbody>
 </table>
 </div>

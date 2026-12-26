@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -176,15 +177,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Repository owner</th><th scope="col" style="width: 16%">DevOps platform team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Set the repository and pipeline baseline</th><td>Consulted</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Review and merge code</th><td>Responsible</td><td>Informed</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Fix scan findings</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Archive repositories</th><td>Responsible</td><td>Accountable</td><td>Consulted</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Repository owner</th><th role="columnheader" scope="col" style="width: 16%">DevOps platform team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Set the repository and pipeline baseline</th><td role="cell" data-label="Repository owner">Consulted</td><td role="cell" data-label="DevOps platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Review and merge code</th><td role="cell" data-label="Repository owner">Responsible</td><td role="cell" data-label="DevOps platform team">Informed</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Fix scan findings</th><td role="cell" data-label="Repository owner">Responsible</td><td role="cell" data-label="DevOps platform team">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Repository owner">Informed</td><td role="cell" data-label="DevOps platform team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Repository owner">Consulted</td><td role="cell" data-label="DevOps platform team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Archive repositories</th><td role="cell" data-label="Repository owner">Responsible</td><td role="cell" data-label="DevOps platform team">Accountable</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -203,15 +204,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Source control audit log</th><td>Member and permission changes, branch protection changes, new tokens, deploy keys, applications and webhooks.</td><td>Account takeover and tampering.</td><td>Must have</td></tr>
-<tr><th scope="row">Git activity</th><td>Clones, pushes, force pushes and repository visibility changes, with identity and address.</td><td>Code theft and unreviewed change.</td><td>Must have</td></tr>
-<tr><th scope="row">Pipeline audit and run log</th><td>Pipeline definition changes, secret access, runner registration, and who started and approved each run.</td><td>Build compromise.</td><td>Must have</td></tr>
-<tr><th scope="row">Secret scanning alerts</th><td>Detected secrets, with repository, commit and whether the push was blocked.</td><td>Leaked credentials.</td><td>Must have</td></tr>
-<tr><th scope="row">Dependency and code scanning alerts</th><td>New critical findings and malicious package detections.</td><td>Vulnerable or poisoned builds.</td><td>Should have</td></tr>
-<tr><th scope="row">Package registry audit log</th><td>Publish, delete and permission events on internal packages.</td><td>Package tampering.</td><td>Should have</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Source control audit log</th><td role="cell" data-label="What to collect">Member and permission changes, branch protection changes, new tokens, deploy keys, applications and webhooks.</td><td role="cell" data-label="What it supports">Account takeover and tampering.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Git activity</th><td role="cell" data-label="What to collect">Clones, pushes, force pushes and repository visibility changes, with identity and address.</td><td role="cell" data-label="What it supports">Code theft and unreviewed change.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline audit and run log</th><td role="cell" data-label="What to collect">Pipeline definition changes, secret access, runner registration, and who started and approved each run.</td><td role="cell" data-label="What it supports">Build compromise.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Secret scanning alerts</th><td role="cell" data-label="What to collect">Detected secrets, with repository, commit and whether the push was blocked.</td><td role="cell" data-label="What it supports">Leaked credentials.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Dependency and code scanning alerts</th><td role="cell" data-label="What to collect">New critical findings and malicious package detections.</td><td role="cell" data-label="What it supports">Vulnerable or poisoned builds.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Package registry audit log</th><td role="cell" data-label="What to collect">Publish, delete and permission events on internal packages.</td><td role="cell" data-label="What it supports">Package tampering.</td><td role="cell" data-label="Priority">Should have</td></tr>
 </tbody>
 </table>
 </div>
@@ -219,14 +220,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Source control audit log</th><td>Enable the organisation audit log and its streaming feature.</td><td>Audit log stream or API polling.</td><td>Create and revoke a test token.</td></tr>
-<tr><th scope="row">Git activity</th><td>Include Git events in the audit stream.</td><td>Same stream.</td><td>Clone a test repository and change its visibility.</td></tr>
-<tr><th scope="row">Pipeline audit and run log</th><td>Enable pipeline audit events.</td><td>Same stream or the pipeline API.</td><td>Change a test pipeline file and register a test runner.</td></tr>
-<tr><th scope="row">Secret scanning alerts</th><td>Turn on push protection for all repositories.</td><td>Webhook or API.</td><td>Push a vendor test secret to a test repository.</td></tr>
-<tr><th scope="row">Scanning alerts</th><td>Enable on all repositories with production code.</td><td>Webhook or API.</td><td>Add a known vulnerable test dependency.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Source control audit log</th><td role="cell" data-label="1. Turn it on">Enable the organisation audit log and its streaming feature.</td><td role="cell" data-label="2. Send it to the SIEM">Audit log stream or API polling.</td><td role="cell" data-label="3. Prove it works">Create and revoke a test token.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Git activity</th><td role="cell" data-label="1. Turn it on">Include Git events in the audit stream.</td><td role="cell" data-label="2. Send it to the SIEM">Same stream.</td><td role="cell" data-label="3. Prove it works">Clone a test repository and change its visibility.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline audit and run log</th><td role="cell" data-label="1. Turn it on">Enable pipeline audit events.</td><td role="cell" data-label="2. Send it to the SIEM">Same stream or the pipeline API.</td><td role="cell" data-label="3. Prove it works">Change a test pipeline file and register a test runner.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Secret scanning alerts</th><td role="cell" data-label="1. Turn it on">Turn on push protection for all repositories.</td><td role="cell" data-label="2. Send it to the SIEM">Webhook or API.</td><td role="cell" data-label="3. Prove it works">Push a vendor test secret to a test repository.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Scanning alerts</th><td role="cell" data-label="1. Turn it on">Enable on all repositories with production code.</td><td role="cell" data-label="2. Send it to the SIEM">Webhook or API.</td><td role="cell" data-label="3. Prove it works">Add a known vulnerable test dependency.</td></tr>
 </tbody>
 </table>
 </div>
@@ -253,15 +254,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios that start in the development environment and end in production.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">Secret committed to a repository</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1552.001</span></td><td>Secret scanning alerts</td><td>A live credential is detected in a commit, especially in a public repository.</td><td>Level 1: revoke the secret</td></tr>
-<tr><th scope="row">Developer account takeover</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1078</span></td><td>Source control audit log, sign-in log</td><td>A sign-in from a new location followed by a new token, deploy key or application.</td><td>Level 1: suspend the account</td></tr>
-<tr><th scope="row">Mass clone of repositories</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1213.003</span></td><td>Git activity</td><td>One identity clones far more repositories than its baseline.</td><td>Level 1: revoke the token</td></tr>
-<tr><th scope="row">Pipeline definition changed to steal secrets</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1677</span></td><td>Pipeline audit log</td><td>A pipeline file changes to print or send secrets, or a new runner is added by an unusual account.</td><td>Level 2: disable the pipeline</td></tr>
-<tr><th scope="row">Branch protection removed or bypassed</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1685</span></td><td>Source control audit log</td><td>Protection is disabled, or a direct push reaches a protected branch.</td><td>Level 1: restore protection</td></tr>
-<tr><th scope="row">Malicious dependency or pipeline action</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1195.001</span></td><td>Dependency scanning, pipeline run log</td><td>A build pulls a new or changed package or action that is flagged or behaves unusually.</td><td>Level 1: block the package</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Secret committed to a repository</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1552.001</span></td><td role="cell" data-label="Log sources">Secret scanning alerts</td><td role="cell" data-label="Use case logic">A live credential is detected in a commit, especially in a public repository.</td><td role="cell" data-label="First containment">Level 1: revoke the secret</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Developer account takeover</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1078</span></td><td role="cell" data-label="Log sources">Source control audit log, sign-in log</td><td role="cell" data-label="Use case logic">A sign-in from a new location followed by a new token, deploy key or application.</td><td role="cell" data-label="First containment">Level 1: suspend the account</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mass clone of repositories</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1213.003</span></td><td role="cell" data-label="Log sources">Git activity</td><td role="cell" data-label="Use case logic">One identity clones far more repositories than its baseline.</td><td role="cell" data-label="First containment">Level 1: revoke the token</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline definition changed to steal secrets</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1677</span></td><td role="cell" data-label="Log sources">Pipeline audit log</td><td role="cell" data-label="Use case logic">A pipeline file changes to print or send secrets, or a new runner is added by an unusual account.</td><td role="cell" data-label="First containment">Level 2: disable the pipeline</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Branch protection removed or bypassed</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1685</span></td><td role="cell" data-label="Log sources">Source control audit log</td><td role="cell" data-label="Use case logic">Protection is disabled, or a direct push reaches a protected branch.</td><td role="cell" data-label="First containment">Level 1: restore protection</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Malicious dependency or pipeline action</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1195.001</span></td><td role="cell" data-label="Log sources">Dependency scanning, pipeline run log</td><td role="cell" data-label="Use case logic">A build pulls a new or changed package or action that is flagged or behaves unusually.</td><td role="cell" data-label="First containment">Level 1: block the package</td></tr>
 </tbody>
 </table>
 </div>
@@ -278,18 +279,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Export audit and run logs</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke a token, deploy key or leaked secret</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Suspend one user account</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block one package or pipeline action</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Disable the pipeline for a repository</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Lock a repository or the organisation to read-only</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Export audit and run logs</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke a token, deploy key or leaked secret</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Suspend one user account</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block one package or pipeline action</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disable the pipeline for a repository</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Lock a repository or the organisation to read-only</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One developer or integration is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Releases stop for a team or for everyone</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One developer or integration is interrupted</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Releases stop for a team or for everyone</td></tr>
 </tfoot>
 </table>
 </div>
@@ -298,12 +299,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Internal tools and prototypes</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Production application repositories</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Shared pipelines and infrastructure code</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Internal tools and prototypes</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Production application repositories</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Shared pipelines and infrastructure code</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -400,15 +401,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">Secret committed</th><td>Check that the secret is live and what it grants.</td><td>Review use of the secret since the commit, and who could read the repository.</td><td>Revoke the secret at once. Do not rely on deleting the commit.</td><td>Remove it from history where possible. The repository owner moves it to the secret manager.</td><td>Issue a new secret through the pipeline and confirm the service works.</td></tr>
-<tr><th scope="row">Developer account takeover</th><td>Contact the developer by a second channel.</td><td>List tokens, keys, commits and clones made by the account.</td><td>Suspend the account and revoke its tokens and keys.</td><td>Revert unreviewed commits. Reset credentials and sign-in methods.</td><td>Review every repository the account could write to.</td></tr>
-<tr><th scope="row">Mass clone</th><td>Ask the user and their manager whether it is expected.</td><td>List the repositories and any secrets inside them.</td><td>Revoke the token and suspend the account if needed.</td><td>Rotate secrets found in the cloned code. Involve HR and legal for an insider case.</td><td>Tighten default repository visibility.</td></tr>
-<tr><th scope="row">Pipeline changed to steal secrets</th><td>Review the change and the run output.</td><td>List secrets available to that pipeline and all runs since the change.</td><td>Disable the pipeline and revoke its credentials.</td><td>Revert the change and remove rogue runners. The platform team limits who can edit pipeline files.</td><td>Rotate every exposed secret and rebuild recent releases.</td></tr>
-<tr><th scope="row">Branch protection removed</th><td>Check the audit log for who changed it and whether a change exists.</td><td>List commits that reached the branch while it was unprotected.</td><td>Restore protection and suspend the actor if unexplained.</td><td>Review or revert the commits.</td><td>Enforce protection from an organisation rule that owners cannot switch off alone.</td></tr>
-<tr><th scope="row">Malicious dependency or action</th><td>Confirm with the advisory or a second scanner.</td><td>Find every repository and build that used it.</td><td>Block the package or action in the proxy.</td><td>The repository owner pins a clean version and rebuilds.</td><td>Rotate secrets exposed to affected builds and redeploy.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Secret committed</th><td role="cell" data-label="Verify and triage">Check that the secret is live and what it grants.</td><td role="cell" data-label="Scope">Review use of the secret since the commit, and who could read the repository.</td><td role="cell" data-label="Contain">Revoke the secret at once. Do not rely on deleting the commit.</td><td role="cell" data-label="Eradicate">Remove it from history where possible. The repository owner moves it to the secret manager.</td><td role="cell" data-label="Recover">Issue a new secret through the pipeline and confirm the service works.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Developer account takeover</th><td role="cell" data-label="Verify and triage">Contact the developer by a second channel.</td><td role="cell" data-label="Scope">List tokens, keys, commits and clones made by the account.</td><td role="cell" data-label="Contain">Suspend the account and revoke its tokens and keys.</td><td role="cell" data-label="Eradicate">Revert unreviewed commits. Reset credentials and sign-in methods.</td><td role="cell" data-label="Recover">Review every repository the account could write to.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mass clone</th><td role="cell" data-label="Verify and triage">Ask the user and their manager whether it is expected.</td><td role="cell" data-label="Scope">List the repositories and any secrets inside them.</td><td role="cell" data-label="Contain">Revoke the token and suspend the account if needed.</td><td role="cell" data-label="Eradicate">Rotate secrets found in the cloned code. Involve HR and legal for an insider case.</td><td role="cell" data-label="Recover">Tighten default repository visibility.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline changed to steal secrets</th><td role="cell" data-label="Verify and triage">Review the change and the run output.</td><td role="cell" data-label="Scope">List secrets available to that pipeline and all runs since the change.</td><td role="cell" data-label="Contain">Disable the pipeline and revoke its credentials.</td><td role="cell" data-label="Eradicate">Revert the change and remove rogue runners. The platform team limits who can edit pipeline files.</td><td role="cell" data-label="Recover">Rotate every exposed secret and rebuild recent releases.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Branch protection removed</th><td role="cell" data-label="Verify and triage">Check the audit log for who changed it and whether a change exists.</td><td role="cell" data-label="Scope">List commits that reached the branch while it was unprotected.</td><td role="cell" data-label="Contain">Restore protection and suspend the actor if unexplained.</td><td role="cell" data-label="Eradicate">Review or revert the commits.</td><td role="cell" data-label="Recover">Enforce protection from an organisation rule that owners cannot switch off alone.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Malicious dependency or action</th><td role="cell" data-label="Verify and triage">Confirm with the advisory or a second scanner.</td><td role="cell" data-label="Scope">Find every repository and build that used it.</td><td role="cell" data-label="Contain">Block the package or action in the proxy.</td><td role="cell" data-label="Eradicate">The repository owner pins a clean version and rebuilds.</td><td role="cell" data-label="Recover">Rotate secrets exposed to affected builds and redeploy.</td></tr>
 </tbody>
 </table>
 </div>
@@ -417,12 +418,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Repository</th><td>Revert to the last reviewed commit and reapply protection.</td><td>4 hours</td><td>A second person verifies the history.</td></tr>
-<tr><th scope="row">Pipeline and runners</th><td>Recreate runners from a clean image and restore pipeline files from a verified commit.</td><td>8 hours</td><td>A test run passes with new credentials.</td></tr>
-<tr><th scope="row">Secrets</th><td>Rotate every secret the pipeline could read.</td><td>4 hours</td><td>Old secrets fail everywhere.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Repository</th><td role="cell" data-label="How it is recovered">Revert to the last reviewed commit and reapply protection.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">A second person verifies the history.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline and runners</th><td role="cell" data-label="How it is recovered">Recreate runners from a clean image and restore pipeline files from a verified commit.</td><td role="cell" data-label="Target time to restore">8 hours</td><td role="cell" data-label="Proof of recovery">A test run passes with new credentials.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Secrets</th><td role="cell" data-label="How it is recovered">Rotate every secret the pipeline could read.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">Old secrets fail everywhere.</td></tr>
 </tbody>
 </table>
 </div>
@@ -441,15 +442,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Branch protection test</th><td>Unreviewed code cannot merge.</td><td>Try a direct push and a self-approved merge on a test repository.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Secret push test</th><td>Secrets are blocked.</td><td>Push a vendor test secret.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Pipeline rights review</th><td>Pipelines have least rights.</td><td>List pipeline credentials and what they can do in production.</td><td>Every quarter</td><td>DevOps platform team</td></tr>
-<tr><th scope="row">Access review</th><td>Only current staff have access.</td><td>Review members, outside collaborators, tokens and applications.</td><td>Every quarter</td><td>Repository owner</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Disable protection on a test repository, clone many test repositories and edit a test pipeline.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Rotation drill</th><td>Secrets can be rotated fast.</td><td>Rotate all secrets for one pipeline and time it.</td><td>Twice a year</td><td>DevOps platform team</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Branch protection test</th><td role="cell" data-label="What it proves">Unreviewed code cannot merge.</td><td role="cell" data-label="How">Try a direct push and a self-approved merge on a test repository.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Secret push test</th><td role="cell" data-label="What it proves">Secrets are blocked.</td><td role="cell" data-label="How">Push a vendor test secret.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Pipeline rights review</th><td role="cell" data-label="What it proves">Pipelines have least rights.</td><td role="cell" data-label="How">List pipeline credentials and what they can do in production.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">DevOps platform team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Access review</th><td role="cell" data-label="What it proves">Only current staff have access.</td><td role="cell" data-label="How">Review members, outside collaborators, tokens and applications.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Repository owner</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Disable protection on a test repository, clone many test repositories and edit a test pipeline.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Rotation drill</th><td role="cell" data-label="What it proves">Secrets can be rotated fast.</td><td role="cell" data-label="How">Rotate all secrets for one pipeline and time it.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">DevOps platform team</td></tr>
 </tbody>
 </table>
 </div>
@@ -468,17 +469,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Repositories with branch protection</td><td>Protected production repositories divided by all production repositories.</td><td>98% or more</td><td>Where one person can change production.</td></tr>
-<tr><th scope="row">Coverage</th><td>Repositories with scanning on</td><td>Repositories with secret, code and dependency scanning, divided by all.</td><td>98% or more</td><td>Blind spots.</td></tr>
-<tr><th scope="row">Coverage</th><td>Audit log in the SIEM</td><td>Organisations streaming audit logs, divided by all organisations.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Open secret findings</td><td>Count of secret alerts older than 7 days.</td><td>0 without an approved exception</td><td>Live credentials in code.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Long-lived pipeline credentials</td><td>Count of static keys used by pipelines.</td><td>0 without an approved exception</td><td>Standing risk.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Critical dependency findings past due</td><td>Count older than 7 days.</td><td>0 without an approved exception</td><td>Vulnerable builds.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to revoke a leaked secret</td><td>Median time from alert to revocation.</td><td>Under 1 hour</td><td>Speed of response.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Repositories with branch protection</td><td role="cell" data-label="How to measure it">Protected production repositories divided by all production repositories.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where one person can change production.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Repositories with scanning on</td><td role="cell" data-label="How to measure it">Repositories with secret, code and dependency scanning, divided by all.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Blind spots.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Audit log in the SIEM</td><td role="cell" data-label="How to measure it">Organisations streaming audit logs, divided by all organisations.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where the SOC is blind.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Open secret findings</td><td role="cell" data-label="How to measure it">Count of secret alerts older than 7 days.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Live credentials in code.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Long-lived pipeline credentials</td><td role="cell" data-label="How to measure it">Count of static keys used by pipelines.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Standing risk.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Critical dependency findings past due</td><td role="cell" data-label="How to measure it">Count older than 7 days.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Vulnerable builds.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to revoke a leaked secret</td><td role="cell" data-label="How to measure it">Median time from alert to revocation.</td><td role="cell" data-label="Target">Under 1 hour</td><td role="cell" data-label="What it tells you">Speed of response.</td></tr>
 </tbody>
 </table>
 </div>

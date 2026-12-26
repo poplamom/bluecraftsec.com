@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="tables.css">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
 a{color:#1D4ED8}a:hover{color:#1E3A8A}
@@ -16,7 +17,7 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
 .sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
 .t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
 .t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
 .t tbody th{font-weight:600}
@@ -178,15 +179,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 36%">Activity</th><th scope="col" style="width: 16%">Data owner</th><th scope="col" style="width: 16%">Database team</th><th scope="col" style="width: 16%">Security engineering</th><th scope="col" style="width: 16%">SOC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Classify the data and approve access</th><td>Responsible</td><td>Consulted</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Build, harden and patch the database</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Informed</td></tr>
-<tr><th scope="row">Review accounts and privileges</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
-<tr><th scope="row">Onboard and monitor log sources</th><td>Informed</td><td>Responsible</td><td>Accountable</td><td>Responsible</td></tr>
-<tr><th scope="row">Contain a confirmed incident</th><td>Consulted</td><td>Responsible</td><td>Consulted</td><td>Accountable</td></tr>
-<tr><th scope="row">Destroy data at end of life</th><td>Accountable</td><td>Responsible</td><td>Consulted</td><td>Informed</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">Data owner</th><th role="columnheader" scope="col" style="width: 16%">Database team</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Classify the data and approve access</th><td role="cell" data-label="Data owner">Responsible</td><td role="cell" data-label="Database team">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Build, harden and patch the database</th><td role="cell" data-label="Data owner">Informed</td><td role="cell" data-label="Database team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Review accounts and privileges</th><td role="cell" data-label="Data owner">Accountable</td><td role="cell" data-label="Database team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Onboard and monitor log sources</th><td role="cell" data-label="Data owner">Informed</td><td role="cell" data-label="Database team">Responsible</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Responsible</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Contain a confirmed incident</th><td role="cell" data-label="Data owner">Consulted</td><td role="cell" data-label="Database team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Accountable</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Destroy data at end of life</th><td role="cell" data-label="Data owner">Accountable</td><td role="cell" data-label="Database team">Responsible</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td></tr>
 </tbody>
 </table>
 </div>
@@ -205,15 +206,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Log sources to onboard</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Log source</th><th scope="col" style="width: 38%">What to collect</th><th scope="col" style="width: 28%">What it supports</th><th scope="col" style="width: 12%">Priority</th></tr></thead>
-<tbody>
-<tr><th scope="row">Authentication log</th><td>Successful and failed logins with account, client address and program.</td><td>Password guessing and stolen accounts.</td><td>Must have</td></tr>
-<tr><th scope="row">Privileged activity audit</th><td>All statements by administrators and other privileged accounts.</td><td>Insider misuse and attacker actions.</td><td>Must have</td></tr>
-<tr><th scope="row">Permission and schema changes</th><td>Grants, role changes, new accounts, and create, alter or drop statements.</td><td>Persistence and tampering.</td><td>Must have</td></tr>
-<tr><th scope="row">Access to sensitive tables</th><td>Reads and exports of tables that hold sensitive data, with row counts where possible.</td><td>Data theft.</td><td>Should have</td></tr>
-<tr><th scope="row">Database activity monitoring alerts</th><td>Alerts from an activity monitoring tool or the cloud provider threat detection.</td><td>Injection and unusual queries.</td><td>Should have</td></tr>
-<tr><th scope="row">Backup and export events</th><td>Backup jobs, ad hoc dumps, exports and restore events.</td><td>Bulk copy of data.</td><td>Should have</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Authentication log</th><td role="cell" data-label="What to collect">Successful and failed logins with account, client address and program.</td><td role="cell" data-label="What it supports">Password guessing and stolen accounts.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Privileged activity audit</th><td role="cell" data-label="What to collect">All statements by administrators and other privileged accounts.</td><td role="cell" data-label="What it supports">Insider misuse and attacker actions.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Permission and schema changes</th><td role="cell" data-label="What to collect">Grants, role changes, new accounts, and create, alter or drop statements.</td><td role="cell" data-label="What it supports">Persistence and tampering.</td><td role="cell" data-label="Priority">Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Access to sensitive tables</th><td role="cell" data-label="What to collect">Reads and exports of tables that hold sensitive data, with row counts where possible.</td><td role="cell" data-label="What it supports">Data theft.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Database activity monitoring alerts</th><td role="cell" data-label="What to collect">Alerts from an activity monitoring tool or the cloud provider threat detection.</td><td role="cell" data-label="What it supports">Injection and unusual queries.</td><td role="cell" data-label="Priority">Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup and export events</th><td role="cell" data-label="What to collect">Backup jobs, ad hoc dumps, exports and restore events.</td><td role="cell" data-label="What it supports">Bulk copy of data.</td><td role="cell" data-label="Priority">Should have</td></tr>
 </tbody>
 </table>
 </div>
@@ -221,14 +222,14 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 18%">Log source</th><th scope="col" style="width: 32%">1. Turn it on</th><th scope="col" style="width: 26%">2. Send it to the SIEM</th><th scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
-<tbody>
-<tr><th scope="row">Authentication log</th><td>Enable login auditing for success and failure.</td><td>Agent on the server, or the managed service log export.</td><td>Fail a login with a test account.</td></tr>
-<tr><th scope="row">Privileged activity audit</th><td>Create an audit policy for administrator roles using the native audit feature.</td><td>Write to a file or the operating system log that the database administrator cannot edit, then forward.</td><td>Run a statement as a test administrator.</td></tr>
-<tr><th scope="row">Permission and schema changes</th><td>Add grant, role and data definition statements to the audit policy.</td><td>Same pipeline.</td><td>Create and drop a test user.</td></tr>
-<tr><th scope="row">Access to sensitive tables</th><td>Audit select and export on tagged tables only.</td><td>Same pipeline, or the activity monitoring tool.</td><td>Read a test table that is tagged sensitive.</td></tr>
-<tr><th scope="row">Backup and export events</th><td>Enable backup history and export auditing.</td><td>Agent or API.</td><td>Run an ad hoc test backup.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Authentication log</th><td role="cell" data-label="1. Turn it on">Enable login auditing for success and failure.</td><td role="cell" data-label="2. Send it to the SIEM">Agent on the server, or the managed service log export.</td><td role="cell" data-label="3. Prove it works">Fail a login with a test account.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Privileged activity audit</th><td role="cell" data-label="1. Turn it on">Create an audit policy for administrator roles using the native audit feature.</td><td role="cell" data-label="2. Send it to the SIEM">Write to a file or the operating system log that the database administrator cannot edit, then forward.</td><td role="cell" data-label="3. Prove it works">Run a statement as a test administrator.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Permission and schema changes</th><td role="cell" data-label="1. Turn it on">Add grant, role and data definition statements to the audit policy.</td><td role="cell" data-label="2. Send it to the SIEM">Same pipeline.</td><td role="cell" data-label="3. Prove it works">Create and drop a test user.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Access to sensitive tables</th><td role="cell" data-label="1. Turn it on">Audit select and export on tagged tables only.</td><td role="cell" data-label="2. Send it to the SIEM">Same pipeline, or the activity monitoring tool.</td><td role="cell" data-label="3. Prove it works">Read a test table that is tagged sensitive.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Backup and export events</th><td role="cell" data-label="1. Turn it on">Enable backup history and export auditing.</td><td role="cell" data-label="2. Send it to the SIEM">Agent or API.</td><td role="cell" data-label="3. Prove it works">Run an ad hoc test backup.</td></tr>
 </tbody>
 </table>
 </div>
@@ -255,15 +256,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six scenarios that end in stolen, changed or destroyed data.</p>
 </div>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 20%">Threat scenario</th><th scope="col" style="width: 13%">ATT&amp;CK</th><th scope="col" style="width: 21%">Log sources</th><th scope="col" style="width: 32%">Use case logic</th><th scope="col" style="width: 14%">First containment</th></tr></thead>
-<tbody>
-<tr><th scope="row">SQL injection through an application</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1190</span></td><td>Web application firewall log, database activity alerts</td><td>The application account runs unusual statements: schema discovery, stacked queries or many errors.</td><td>Level 1: block the source</td></tr>
-<tr><th scope="row">Password guessing or stolen database account</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1110, T1078</span></td><td>Authentication log</td><td>Many failures followed by success, or a login from a client that has never connected before.</td><td>Level 1: lock the account</td></tr>
-<tr><th scope="row">Bulk read of sensitive data</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1213, T1005</span></td><td>Sensitive table audit</td><td>One account reads far more rows than its baseline, or reads a sensitive table for the first time.</td><td>Level 1: revoke the session</td></tr>
-<tr><th scope="row">New privileged account or grant</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1136, T1098</span></td><td>Permission change audit</td><td>An account or administrator role is created or granted outside a change window.</td><td>Level 1: remove the grant</td></tr>
-<tr><th scope="row">Operating system command run from the database</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1059, T1505.001</span></td><td>Privileged activity audit</td><td>A command shell feature is enabled or used, or a new stored procedure calls external code.</td><td>Level 2: isolate the server</td></tr>
-<tr><th scope="row">Data destroyed or encrypted</th><td><span class="mono" style="text-transform: none; letter-spacing: 0">T1485, T1486</span></td><td>Schema change audit, backup events</td><td>Mass drop, truncate or update statements, or backups deleted.</td><td>Level 2: stop access to the database</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">SQL injection through an application</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1190</span></td><td role="cell" data-label="Log sources">Web application firewall log, database activity alerts</td><td role="cell" data-label="Use case logic">The application account runs unusual statements: schema discovery, stacked queries or many errors.</td><td role="cell" data-label="First containment">Level 1: block the source</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Password guessing or stolen database account</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1110, T1078</span></td><td role="cell" data-label="Log sources">Authentication log</td><td role="cell" data-label="Use case logic">Many failures followed by success, or a login from a client that has never connected before.</td><td role="cell" data-label="First containment">Level 1: lock the account</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Bulk read of sensitive data</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1213, T1005</span></td><td role="cell" data-label="Log sources">Sensitive table audit</td><td role="cell" data-label="Use case logic">One account reads far more rows than its baseline, or reads a sensitive table for the first time.</td><td role="cell" data-label="First containment">Level 1: revoke the session</td></tr>
+<tr role="row"><th role="rowheader" scope="row">New privileged account or grant</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1136, T1098</span></td><td role="cell" data-label="Log sources">Permission change audit</td><td role="cell" data-label="Use case logic">An account or administrator role is created or granted outside a change window.</td><td role="cell" data-label="First containment">Level 1: remove the grant</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Operating system command run from the database</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1059, T1505.001</span></td><td role="cell" data-label="Log sources">Privileged activity audit</td><td role="cell" data-label="Use case logic">A command shell feature is enabled or used, or a new stored procedure calls external code.</td><td role="cell" data-label="First containment">Level 2: isolate the server</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data destroyed or encrypted</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1485, T1486</span></td><td role="cell" data-label="Log sources">Schema change audit, backup events</td><td role="cell" data-label="Use case logic">Mass drop, truncate or update statements, or backups deleted.</td><td role="cell" data-label="First containment">Level 2: stop access to the database</td></tr>
 </tbody>
 </table>
 </div>
@@ -280,18 +281,18 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
 <div style="overflow-x: auto">
-<table class="t">
-<thead><tr><th scope="col" style="width: 34%">Containment action</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Raise auditing and take a snapshot for evidence</th><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">End a session and lock one account</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Revoke one privilege or role</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Block one client address</th><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Restrict the database to the response team</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr><th scope="row">Take the database offline</th><td><br></td><td><br></td><td><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Containment action</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Raise auditing and take a snapshot for evidence</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">End a session and lock one account</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Revoke one privilege or role</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block one client address</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Restrict the database to the response team</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Take the database offline</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
 </tbody>
-<tfoot>
-<tr><th scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One user or application account is interrupted</td><td style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Applications that use the database stop</td></tr>
+<tfoot role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">One user or application account is interrupted</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Applications that use the database stop</td></tr>
 </tfoot>
 </table>
 </div>
@@ -300,12 +301,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 820px">
-<thead><tr><th scope="col" style="width: 34%">Asset class</th><th scope="col" style="width: 22%">Level 0 Observe</th><th scope="col" style="width: 22%">Level 1 Targeted</th><th scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Non-production databases</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr><th scope="row">Production databases</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr><th scope="row">Core business and payment databases</th><td><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 34%">Asset class</th><th role="columnheader" scope="col" style="width: 22%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 22%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 22%">Level 2 Isolate</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Non-production databases</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Production databases</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Core business and payment databases</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -402,15 +403,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Playbook for each threat scenario</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1136px">
-<thead><tr><th scope="col" style="width: 15%">Threat scenario</th><th scope="col" style="width: 17%">Verify and triage</th><th scope="col" style="width: 17%">Scope</th><th scope="col" style="width: 17%">Contain</th><th scope="col" style="width: 17%">Eradicate</th><th scope="col" style="width: 17%">Recover</th></tr></thead>
-<tbody>
-<tr><th scope="row">SQL injection</th><td>Confirm that statements ran, not only that requests were sent.</td><td>List what the application account read or changed.</td><td>Block the source and tighten the web application firewall.</td><td>The application team fixes the query. Reduce the account rights.</td><td>Rotate the application credential and verify the data.</td></tr>
-<tr><th scope="row">Stolen database account</th><td>Ask the account owner. Check the client and time.</td><td>Review every statement by the account.</td><td>Lock the account and end sessions.</td><td>Find how the credential leaked and remove it from that place.</td><td>Issue a new credential from the secret manager.</td></tr>
-<tr><th scope="row">Bulk read of sensitive data</th><td>Ask the data owner whether the read is expected.</td><td>Count the rows and fields, and find where the data went.</td><td>Revoke the session and block the export path.</td><td>Remove the excess access.</td><td>Follow your notification duties. Add a row limit alert.</td></tr>
-<tr><th scope="row">Data destroyed or encrypted</th><td>Confirm the scale and the last good backup.</td><td>Check for the same actor on other databases and on the backup system.</td><td>Stop access and protect the backups.</td><td>Remove the attacker access. The database team patches the entry point.</td><td>Restore to a clean point and have the data owner verify.</td></tr>
-<tr><th scope="row">New privileged account or grant</th><td>Check the change record and ask the grantor.</td><td>Review everything the new account did and what else the grantor changed.</td><td>Lock the new account and the grantor.</td><td>Drop the account and grants. Find how the grantor was compromised.</td><td>Limit who can grant administrator roles and alert on it.</td></tr>
-<tr><th scope="row">Operating system command run from the database</th><td>Confirm the command and whether the feature should be enabled.</td><td>Check the server for new files, accounts and outbound connections.</td><td>Isolate the server and disable the feature.</td><td>Hand the server to the Endpoint playbook. The database team removes the feature and the rights that allowed it.</td><td>Rebuild the server if integrity is in doubt, then restore the database.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">SQL injection</th><td role="cell" data-label="Verify and triage">Confirm that statements ran, not only that requests were sent.</td><td role="cell" data-label="Scope">List what the application account read or changed.</td><td role="cell" data-label="Contain">Block the source and tighten the web application firewall.</td><td role="cell" data-label="Eradicate">The application team fixes the query. Reduce the account rights.</td><td role="cell" data-label="Recover">Rotate the application credential and verify the data.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen database account</th><td role="cell" data-label="Verify and triage">Ask the account owner. Check the client and time.</td><td role="cell" data-label="Scope">Review every statement by the account.</td><td role="cell" data-label="Contain">Lock the account and end sessions.</td><td role="cell" data-label="Eradicate">Find how the credential leaked and remove it from that place.</td><td role="cell" data-label="Recover">Issue a new credential from the secret manager.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Bulk read of sensitive data</th><td role="cell" data-label="Verify and triage">Ask the data owner whether the read is expected.</td><td role="cell" data-label="Scope">Count the rows and fields, and find where the data went.</td><td role="cell" data-label="Contain">Revoke the session and block the export path.</td><td role="cell" data-label="Eradicate">Remove the excess access.</td><td role="cell" data-label="Recover">Follow your notification duties. Add a row limit alert.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Data destroyed or encrypted</th><td role="cell" data-label="Verify and triage">Confirm the scale and the last good backup.</td><td role="cell" data-label="Scope">Check for the same actor on other databases and on the backup system.</td><td role="cell" data-label="Contain">Stop access and protect the backups.</td><td role="cell" data-label="Eradicate">Remove the attacker access. The database team patches the entry point.</td><td role="cell" data-label="Recover">Restore to a clean point and have the data owner verify.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">New privileged account or grant</th><td role="cell" data-label="Verify and triage">Check the change record and ask the grantor.</td><td role="cell" data-label="Scope">Review everything the new account did and what else the grantor changed.</td><td role="cell" data-label="Contain">Lock the new account and the grantor.</td><td role="cell" data-label="Eradicate">Drop the account and grants. Find how the grantor was compromised.</td><td role="cell" data-label="Recover">Limit who can grant administrator roles and alert on it.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Operating system command run from the database</th><td role="cell" data-label="Verify and triage">Confirm the command and whether the feature should be enabled.</td><td role="cell" data-label="Scope">Check the server for new files, accounts and outbound connections.</td><td role="cell" data-label="Contain">Isolate the server and disable the feature.</td><td role="cell" data-label="Eradicate">Hand the server to the Endpoint playbook. The database team removes the feature and the rights that allowed it.</td><td role="cell" data-label="Recover">Rebuild the server if integrity is in doubt, then restore the database.</td></tr>
 </tbody>
 </table>
 </div>
@@ -419,12 +420,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 980px">
-<thead><tr><th scope="col" style="width: 22%">Asset class</th><th scope="col" style="width: 38%">How it is recovered</th><th scope="col" style="width: 16%">Target time to restore</th><th scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
-<tbody>
-<tr><th scope="row">Single table or schema</th><td>Point-in-time restore to a side copy, then copy the clean data back.</td><td>4 hours</td><td>Row counts and checks agreed with the data owner.</td></tr>
-<tr><th scope="row">Whole database</th><td>Restore the last clean backup to a rebuilt, hardened server.</td><td>8 hours</td><td>Application tests pass and the benchmark scan is clean.</td></tr>
-<tr><th scope="row">Credentials and keys</th><td>Rotate all database accounts and encryption keys in scope.</td><td>4 hours</td><td>Old credentials fail to connect.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Single table or schema</th><td role="cell" data-label="How it is recovered">Point-in-time restore to a side copy, then copy the clean data back.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">Row counts and checks agreed with the data owner.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Whole database</th><td role="cell" data-label="How it is recovered">Restore the last clean backup to a rebuilt, hardened server.</td><td role="cell" data-label="Target time to restore">8 hours</td><td role="cell" data-label="Proof of recovery">Application tests pass and the benchmark scan is clean.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Credentials and keys</th><td role="cell" data-label="How it is recovered">Rotate all database accounts and encryption keys in scope.</td><td role="cell" data-label="Target time to restore">4 hours</td><td role="cell" data-label="Proof of recovery">Old credentials fail to connect.</td></tr>
 </tbody>
 </table>
 </div>
@@ -443,15 +444,15 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 17%">Test</th><th scope="col" style="width: 24%">What it proves</th><th scope="col" style="width: 29%">How</th><th scope="col" style="width: 15%">How often</th><th scope="col" style="width: 15%">Owner</th></tr></thead>
-<tbody>
-<tr><th scope="row">Benchmark scan</th><td>The configuration matches the baseline.</td><td>Run the CIS Benchmark for the engine.</td><td>Every quarter</td><td>Database team</td></tr>
-<tr><th scope="row">Access review</th><td>Least privilege is real.</td><td>List privileged accounts and unused accounts, and remove them with the owner.</td><td>Every quarter</td><td>Data owner</td></tr>
-<tr><th scope="row">Network reachability test</th><td>The database is not exposed.</td><td>Try to connect from user networks and from the internet.</td><td>Every quarter</td><td>Security engineering</td></tr>
-<tr><th scope="row">Detection test</th><td>Use cases fire.</td><td>Fail logins, create a test administrator and read a tagged test table in bulk.</td><td>Every quarter</td><td>SOC</td></tr>
-<tr><th scope="row">Restore test</th><td>Backups can be used.</td><td>Restore to a point in time and check the data.</td><td>Twice a year</td><td>Database team</td></tr>
-<tr><th scope="row">Non-production data check</th><td>No real sensitive data in test.</td><td>Run data discovery on test environments.</td><td>Twice a year</td><td>Security engineering</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Benchmark scan</th><td role="cell" data-label="What it proves">The configuration matches the baseline.</td><td role="cell" data-label="How">Run the CIS Benchmark for the engine.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Database team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Access review</th><td role="cell" data-label="What it proves">Least privilege is real.</td><td role="cell" data-label="How">List privileged accounts and unused accounts, and remove them with the owner.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Data owner</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Network reachability test</th><td role="cell" data-label="What it proves">The database is not exposed.</td><td role="cell" data-label="How">Try to connect from user networks and from the internet.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Fail logins, create a test administrator and read a tagged test table in bulk.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Restore test</th><td role="cell" data-label="What it proves">Backups can be used.</td><td role="cell" data-label="How">Restore to a point in time and check the data.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Database team</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Non-production data check</th><td role="cell" data-label="What it proves">No real sensitive data in test.</td><td role="cell" data-label="How">Run data discovery on test environments.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Security engineering</td></tr>
 </tbody>
 </table>
 </div>
@@ -470,17 +471,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 class="h" style="font-size: 20px; font-weight: 600">Metric set</h3>
 <div style="overflow-x: auto">
-<table class="t" style="min-width: 1040px">
-<thead><tr><th scope="col" style="width: 12%">Group</th><th scope="col" style="width: 20%">Metric</th><th scope="col" style="width: 30%">How to measure it</th><th scope="col" style="width: 16%">Target</th><th scope="col" style="width: 22%">What it tells you</th></tr></thead>
-<tbody>
-<tr><th scope="row">Coverage</th><td>Databases in the inventory with an owner</td><td>Databases with owner and data class, divided by databases found by discovery.</td><td>98% or more</td><td>Unknown data stores.</td></tr>
-<tr><th scope="row">Coverage</th><td>Databases sending audit logs</td><td>Databases seen in the SIEM in 24 hours, divided by all production databases.</td><td>98% or more</td><td>Where the SOC is blind.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Databases on a supported version</td><td>Supported databases divided by all databases.</td><td>98% or more</td><td>Unfixable exposure.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Privileged accounts</td><td>Count of accounts with administrator rights, per database.</td><td>3 or fewer named people</td><td>Standing privilege.</td></tr>
-<tr><th scope="row">Hygiene</th><td>Unmasked sensitive data in non-production</td><td>Count of findings from data discovery.</td><td>0 without an approved exception</td><td>Uncontrolled copies.</td></tr>
-<tr><th scope="row">Detection</th><td>Scenario coverage</td><td>Scenarios with a tested use case, divided by all scenarios.</td><td>90% or more</td><td>Whether detection matches the threats.</td></tr>
-<tr><th scope="row">Response</th><td>Time to contain</td><td>Median time from alert to containment.</td><td>Under 1 hour</td><td>Whether pre-approved levels work.</td></tr>
-<tr><th scope="row">Recovery</th><td>Restore test pass rate</td><td>Restore tests passed, divided by tests run.</td><td>95% or more</td><td>Whether recovery can be trusted.</td></tr>
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 12%">Group</th><th role="columnheader" scope="col" style="width: 20%">Metric</th><th role="columnheader" scope="col" style="width: 30%">How to measure it</th><th role="columnheader" scope="col" style="width: 16%">Target</th><th role="columnheader" scope="col" style="width: 22%">What it tells you</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Databases in the inventory with an owner</td><td role="cell" data-label="How to measure it">Databases with owner and data class, divided by databases found by discovery.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Unknown data stores.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Coverage</th><td role="cell" data-label="Metric">Databases sending audit logs</td><td role="cell" data-label="How to measure it">Databases seen in the SIEM in 24 hours, divided by all production databases.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Where the SOC is blind.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Databases on a supported version</td><td role="cell" data-label="How to measure it">Supported databases divided by all databases.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">Unfixable exposure.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Privileged accounts</td><td role="cell" data-label="How to measure it">Count of accounts with administrator rights, per database.</td><td role="cell" data-label="Target">3 or fewer named people</td><td role="cell" data-label="What it tells you">Standing privilege.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Hygiene</th><td role="cell" data-label="Metric">Unmasked sensitive data in non-production</td><td role="cell" data-label="How to measure it">Count of findings from data discovery.</td><td role="cell" data-label="Target">0 without an approved exception</td><td role="cell" data-label="What it tells you">Uncontrolled copies.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection</th><td role="cell" data-label="Metric">Scenario coverage</td><td role="cell" data-label="How to measure it">Scenarios with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more</td><td role="cell" data-label="What it tells you">Whether detection matches the threats.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Response</th><td role="cell" data-label="Metric">Time to contain</td><td role="cell" data-label="How to measure it">Median time from alert to containment.</td><td role="cell" data-label="Target">Under 1 hour</td><td role="cell" data-label="What it tells you">Whether pre-approved levels work.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Recovery</th><td role="cell" data-label="Metric">Restore test pass rate</td><td role="cell" data-label="How to measure it">Restore tests passed, divided by tests run.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Whether recovery can be trusted.</td></tr>
 </tbody>
 </table>
 </div>
