@@ -5,16 +5,24 @@ Usage: python3 -I check-refs.py <folder with .html files>
 Exits 1 if an ID is unknown, revoked or deprecated. It does not judge whether a
 valid ID suits the scenario beside it: a person or QA still has to read that.
 """
-import json, pathlib, re, sys, urllib.request
+import json, pathlib, re, sys, time, urllib.error, urllib.request
 
 ATTACK = "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/{0}-attack/{0}-attack.json"
 ATLAS = "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml"
 ID = re.compile(r"\b(?:AML\.)?T\d{4}(?:\.\d{3})?\b")
 
 
-def fetch(url):
-    with urllib.request.urlopen(url, timeout=300) as r:
-        return r.read().decode("utf-8")
+def fetch(url, tries=5):
+    """Download, and try again when the server is busy. The last failure still stops the check."""
+    for n in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=300) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or n == tries:
+                raise
+            print(f"HTTP {e.code} from {url}, try {n} of {tries}", file=sys.stderr)
+            time.sleep(10 * n)
 
 
 def attack_id(obj):
