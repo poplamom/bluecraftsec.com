@@ -14,4 +14,9 @@ for path in / /endpoint /cloud /ot-iot; do
 done
 got="$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' "$BASE/no-such-page" || true)"
 [[ "$got" == 404 ]] || { echo "FAIL /no-such-page: status $got, want 404"; fail=1; }
+curl -s --max-time 20 "$BASE/no/such-page" | grep -q 'We could not find that page' || { echo "FAIL /no/such-page: the 404 page is missing"; fail=1; }
+for path in /sitemap.xml /robots.txt /share.png /.well-known/security.txt; do
+  got="$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' "$BASE$path" || true)"
+  [[ "$got" == 200 ]] || { echo "FAIL $path: status $got, want 200"; fail=1; }
+done
 exit $fail

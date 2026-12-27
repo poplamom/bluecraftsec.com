@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 const ROOT = new URL("../public/", import.meta.url).pathname;
 const pages = readdirSync(ROOT).filter((f) => f.endsWith(".html"));
+const guides = pages.filter((p) => !["index.html", "404.html"].includes(p));
 const html = Object.fromEntries(pages.map((p) => [p, readFileSync(join(ROOT, p), "utf8")]));
 const each = (check) => pages.flatMap((p) => check(html[p], p).map((m) => `${p}: ${m}`));
 
@@ -49,8 +50,8 @@ test("every guide has two flows that fit the window", () => {
   // flow.css lays them out; a fixed-width drawing would scroll sideways again.
   const flows = (t) => (t.match(/<div class="flow">/g) ?? []).length;
   assert.deepEqual(each((t, p) => [
-    p === "index.html" || flows(t) === 2 ? "" : `${flows(t)} flows`,
-    p === "index.html" || t.includes('href="flow.css"') ? "" : "flow.css is not linked",
+    !guides.includes(p) || flows(t) === 2 ? "" : `${flows(t)} flows`,
+    !guides.includes(p) || t.includes('href="flow.css"') ? "" : "flow.css is not linked",
     /[^-]width: \d{4}px/.test(t) ? "fixed width over 999px" : "",
   ].filter(Boolean)), []);
 });
@@ -61,7 +62,7 @@ test("every table can turn into cards on a narrow screen", () => {
   const bad = each((t, p) => {
     const tables = t.match(/<table[\s>].*?<\/table>/gs) ?? [];
     const out = tables.length && !t.includes('href="tables.css"') ? ["tables.css is not linked"] : [];
-    if (p !== "index.html" && !tables.length) out.push("no tables");
+    if (guides.includes(p) && !tables.length) out.push("no tables");
     if (/<(table|tbody|thead|tfoot|tr|td)(?![^>]* role=)[\s>]/.test(tables.join(""))) out.push("table part without a role");
     if (/<table[^>]*min-width/.test(t)) out.push("table with a fixed minimum width");
     for (const table of tables) {
@@ -74,4 +75,39 @@ test("every table can turn into cards on a narrow screen", () => {
     return out;
   });
   assert.deepEqual(bad, []);
+});
+
+const BASE = "https://bluecraftsec.com/";
+const address = (p) => BASE + (p === "index.html" ? "" : p.replace(/\.html$/, ""));
+const tag = (t, re) => [...t.matchAll(re)].map((m) => m[1]);
+
+test("every page names its own address, title and share image", () => {
+  assert.deepEqual(each((t, p) => {
+    if (p === "404.html") return /rel="canonical"|property="og:/.test(t) ? ["404 page has search or share tags"] : [];
+    const og = (k) => tag(t, new RegExp(`<meta property="og:${k}" content="([^"]*)">`, "g")).join("|");
+    return [
+      tag(t, /<link rel="canonical" href="([^"]*)">/g).join("|") === address(p) ? "" : "canonical",
+      og("url") === address(p) ? "" : "og:url",
+      og("title") === tag(t, /<title>([^<]*)<\/title>/g).join("|") ? "" : "og:title",
+      og("description") === tag(t, /<meta name="description" content="([^"]*)">/g).join("|") ? "" : "og:description",
+      og("image") === `${BASE}share.png` && existsSync(join(ROOT, "share.png")) ? "" : "og:image",
+    ].filter(Boolean);
+  }), []);
+});
+
+test("the sitemap lists every page once, and robots.txt points to it", () => {
+  const listed = tag(readFileSync(join(ROOT, "sitemap.xml"), "utf8"), /<loc>([^<]*)<\/loc>/g);
+  assert.deepEqual(listed.sort(), pages.filter((p) => p !== "404.html").map(address).sort());
+  assert.match(readFileSync(join(ROOT, "robots.txt"), "utf8"), /^Sitemap: https:\/\/bluecraftsec\.com\/sitemap\.xml$/m);
+});
+
+test("the 404 page works from any address", () => {
+  const relative = tag(html["404.html"], /(?:href|src)="([^"]*)"/g).filter((u) => !/^(https?:|\/)/.test(u));
+  assert.deepEqual(relative, []);
+});
+
+test("security.txt has a contact and has not expired", () => {
+  const t = readFileSync(join(ROOT, ".well-known/security.txt"), "utf8");
+  assert.match(t, /^Contact: https:\/\//m);
+  assert.ok(new Date(t.match(/^Expires: (.*)$/m)[1]) > new Date(), "renew the Expires date");
 });

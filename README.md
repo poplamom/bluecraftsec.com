@@ -11,6 +11,8 @@ python3 -I scripts/check-refs.py public  # ATT&CK and ATLAS IDs against MITRE's 
 npm run dev                              # local preview on http://localhost:8787
 ```
 
+A new page needs a canonical link, Open Graph tags and a line in `public/sitemap.xml`; `npm test` says what is missing. Renew `Expires` in `public/.well-known/security.txt` before 1 December 2027.
+
 ## Checks
 
 `.github/workflows/ci.yml` runs on every pull request, on `main`, and on Mondays:
