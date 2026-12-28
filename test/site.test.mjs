@@ -66,6 +66,9 @@ test("every table can turn into cards on a narrow screen", () => {
     if (/<(table|tbody|thead|tfoot|tr|td)(?![^>]* role=)[\s>]/.test(tables.join(""))) out.push("table part without a role");
     if (/<table[^>]*min-width/.test(t)) out.push("table with a fixed minimum width");
     for (const table of tables) {
+      // On a phone the row heading is the card's title, so two cards must not share one.
+      const titles = [...table.matchAll(/<th role="rowheader"[^>]*>(.*?)<\/th>/gs)].map((m) => text(m[1]));
+      if (new Set(titles).size !== titles.length) out.push(`row headings repeat: ${titles[0]}`);
       const heads = [...table.matchAll(/<th [^>]*scope="col"[^>]*>(.*?)<\/th>/gs)].map((m) => text(m[1]));
       for (const [row] of table.split("</thead>")[1].matchAll(/<tr[\s>].*?<\/tr>/gs)) {
         const labels = [...row.matchAll(/<td([^>]*)>/g)].map((m) => m[1].match(/data-label="([^"]*)"/)?.[1]);
@@ -101,6 +104,11 @@ test("the sitemap lists every page once, and robots.txt points to it", () => {
   assert.match(readFileSync(join(ROOT, "robots.txt"), "utf8"), /^Sitemap: https:\/\/bluecraftsec\.com\/sitemap\.xml$/m);
 });
 
+test("every page has the tab icon", () => {
+  assert.ok(existsSync(join(ROOT, "favicon.svg")));
+  assert.deepEqual(each((t) => (t.match(/<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/g) ?? []).length === 1 ? [] : ["icon"]), []);
+});
+
 test("the 404 page works from any address", () => {
   const relative = tag(html["404.html"], /(?:href|src)="([^"]*)"/g).filter((u) => !/^(https?:|\/)/.test(u));
   assert.deepEqual(relative, []);
@@ -114,7 +122,7 @@ test("security.txt has a contact and has not expired", () => {
 
 test("styles and fonts come from this site, and the policy enforces it", () => {
   assert.deepEqual(each((t) => [
-    ...(t.match(/<style[\s>]|<[^>]+\sstyle\s*=/gi) ?? []).map((m) => `inline style: ${m.slice(0, 60)}`),
+    ...(t.match(/<style[\s>]|<[^>]+[\s"']style\s*=/gi) ?? []).map((m) => `inline style: ${m.slice(0, 60)}`),
     ...(t.match(/<link\s[^>]*>/gi) ?? [])
       .filter((l) => /href\s*=\s*["']?\s*(?:https?:)?\/\//i.test(l) && !/^<link rel="canonical" /.test(l))
       .map((l) => `outside file: ${l}`),
@@ -130,5 +138,7 @@ test("styles and fonts come from this site, and the policy enforces it", () => {
   assert.doesNotMatch(all, /@import/i);
   // Change this line only together with _headers, and only on purpose.
   const policies = tag(readFileSync(join(ROOT, "_headers"), "utf8"), /Content-Security-Policy: (.*)/gi);
+  // "! Content-Security-Policy" under a path would remove the policy there.
+  assert.doesNotMatch(readFileSync(join(ROOT, "_headers"), "utf8"), /^\s*!/m);
   assert.deepEqual(policies, ["default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"]);
 });
