@@ -111,3 +111,24 @@ test("security.txt has a contact and has not expired", () => {
   assert.match(t, /^Contact: https:\/\//m);
   assert.ok(new Date(t.match(/^Expires: (.*)$/m)[1]) > new Date(), "renew the Expires date");
 });
+
+test("styles and fonts come from this site, and the policy enforces it", () => {
+  assert.deepEqual(each((t) => [
+    ...(t.match(/<style[\s>]|<[^>]+\sstyle\s*=/gi) ?? []).map((m) => `inline style: ${m.slice(0, 60)}`),
+    ...(t.match(/<link\s[^>]*>/gi) ?? [])
+      .filter((l) => /href\s*=\s*["']?\s*(?:https?:)?\/\//i.test(l) && !/^<link rel="canonical" /.test(l))
+      .map((l) => `outside file: ${l}`),
+    ...(t.trimEnd().split("</head>")[0].match(/href="\/?styles\.css">\s*$/) ? [] : ["styles.css is not the last stylesheet"]),
+  ]), []);
+  const css = Object.fromEntries(readdirSync(ROOT).filter((f) => f.endsWith(".css")).map((f) => [f, readFileSync(join(ROOT, f), "utf8")]));
+  const urls = Object.values(css).flatMap((t) => tag(t, /url\(([^)]*)\)/g));
+  assert.deepEqual(urls.filter((u) => !u.startsWith("/") || !existsSync(join(ROOT, u))), []);
+  // A class with no rule loses its look silently.
+  const classes = new Set(each((t) => tag(t, /\sclass="([^"]*)"/g)).flatMap((c) => c.replace(/^\S+: /, "").split(/\s+/)));
+  const all = Object.values(css).join("");
+  assert.deepEqual([...classes].filter((c) => !new RegExp(`\\.${c}(?![\\w-])`).test(all)), []);
+  assert.doesNotMatch(all, /@import/i);
+  // Change this line only together with _headers, and only on purpose.
+  const policies = tag(readFileSync(join(ROOT, "_headers"), "utf8"), /Content-Security-Policy: (.*)/gi);
+  assert.deepEqual(policies, ["default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"]);
+});

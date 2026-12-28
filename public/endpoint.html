@@ -16,255 +16,240 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bluecraft Security. Field guides for cyber resilience.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="flow.css">
 <link rel="stylesheet" href="tables.css">
-<style>
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1B33;background:#F5F7FA}
-a{color:#1D4ED8}a:hover{color:#1E3A8A}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
-.sheet{background-image:linear-gradient(rgba(127,176,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,255,.09) 1px,transparent 1px);background-size:32px 32px}
-.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #CBD5E1;font-size:14px;line-height:1.5}
-.t th,.t td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #CBD5E1}
-.t thead th{background:#0B1B33;color:#FFFFFF;font-weight:600;font-size:13px}
-.t tbody th{font-weight:600}
-.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
-.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#334155}
-</style>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div style="background: #F5F7FA">
+<div class="s37">
 
-<header style="background: #0B1B33">
-<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px">
-<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
+<header class="s36">
+<div class="wrap s28">
+<a href="index.html" class="s27">
 <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" stroke="#7FB0FF" stroke-width="1.5"></rect><path d="M14 6v16M6 14h16" stroke="#7FB0FF" stroke-width="1.5"></path><circle cx="14" cy="14" r="4.5" fill="#0B1B33" stroke="#FFFFFF" stroke-width="1.5"></circle></svg>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px">bluecraft<span style="color: #7FB0FF">sec</span></span>
+<span class="s30">bluecraft<span class="color-7fb0ff">sec</span></span>
 </a>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
-<a href="index.html" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Home</a>
-<a href="index.html#topics" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Topics</a>
-<a href="index.html#vision" style="color: #C7D2E5; text-decoration: none; padding: 12px 0">Vision</a>
+<nav class="s40">
+<a href="index.html" class="s25">Home</a>
+<a href="index.html#topics" class="s25">Topics</a>
+<a href="index.html#vision" class="s25">Vision</a>
 </nav>
 </div>
 </header>
 
-<section class="sheet" style="background-color: #0B1B33; color: #FFFFFF">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 22px; padding-top: 56px; padding-bottom: 48px">
-<div class="mono" style="color: #7FB0FF">Topics / Guide sheet 01</div>
-<h1 class="h" style="font-size: clamp(40px, 5vw, 60px); line-height: 1.05; font-weight: 700">Endpoint security</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C7D2E5; max-width: 720px">Endpoints are where people read email, browse the web and open files, which makes them a common way into a network. This guide covers Windows, macOS and Linux workstations and servers, from procurement to decommissioning. Phones and tablets have their own Mobile guide.</p>
-<p style="margin: 0; font-size: 15px; color: #C7D2E5">By <span style="color: #FFFFFF">Pongsak Yodjai</span></p>
-<nav style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; margin-top: 12px">
-<a href="#best-practice" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">01</span>Best practice</a>
-<a href="#operating-model" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">02</span>Operating model</a>
-<a href="#log-onboarding" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">03</span>Log onboarding</a>
-<a href="#use-cases" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">04</span>Threat scenarios and use cases</a>
-<a href="#containment" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">05</span>Containment levels</a>
-<a href="#playbooks" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">06</span>Response and recovery playbooks</a>
-<a href="#validation" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">07</span>Validation and testing</a>
-<a href="#metrics" style="display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 16px; border: 1px solid #3B5B8C; background: #0F2444; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 500"><span class="mono" style="color: #7FB0FF">08</span>Metrics</a>
+<section class="sheet s33">
+<div class="wrap s39">
+<div class="mono color-7fb0ff">Topics / Guide sheet 01</div>
+<h1 class="h s49">Endpoint security</h1>
+<p class="s53">Endpoints are where people read email, browse the web and open files, which makes them a common way into a network. This guide covers Windows, macOS and Linux workstations and servers, from procurement to decommissioning. Phones and tablets have their own Mobile guide.</p>
+<p class="s52">By <span class="color-ffffff">Pongsak Yodjai</span></p>
+<nav class="s41">
+<a href="#best-practice" class="s9"><span class="mono color-7fb0ff">01</span>Best practice</a>
+<a href="#operating-model" class="s9"><span class="mono color-7fb0ff">02</span>Operating model</a>
+<a href="#log-onboarding" class="s9"><span class="mono color-7fb0ff">03</span>Log onboarding</a>
+<a href="#use-cases" class="s9"><span class="mono color-7fb0ff">04</span>Threat scenarios and use cases</a>
+<a href="#containment" class="s9"><span class="mono color-7fb0ff">05</span>Containment levels</a>
+<a href="#playbooks" class="s9"><span class="mono color-7fb0ff">06</span>Response and recovery playbooks</a>
+<a href="#validation" class="s9"><span class="mono color-7fb0ff">07</span>Validation and testing</a>
+<a href="#metrics" class="s9"><span class="mono color-7fb0ff">08</span>Metrics</a>
 </nav>
 </div>
 </section>
 
-<section id="best-practice" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<div class="mono" style="color: #1D4ED8">01 What good looks like</div>
-<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Best practice</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Eight baseline controls in priority order. Each one has a check you can measure, so the baseline is proven and not assumed.</p>
+<section id="best-practice" class="s22">
+<div class="wrap s8">
+<div class="s7">
+<div class="mono color-1d4ed8">01 What good looks like</div>
+<h2 class="h s6">Best practice</h2>
+<p class="s10">Eight baseline controls in priority order. Each one has a check you can measure, so the baseline is proven and not assumed.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 20px">
-<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B1</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Keep an accurate inventory</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">You cannot protect a device you do not know about. Record the owner, operating system, criticality and agent status of every endpoint.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> every device seen on the network matches a record in the asset register.</p></div></div>
-<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B2</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Patch on a fixed schedule</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Update the operating system and third-party applications centrally, and keep a fast path for vulnerabilities that are being exploited.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> patch compliance is reported by the age of the oldest missing update.</p></div></div>
-<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B3</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Harden the build</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Remove services and software nobody uses, apply a published baseline such as the CIS Benchmarks, and take away local administrator rights.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> configuration drift from the baseline is measured on every device.</p></div></div>
-<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B4</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Turn on the host firewall</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Block inbound connections by default and limit outbound traffic where you can, because laptops spend much of their life on networks you do not control.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> the firewall is on in every network profile and users cannot switch it off.</p></div></div>
-<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B5</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Encrypt the disk</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Use full-disk encryption with recovery keys held centrally. A locked or sleeping device still holds its key in memory, so set a policy for travel and unattended devices.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> encryption status and key escrow are reported for each device.</p></div></div>
-<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B6</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Run endpoint detection and response</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Deploy a prevention and detection agent with tamper protection on every supported device, in a policy that matches the criticality of the device.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> agent coverage and health are compared with the inventory.</p></div></div>
-<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B7</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Manage devices centrally</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Use device management to enforce policy, deploy software and wipe a lost device remotely, on company devices and on personal devices that hold company data.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> an unmanaged device cannot reach company data.</p></div></div>
-<div style="display: flex; gap: 18px; padding: 24px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px"><span class="mono" style="color: #1D4ED8; padding-top: 4px">B8</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="h" style="font-size: 19px; font-weight: 600">Collect endpoint telemetry</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Send process, network, logon and script events to the SIEM. Agree the monitoring scope with HR and legal first, so staff trust the security team.</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569"><strong style="color: #0B1B33">Check:</strong> the log sources in section 03 are onboarded and pass the checklist.</p></div></div>
+<div class="s44">
+<div class="s18"><span class="mono s16">B1</span><div class="s17"><h3 class="h s19">Keep an accurate inventory</h3><p class="s15">You cannot protect a device you do not know about. Record the owner, operating system, criticality and agent status of every endpoint.</p><p class="s2"><strong class="color-0b1b33">Check:</strong> every device seen on the network matches a record in the asset register.</p></div></div>
+<div class="s18"><span class="mono s16">B2</span><div class="s17"><h3 class="h s19">Patch on a fixed schedule</h3><p class="s15">Update the operating system and third-party applications centrally, and keep a fast path for vulnerabilities that are being exploited.</p><p class="s2"><strong class="color-0b1b33">Check:</strong> patch compliance is reported by the age of the oldest missing update.</p></div></div>
+<div class="s18"><span class="mono s16">B3</span><div class="s17"><h3 class="h s19">Harden the build</h3><p class="s15">Remove services and software nobody uses, apply a published baseline such as the CIS Benchmarks, and take away local administrator rights.</p><p class="s2"><strong class="color-0b1b33">Check:</strong> configuration drift from the baseline is measured on every device.</p></div></div>
+<div class="s18"><span class="mono s16">B4</span><div class="s17"><h3 class="h s19">Turn on the host firewall</h3><p class="s15">Block inbound connections by default and limit outbound traffic where you can, because laptops spend much of their life on networks you do not control.</p><p class="s2"><strong class="color-0b1b33">Check:</strong> the firewall is on in every network profile and users cannot switch it off.</p></div></div>
+<div class="s18"><span class="mono s16">B5</span><div class="s17"><h3 class="h s19">Encrypt the disk</h3><p class="s15">Use full-disk encryption with recovery keys held centrally. A locked or sleeping device still holds its key in memory, so set a policy for travel and unattended devices.</p><p class="s2"><strong class="color-0b1b33">Check:</strong> encryption status and key escrow are reported for each device.</p></div></div>
+<div class="s18"><span class="mono s16">B6</span><div class="s17"><h3 class="h s19">Run endpoint detection and response</h3><p class="s15">Deploy a prevention and detection agent with tamper protection on every supported device, in a policy that matches the criticality of the device.</p><p class="s2"><strong class="color-0b1b33">Check:</strong> agent coverage and health are compared with the inventory.</p></div></div>
+<div class="s18"><span class="mono s16">B7</span><div class="s17"><h3 class="h s19">Manage devices centrally</h3><p class="s15">Use device management to enforce policy, deploy software and wipe a lost device remotely, on company devices and on personal devices that hold company data.</p><p class="s2"><strong class="color-0b1b33">Check:</strong> an unmanaged device cannot reach company data.</p></div></div>
+<div class="s18"><span class="mono s16">B8</span><div class="s17"><h3 class="h s19">Collect endpoint telemetry</h3><p class="s15">Send process, network, logon and script events to the SIEM. Agree the monitoring scope with HR and legal first, so staff trust the security team.</p><p class="s2"><strong class="color-0b1b33">Check:</strong> the log sources in section 03 are onboarded and pass the checklist.</p></div></div>
 </div>
 </div>
 </section>
 
-<section id="operating-model" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<div class="mono" style="color: #1D4ED8">02 Who owns it</div>
-<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Operating model: from procurement to decommissioning</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Six lifecycle stages, plus one exception process for anything outside the standard, such as a detection exclusion or a device that cannot meet the baseline.</p>
+<section id="operating-model" class="s24">
+<div class="wrap s8">
+<div class="s7">
+<div class="mono color-1d4ed8">02 Who owns it</div>
+<h2 class="h s6">Operating model: from procurement to decommissioning</h2>
+<p class="s10">Six lifecycle stages, plus one exception process for anything outside the standard, such as a detection exclusion or a device that cannot meet the baseline.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Lifecycle flow</h3>
+<div class="s3">
+<h3 class="h s1">Lifecycle flow</h3>
 <div class="flow">
 <div class="flow-top"><div><p class="flow-title">Endpoint operating model: from procurement to decommissioning</p><p class="flow-sub">Follow the arrows from a new device request to a retired device. Blue boxes with pointed sides are decisions. Dashed boxes are the path taken when a check fails. Every step names the team that does it.</p></div><ul class="flow-key" aria-label="Teams"><li class="tone-amber">Asset owner</li><li class="tone-ink">IT operations</li><li class="tone-blue">Security engineering</li><li class="tone-teal">SOC</li><li class="tone-violet">CISO</li></ul></div>
-<div class="flow-grid" style="grid-template-rows:10px auto 4px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 18px 18px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 18px 10px auto auto 30px auto auto 12px">
+<div class="flow-grid s123">
 <div class="flow-lane">
-<div class="flow-panel" aria-hidden="true" style="grid-area:1/1/11/45"></div>
-<p class="flow-stage" style="grid-area:2/2/3/21">1. Plan and procure</p>
-<p class="flow-step flow-end" style="grid-area:5/2/7/6"><b>Asset owner</b> <span>New device request</span></p>
+<div class="flow-panel at-1-1-11-45" aria-hidden="true"></div>
+<p class="flow-stage at-2-2-3-21">1. Plan and procure</p>
+<p class="flow-step flow-end at-5-2-7-6"><b>Asset owner</b> <span>New device request</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-ink" style="grid-area:5/7/7/11"><b>IT operations</b> <span>Check the model against the approved standard</span></p>
+<p class="flow-step tone-ink at-5-7-7-11"><b>IT operations</b> <span>Check the model against the approved standard</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:5/12/7/16"><b>Security engineering</b> <span>Meets the baseline?</span></p>
+<p class="flow-step flow-ask at-5-12-7-16"><b>Security engineering</b> <span>Meets the baseline?</span></p>
 <p class="flow-next flow-side">If no:</p>
-<p class="flow-step flow-off tone-amber flow-side" style="grid-area:8/12/10/16"><b>Asset owner</b> <span>Reject, or request an exception (go to 7)</span></p>
+<p class="flow-step flow-off tone-amber flow-side at-8-12-10-16"><b>Asset owner</b> <span>Reject, or request an exception (go to 7)</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
-<p class="flow-step tone-ink" style="grid-area:5/17/7/21"><b>IT operations</b> <span>Place the order and create the asset record</span></p>
+<p class="flow-step tone-ink at-5-17-7-21"><b>IT operations</b> <span>Place the order and create the asset record</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-stage" style="grid-area:2/22/3/36">2. Build and enrol</p>
-<p class="flow-step tone-ink" style="grid-area:5/22/7/26"><b>IT operations</b> <span>Build from a hardened image</span></p>
+<p class="flow-stage at-2-22-3-36">2. Build and enrol</p>
+<p class="flow-step tone-ink at-5-22-7-26"><b>IT operations</b> <span>Build from a hardened image</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-ink" style="grid-area:5/27/7/31"><b>IT operations</b> <span>Enrol, encrypt the disk, install the agent</span></p>
+<p class="flow-step tone-ink at-5-27-7-31"><b>IT operations</b> <span>Enrol, encrypt the disk, install the agent</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:5/32/7/36"><b>Security engineering</b> <span>Compliant?</span></p>
+<p class="flow-step flow-ask at-5-32-7-36"><b>Security engineering</b> <span>Compliant?</span></p>
 <p class="flow-next flow-side">If no:</p>
-<p class="flow-step flow-off tone-ink flow-side" style="grid-area:8/32/10/36"><b>IT operations</b> <span>Fix the build and test again</span></p>
+<p class="flow-step flow-off tone-ink flow-side at-8-32-10-36"><b>IT operations</b> <span>Fix the build and test again</span></p>
 <p class="flow-next flow-side">Then go back to: Build from a hardened image</p>
 <p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
-<p class="flow-stage" style="grid-area:2/37/3/41">3. Deploy and assign</p>
-<p class="flow-step tone-ink" style="grid-area:5/37/7/41"><b>IT operations</b> <span>Assign owner, criticality and containment group</span></p>
+<p class="flow-stage at-2-37-3-41">3. Deploy and assign</p>
+<p class="flow-step tone-ink at-5-37-7-41"><b>IT operations</b> <span>Assign owner, criticality and containment group</span></p>
 <p class="flow-next">Next: 4. Operate and monitor</p>
 </div>
 <div class="flow-lane">
-<div class="flow-panel" aria-hidden="true" style="grid-area:12/1/25/45"></div>
-<p class="flow-stage" style="grid-area:13/2/14/16">4. Operate and monitor</p>
-<p class="flow-step tone-ink" style="grid-area:19/2/21/6"><b>IT operations</b> <span>Patch, fix drift, keep the agent healthy</span></p>
+<div class="flow-panel at-12-1-25-45" aria-hidden="true"></div>
+<p class="flow-stage at-13-2-14-16">4. Operate and monitor</p>
+<p class="flow-step tone-ink at-19-2-21-6"><b>IT operations</b> <span>Patch, fix drift, keep the agent healthy</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-teal" style="grid-area:19/7/21/11"><b>SOC</b> <span>Monitor the endpoint use cases</span></p>
+<p class="flow-step tone-teal at-19-7-21-11"><b>SOC</b> <span>Monitor the endpoint use cases</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:19/12/21/16"><b>SOC</b> <span>Confirmed threat?</span></p>
+<p class="flow-step flow-ask at-19-12-21-16"><b>SOC</b> <span>Confirmed threat?</span></p>
 <p class="flow-next">If no, go to: End of life?</p>
 <p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
-<p class="flow-stage" style="grid-area:13/17/14/41">5. Respond and recover</p>
-<p class="flow-step tone-teal" style="grid-area:19/17/21/21"><b>SOC</b> <span>Contain at the agreed level (0 to 2)</span></p>
+<p class="flow-stage at-13-17-14-41">5. Respond and recover</p>
+<p class="flow-step tone-teal at-19-17-21-21"><b>SOC</b> <span>Contain at the agreed level (0 to 2)</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-teal" style="grid-area:19/22/21/26"><b>SOC</b> <span>Investigate and name what must be removed</span></p>
+<p class="flow-step tone-teal at-19-22-21-26"><b>SOC</b> <span>Investigate and name what must be removed</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:19/27/21/31"><b>SOC</b> <span>Still trusted?</span></p>
+<p class="flow-step flow-ask at-19-27-21-31"><b>SOC</b> <span>Still trusted?</span></p>
 <p class="flow-next flow-side">If no:</p>
-<p class="flow-step flow-off tone-ink flow-side" style="grid-area:22/27/24/31"><b>IT operations</b> <span>Rebuild from a trusted image, reset credentials</span></p>
+<p class="flow-step flow-off tone-ink flow-side at-22-27-24-31"><b>IT operations</b> <span>Rebuild from a trusted image, reset credentials</span></p>
 <p class="flow-next flow-side">Then go to: Return to service and feed back the lessons</p>
 <p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
-<p class="flow-step tone-ink" style="grid-area:19/32/21/36"><b>IT operations</b> <span>Return to service and feed back the lessons</span></p>
+<p class="flow-step tone-ink at-19-32-21-36"><b>IT operations</b> <span>Return to service and feed back the lessons</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:19/37/21/41"><b>Asset owner</b> <span>End of life?</span></p>
+<p class="flow-step flow-ask at-19-37-21-41"><b>Asset owner</b> <span>End of life?</span></p>
 <p class="flow-next">If no, go back to: Patch, fix drift, keep the agent healthy</p>
 <p class="flow-next">If yes, next: 6. Decommission</p>
 </div>
 <div class="flow-lane">
-<div class="flow-panel" aria-hidden="true" style="grid-area:26/1/37/45"></div>
-<p class="flow-stage" style="grid-area:27/2/28/36">6. Decommission</p>
-<p class="flow-step tone-ink" style="grid-area:31/2/33/6"><b>IT operations</b> <span>Collect the device and confirm data is backed up</span></p>
+<div class="flow-panel at-26-1-37-45" aria-hidden="true"></div>
+<p class="flow-stage at-27-2-28-36">6. Decommission</p>
+<p class="flow-step tone-ink at-31-2-33-6"><b>IT operations</b> <span>Collect the device and confirm data is backed up</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-blue" style="grid-area:31/7/33/11"><b>Security engineering</b> <span>Revoke certificates, tokens and device trust</span></p>
+<p class="flow-step tone-blue at-31-7-33-11"><b>Security engineering</b> <span>Revoke certificates, tokens and device trust</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-ink" style="grid-area:31/12/33/16"><b>IT operations</b> <span>Remove from management and the directory</span></p>
+<p class="flow-step tone-ink at-31-12-33-16"><b>IT operations</b> <span>Remove from management and the directory</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:31/17/33/21"><b>IT operations</b> <span>Storage can be wiped?</span></p>
+<p class="flow-step flow-ask at-31-17-33-21"><b>IT operations</b> <span>Storage can be wiped?</span></p>
 <p class="flow-next flow-side">If no:</p>
-<p class="flow-step flow-off tone-ink flow-side" style="grid-area:34/17/36/21"><b>IT operations</b> <span>Physically destroy the storage</span></p>
+<p class="flow-step flow-off tone-ink flow-side at-34-17-36-21"><b>IT operations</b> <span>Physically destroy the storage</span></p>
 <p class="flow-next flow-side">Then go to: Attach the evidence and close the asset record</p>
 <p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
-<p class="flow-step tone-ink" style="grid-area:31/22/33/26"><b>IT operations</b> <span>Sanitise storage to NIST SP 800-88</span></p>
+<p class="flow-step tone-ink at-31-22-33-26"><b>IT operations</b> <span>Sanitise storage to NIST SP 800-88</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-ink" style="grid-area:31/27/33/31"><b>IT operations</b> <span>Attach the evidence and close the asset record</span></p>
+<p class="flow-step tone-ink at-31-27-33-31"><b>IT operations</b> <span>Attach the evidence and close the asset record</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-end" style="grid-area:31/32/33/36"><span>Device retired</span></p>
+<p class="flow-step flow-end at-31-32-33-36"><span>Device retired</span></p>
 </div>
 <div class="flow-lane">
-<div class="flow-panel" aria-hidden="true" style="grid-area:38/1/50/45"></div>
-<p class="flow-stage" style="grid-area:39/2/40/41">7. Exceptions and exclusions: anything outside the standard, at any stage</p>
-<p class="flow-step flow-end" style="grid-area:44/2/46/6"><b>Asset owner</b> <span>Exception or exclusion request</span></p>
+<div class="flow-panel at-38-1-50-45" aria-hidden="true"></div>
+<p class="flow-stage at-39-2-40-41">7. Exceptions and exclusions: anything outside the standard, at any stage</p>
+<p class="flow-step flow-end at-44-2-46-6"><b>Asset owner</b> <span>Exception or exclusion request</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-blue" style="grid-area:44/7/46/11"><b>Security engineering</b> <span>Assess the risk and set compensating controls</span></p>
+<p class="flow-step tone-blue at-44-7-46-11"><b>Security engineering</b> <span>Assess the risk and set compensating controls</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:44/12/46/16"><b>Security engineering</b> <span>High risk?</span></p>
+<p class="flow-step flow-ask at-44-12-46-16"><b>Security engineering</b> <span>High risk?</span></p>
 <p class="flow-next flow-side">If yes:</p>
-<p class="flow-step tone-violet flow-side" style="grid-area:47/12/49/16"><b>CISO</b> <span>Approve or reject the high risk</span></p>
+<p class="flow-step tone-violet flow-side at-47-12-49-16"><b>CISO</b> <span>Approve or reject the high risk</span></p>
 <p class="flow-next flow-side">Then go to: Record in the risk register with an expiry date</p>
 <p class="flow-next"><span aria-hidden="true">↓</span> If no</p>
-<p class="flow-step tone-amber" style="grid-area:44/17/46/21"><b>Asset owner</b> <span>Accept the risk in writing</span></p>
+<p class="flow-step tone-amber at-44-17-46-21"><b>Asset owner</b> <span>Accept the risk in writing</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-blue" style="grid-area:44/22/46/26"><b>Security engineering</b> <span>Record in the risk register with an expiry date</span></p>
+<p class="flow-step tone-blue at-44-22-46-26"><b>Security engineering</b> <span>Record in the risk register with an expiry date</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-ink" style="grid-area:44/27/46/31"><b>IT operations</b> <span>Apply the exclusion with the narrowest scope</span></p>
+<p class="flow-step tone-ink at-44-27-46-31"><b>IT operations</b> <span>Apply the exclusion with the narrowest scope</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-teal" style="grid-area:44/32/46/36"><b>SOC</b> <span>Add compensating monitoring</span></p>
+<p class="flow-step tone-teal at-44-32-46-36"><b>SOC</b> <span>Add compensating monitoring</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:44/37/46/41"><b>Asset owner</b> <span>Still needed at expiry?</span></p>
+<p class="flow-step flow-ask at-44-37-46-41"><b>Asset owner</b> <span>Still needed at expiry?</span></p>
 <p class="flow-next flow-side">If no:</p>
-<p class="flow-step tone-ink flow-side" style="grid-area:47/37/49/41"><b>IT operations</b> <span>Remove it and return to the standard</span></p>
+<p class="flow-step tone-ink flow-side at-47-37-49-41"><b>IT operations</b> <span>Remove it and return to the standard</span></p>
 <p class="flow-next">If yes, go back to: Assess the risk and set compensating controls</p>
 </div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/6/6/7"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/11/6/12"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/16/6/17"><i>yes</i></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/21/6/22"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/26/6/27"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/31/6/32"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/36/6/37"><i>yes</i></div>
-<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/14/8/16"><i>no</i></div>
-<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/34/8/36"><i>no</i></div>
-<div class="flow-line bl bb up-left" aria-hidden="true" style="grid-area:7/24/9/32"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:19/6/20/7"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:19/11/20/12"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:19/16/20/17"><i>yes</i></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:19/21/20/22"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:19/26/20/27"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:19/31/20/32"><i>yes</i></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:19/36/20/37"></div>
-<div class="flow-line bt br" aria-hidden="true" style="grid-area:6/41/15/43"></div>
-<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:15/3/19/43"></div>
-<div class="flow-line bl bt br down-right at-left" aria-hidden="true" style="grid-area:17/14/19/39"><i>no</i></div>
-<div class="flow-line br bb at-side" aria-hidden="true" style="grid-area:16/41/20/42"><i>no</i></div>
-<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:16/5/19/42"></div>
-<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:21/29/22/31"><i>no</i></div>
-<div class="flow-line br bb up-right" aria-hidden="true" style="grid-area:21/31/23/34"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:31/6/32/7"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:31/11/32/12"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:31/16/32/17"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:31/21/32/22"><i>yes</i></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:31/26/32/27"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:31/31/32/32"></div>
-<div class="flow-line br at-top" aria-hidden="true" style="grid-area:21/37/29/39"><i>yes</i></div>
-<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:29/4/31/39"></div>
-<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:33/19/34/21"><i>no</i></div>
-<div class="flow-line br bb up-right" aria-hidden="true" style="grid-area:33/21/35/29"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:44/6/45/7"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:44/11/45/12"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:44/16/45/17"><i>no</i></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:44/21/45/22"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:44/26/45/27"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:44/31/45/32"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:44/36/45/37"></div>
-<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:46/14/47/16"><i>yes</i></div>
-<div class="flow-line br bb up-right" aria-hidden="true" style="grid-area:46/16/48/24"></div>
-<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:46/39/47/41"><i>no</i></div>
-<div class="flow-line bl bt br down-left at-right" aria-hidden="true" style="grid-area:42/9/44/39"><i>yes</i></div>
+<div class="flow-line bb to-right at-5-6-6-7" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-5-11-6-12" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-5-16-6-17" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line bb to-right at-5-21-6-22" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-5-26-6-27" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-5-31-6-32" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-5-36-6-37" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line bl down-left at-left at-7-14-8-16" aria-hidden="true"><i>no</i></div>
+<div class="flow-line bl down-left at-left at-7-34-8-36" aria-hidden="true"><i>no</i></div>
+<div class="flow-line bl bb up-left at-7-24-9-32" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-19-6-20-7" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-19-11-20-12" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-19-16-20-17" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line bb to-right at-19-21-20-22" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-19-26-20-27" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-19-31-20-32" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line bb to-right at-19-36-20-37" aria-hidden="true"></div>
+<div class="flow-line bt br at-6-41-15-43" aria-hidden="true"></div>
+<div class="flow-line bl bt down-left at-15-3-19-43" aria-hidden="true"></div>
+<div class="flow-line bl bt br down-right at-left at-17-14-19-39" aria-hidden="true"><i>no</i></div>
+<div class="flow-line br bb at-side at-16-41-20-42" aria-hidden="true"><i>no</i></div>
+<div class="flow-line bl bt down-left at-16-5-19-42" aria-hidden="true"></div>
+<div class="flow-line bl down-left at-left at-21-29-22-31" aria-hidden="true"><i>no</i></div>
+<div class="flow-line br bb up-right at-21-31-23-34" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-31-6-32-7" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-31-11-32-12" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-31-16-32-17" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-31-21-32-22" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line bb to-right at-31-26-32-27" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-31-31-32-32" aria-hidden="true"></div>
+<div class="flow-line br at-top at-21-37-29-39" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line bl bt down-left at-29-4-31-39" aria-hidden="true"></div>
+<div class="flow-line bl down-left at-left at-33-19-34-21" aria-hidden="true"><i>no</i></div>
+<div class="flow-line br bb up-right at-33-21-35-29" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-44-6-45-7" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-44-11-45-12" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-44-16-45-17" aria-hidden="true"><i>no</i></div>
+<div class="flow-line bb to-right at-44-21-45-22" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-44-26-45-27" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-44-31-45-32" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-44-36-45-37" aria-hidden="true"></div>
+<div class="flow-line bl down-left at-left at-46-14-47-16" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line br bb up-right at-46-16-48-24" aria-hidden="true"></div>
+<div class="flow-line bl down-left at-left at-46-39-47-41" aria-hidden="true"><i>no</i></div>
+<div class="flow-line bl bt br down-left at-right at-42-9-44-39" aria-hidden="true"><i>yes</i></div>
 </div>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The stage cards below give the detail and the exit condition for each stage.</p>
+<p class="s2">The stage cards below give the detail and the exit condition for each stage.</p>
 </div>
-<h3 class="h" style="font-size: 20px; font-weight: 600">Stage detail</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 1</div><h3 class="h" style="font-size: 20px; font-weight: 600">Plan and procure</h3><ul class="list"><li>Buy only models that support the baseline: hardware-backed key storage, a supported operating system and a vendor update commitment.</li><li>Create the asset record when the order is placed, not when the device arrives.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> an asset record exists with a named owner.</p></div>
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 2</div><h3 class="h" style="font-size: 20px; font-weight: 600">Build and enrol</h3><ul class="list"><li>Build from a hardened image or a zero-touch profile.</li><li>Enrol in device management, encrypt the disk and install the detection agent.</li><li>Remove or rotate default and local administrator credentials.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> the device passes the compliance check before it reaches a user.</p></div>
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 3</div><h3 class="h" style="font-size: 20px; font-weight: 600">Deploy and assign</h3><ul class="list"><li>Assign the device to a named user or service owner.</li><li>Classify its criticality and place it in the matching policy and containment group.</li><li>Have the user accept the acceptable use policy.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> owner, criticality and containment group are recorded.</p></div>
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 4</div><h3 class="h" style="font-size: 20px; font-weight: 600">Operate and monitor</h3><ul class="list"><li>Patch, correct configuration drift and keep agents healthy.</li><li>The SOC monitors the use cases in section 04 and tunes them.</li><li>Confirm ownership again on a fixed review cycle.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> none. This stage runs until the device is retired.</p></div>
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 5</div><h3 class="h" style="font-size: 20px; font-weight: 600">Respond and recover</h3><ul class="list"><li>Contain at the level agreed in section 05.</li><li>Investigate, remove the threat, and rebuild from a trusted image when integrity is in doubt.</li><li>Feed the lessons back into the baseline and the use cases.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> the device returns to service compliant, or moves to stage 6.</p></div>
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #CBD5E1; border-top: 3px solid #0B1B33; background: #F5F7FA"><div class="mono" style="color: #1D4ED8">Stage 6</div><h3 class="h" style="font-size: 20px; font-weight: 600">Decommission</h3><ul class="list"><li>Revoke certificates, tokens and device trust, then remove the device from management and the directory.</li><li>Sanitise or destroy storage to a recognised standard such as NIST SP 800-88.</li><li>Release the agent licence and close the asset record.</li></ul><p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid #CBD5E1; font-size: 14px; line-height: 1.5; color: #334155"><strong style="color: #0B1B33">Exit:</strong> evidence of sanitisation is attached to the closed record.</p></div>
+<h3 class="h s1">Stage detail</h3>
+<div class="s43">
+<div class="s20"><div class="mono color-1d4ed8">Stage 1</div><h3 class="h s1">Plan and procure</h3><ul class="list"><li>Buy only models that support the baseline: hardware-backed key storage, a supported operating system and a vendor update commitment.</li><li>Create the asset record when the order is placed, not when the device arrives.</li></ul><p class="s21"><strong class="color-0b1b33">Exit:</strong> an asset record exists with a named owner.</p></div>
+<div class="s20"><div class="mono color-1d4ed8">Stage 2</div><h3 class="h s1">Build and enrol</h3><ul class="list"><li>Build from a hardened image or a zero-touch profile.</li><li>Enrol in device management, encrypt the disk and install the detection agent.</li><li>Remove or rotate default and local administrator credentials.</li></ul><p class="s21"><strong class="color-0b1b33">Exit:</strong> the device passes the compliance check before it reaches a user.</p></div>
+<div class="s20"><div class="mono color-1d4ed8">Stage 3</div><h3 class="h s1">Deploy and assign</h3><ul class="list"><li>Assign the device to a named user or service owner.</li><li>Classify its criticality and place it in the matching policy and containment group.</li><li>Have the user accept the acceptable use policy.</li></ul><p class="s21"><strong class="color-0b1b33">Exit:</strong> owner, criticality and containment group are recorded.</p></div>
+<div class="s20"><div class="mono color-1d4ed8">Stage 4</div><h3 class="h s1">Operate and monitor</h3><ul class="list"><li>Patch, correct configuration drift and keep agents healthy.</li><li>The SOC monitors the use cases in section 04 and tunes them.</li><li>Confirm ownership again on a fixed review cycle.</li></ul><p class="s21"><strong class="color-0b1b33">Exit:</strong> none. This stage runs until the device is retired.</p></div>
+<div class="s20"><div class="mono color-1d4ed8">Stage 5</div><h3 class="h s1">Respond and recover</h3><ul class="list"><li>Contain at the level agreed in section 05.</li><li>Investigate, remove the threat, and rebuild from a trusted image when integrity is in doubt.</li><li>Feed the lessons back into the baseline and the use cases.</li></ul><p class="s21"><strong class="color-0b1b33">Exit:</strong> the device returns to service compliant, or moves to stage 6.</p></div>
+<div class="s20"><div class="mono color-1d4ed8">Stage 6</div><h3 class="h s1">Decommission</h3><ul class="list"><li>Revoke certificates, tokens and device trust, then remove the device from management and the directory.</li><li>Sanitise or destroy storage to a recognised standard such as NIST SP 800-88.</li><li>Release the agent licence and close the asset record.</li></ul><p class="s21"><strong class="color-0b1b33">Exit:</strong> evidence of sanitisation is attached to the closed record.</p></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Roles and responsibilities</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Roles and responsibilities</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 36%">Activity</th><th role="columnheader" scope="col" style="width: 16%">IT operations</th><th role="columnheader" scope="col" style="width: 16%">Security engineering</th><th role="columnheader" scope="col" style="width: 16%">SOC</th><th role="columnheader" scope="col" style="width: 16%">Asset owner</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-36">Activity</th><th role="columnheader" scope="col" class="w-16">IT operations</th><th role="columnheader" scope="col" class="w-16">Security engineering</th><th role="columnheader" scope="col" class="w-16">SOC</th><th role="columnheader" scope="col" class="w-16">Asset owner</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">Maintain the asset inventory</th><td role="cell" data-label="IT operations">Accountable</td><td role="cell" data-label="Security engineering">Consulted</td><td role="cell" data-label="SOC">Informed</td><td role="cell" data-label="Asset owner">Consulted</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Define the hardening baseline</th><td role="cell" data-label="IT operations">Consulted</td><td role="cell" data-label="Security engineering">Accountable</td><td role="cell" data-label="SOC">Consulted</td><td role="cell" data-label="Asset owner">Informed</td></tr>
@@ -279,24 +264,24 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </tbody>
 </table>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">High-risk exceptions go to the CISO for approval. Every exception has an expiry date and is reviewed before it is renewed.</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">A starting point. The accountable team also does the work unless another team is marked responsible. Adjust the table to your own organisation.</p>
+<p class="s2">High-risk exceptions go to the CISO for approval. Every exception has an expiry date and is reviewed before it is renewed.</p>
+<p class="s2">A starting point. The accountable team also does the work unless another team is marked responsible. Adjust the table to your own organisation.</p>
 </div>
 </div>
 </section>
 
-<section id="log-onboarding" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<div class="mono" style="color: #1D4ED8">03 What to collect</div>
-<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Log onboarding</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">A use case is only as good as the logs behind it. The tables first say what to collect. The how-to table then says how to turn each source on, send it and test it.</p>
+<section id="log-onboarding" class="s22">
+<div class="wrap s8">
+<div class="s7">
+<div class="mono color-1d4ed8">03 What to collect</div>
+<h2 class="h s6">Log onboarding</h2>
+<p class="s10">A use case is only as good as the logs behind it. The tables first say what to collect. The how-to table then says how to turn each source on, send it and test it.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Security tooling on the endpoint</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Security tooling on the endpoint</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-22">Log source</th><th role="columnheader" scope="col" class="w-38">What to collect</th><th role="columnheader" scope="col" class="w-28">What it supports</th><th role="columnheader" scope="col" class="w-12">Priority</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">EDR security alerts</th><td role="cell" data-label="What to collect">Detections and preventions with severity, host, user, process tree, file hash and the action the agent took.</td><td role="cell" data-label="What it supports">Triage of every scenario in section 04. This is the first source to onboard.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
 <tr role="row"><th role="rowheader" scope="row">EDR agent health and audit</th><td role="cell" data-label="What to collect">Sensor heartbeat and version, policy changes, exclusions added, console sign-ins and response actions taken by analysts.</td><td role="cell" data-label="What it supports">Agent tampering, control of exclusions, and evidence of who contained what.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
@@ -308,34 +293,34 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </table>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Windows event logs</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Windows event logs</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Windows log</th><th role="columnheader" scope="col" style="width: 22%">Key event IDs</th><th role="columnheader" scope="col" style="width: 44%">What the events show</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-22">Windows log</th><th role="columnheader" scope="col" class="w-22">Key event IDs</th><th role="columnheader" scope="col" class="w-44">What the events show</th><th role="columnheader" scope="col" class="w-12">Priority</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row">Security: logon</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">4624, 4625, 4634, 4647, 4648, 4672</span></td><td role="cell" data-label="What the events show">Successful and failed logons with logon type, logoff, logon with explicit credentials, and logon with admin privileges.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Security: process creation</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">4688</span></td><td role="cell" data-label="What the events show">Every new process with its parent. Turn on command line auditing or the event has little value.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Security: accounts and groups</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">4720, 4722, 4724, 4728, 4732, 4756, 4740</span></td><td role="cell" data-label="What the events show">Account created or enabled, password reset, member added to a privileged group, account locked out.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Security: persistence</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">4697, 4698, 4702</span></td><td role="cell" data-label="What the events show">Service installed, scheduled task created or updated.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Security: audit tampering</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">1102, 4719</span></td><td role="cell" data-label="What the events show">Security log cleared and audit policy changed.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">System</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">7045, 104</span></td><td role="cell" data-label="What the events show">New service installed and an event log cleared.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">PowerShell Operational</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">4103, 4104</span></td><td role="cell" data-label="What the events show">Module logging and script block logging, which records the script that actually ran.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Sysmon Operational</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">1, 3, 7, 8, 10, 11, 12, 13, 22</span></td><td role="cell" data-label="What the events show">Process creation with hashes, network connections, image loads, remote thread creation, process access, file creation, registry changes and DNS queries.</td><td role="cell" data-label="Priority">Conditional</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Microsoft Defender Antivirus</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">1116, 1117, 5001, 5007</span></td><td role="cell" data-label="What the events show">Malware detected, action taken, real-time protection disabled, configuration changed.</td><td role="cell" data-label="Priority">2 Should have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">AppLocker</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">8003, 8004, 8006, 8007</span></td><td role="cell" data-label="What the events show">Executables and scripts that were allowed in audit mode or blocked by application control.</td><td role="cell" data-label="Priority">2 Should have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Remote Desktop session manager</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">21, 24, 25</span></td><td role="cell" data-label="What the events show">Remote desktop session logon, disconnect and reconnect, with the source address.</td><td role="cell" data-label="Priority">2 Should have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Windows Firewall</th><td role="cell" data-label="Key event IDs"><span class="mono" style="text-transform: none; letter-spacing: 0">4946, 4947, 4950, 5157</span></td><td role="cell" data-label="What the events show">Firewall rule added or modified, setting changed, connection blocked. Blocked connections are high volume.</td><td role="cell" data-label="Priority">3 Good to have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Security: logon</th><td role="cell" data-label="Key event IDs"><span class="mono s11">4624, 4625, 4634, 4647, 4648, 4672</span></td><td role="cell" data-label="What the events show">Successful and failed logons with logon type, logoff, logon with explicit credentials, and logon with admin privileges.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Security: process creation</th><td role="cell" data-label="Key event IDs"><span class="mono s11">4688</span></td><td role="cell" data-label="What the events show">Every new process with its parent. Turn on command line auditing or the event has little value.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Security: accounts and groups</th><td role="cell" data-label="Key event IDs"><span class="mono s11">4720, 4722, 4724, 4728, 4732, 4756, 4740</span></td><td role="cell" data-label="What the events show">Account created or enabled, password reset, member added to a privileged group, account locked out.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Security: persistence</th><td role="cell" data-label="Key event IDs"><span class="mono s11">4697, 4698, 4702</span></td><td role="cell" data-label="What the events show">Service installed, scheduled task created or updated.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Security: audit tampering</th><td role="cell" data-label="Key event IDs"><span class="mono s11">1102, 4719</span></td><td role="cell" data-label="What the events show">Security log cleared and audit policy changed.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">System</th><td role="cell" data-label="Key event IDs"><span class="mono s11">7045, 104</span></td><td role="cell" data-label="What the events show">New service installed and an event log cleared.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">PowerShell Operational</th><td role="cell" data-label="Key event IDs"><span class="mono s11">4103, 4104</span></td><td role="cell" data-label="What the events show">Module logging and script block logging, which records the script that actually ran.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Sysmon Operational</th><td role="cell" data-label="Key event IDs"><span class="mono s11">1, 3, 7, 8, 10, 11, 12, 13, 22</span></td><td role="cell" data-label="What the events show">Process creation with hashes, network connections, image loads, remote thread creation, process access, file creation, registry changes and DNS queries.</td><td role="cell" data-label="Priority">Conditional</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Microsoft Defender Antivirus</th><td role="cell" data-label="Key event IDs"><span class="mono s11">1116, 1117, 5001, 5007</span></td><td role="cell" data-label="What the events show">Malware detected, action taken, real-time protection disabled, configuration changed.</td><td role="cell" data-label="Priority">2 Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">AppLocker</th><td role="cell" data-label="Key event IDs"><span class="mono s11">8003, 8004, 8006, 8007</span></td><td role="cell" data-label="What the events show">Executables and scripts that were allowed in audit mode or blocked by application control.</td><td role="cell" data-label="Priority">2 Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Remote Desktop session manager</th><td role="cell" data-label="Key event IDs"><span class="mono s11">21, 24, 25</span></td><td role="cell" data-label="What the events show">Remote desktop session logon, disconnect and reconnect, with the source address.</td><td role="cell" data-label="Priority">2 Should have</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Windows Firewall</th><td role="cell" data-label="Key event IDs"><span class="mono s11">4946, 4947, 4950, 5157</span></td><td role="cell" data-label="What the events show">Firewall rule added or modified, setting changed, connection blocked. Blocked connections are high volume.</td><td role="cell" data-label="Priority">3 Good to have</td></tr>
 </tbody>
 </table>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Sysmon is conditional. See "Do you need to send Sysmon?" below.</p>
+<p class="s2">Sysmon is conditional. See "Do you need to send Sysmon?" below.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Linux and macOS</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Linux and macOS</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Log source</th><th role="columnheader" scope="col" style="width: 38%">What to collect</th><th role="columnheader" scope="col" style="width: 28%">What it supports</th><th role="columnheader" scope="col" style="width: 12%">Priority</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-22">Log source</th><th role="columnheader" scope="col" class="w-38">What to collect</th><th role="columnheader" scope="col" class="w-28">What it supports</th><th role="columnheader" scope="col" class="w-12">Priority</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">Linux authentication log</th><td role="cell" data-label="What to collect">SSH logons and failures, sudo and su use, and PAM session events, from auth.log or secure.</td><td role="cell" data-label="What it supports">Brute force, unexpected remote access and privilege escalation.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Linux audit daemon (auditd)</th><td role="cell" data-label="What to collect">Program execution (execve) with arguments, changes to passwd, shadow, sudoers and SSH authorized keys, kernel module loads, and cron changes.</td><td role="cell" data-label="What it supports">Process-level detection, persistence and account tampering on servers.</td><td role="cell" data-label="Priority">1 Must have</td></tr>
@@ -346,12 +331,12 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </table>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">How to onboard each source</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569; max-width: 760px">Every source follows the same three moves: turn the logging on, send it to the SIEM, and prove it with a test you can repeat.</p>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">How to onboard each source</h3>
+<p class="s66">Every source follows the same three moves: turn the logging on, send it to the SIEM, and prove it with a test you can repeat.</p>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">Log source</th><th role="columnheader" scope="col" style="width: 32%">1. Turn it on</th><th role="columnheader" scope="col" style="width: 26%">2. Send it to the SIEM</th><th role="columnheader" scope="col" style="width: 24%">3. Prove it works</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-18">Log source</th><th role="columnheader" scope="col" class="w-32">1. Turn it on</th><th role="columnheader" scope="col" class="w-26">2. Send it to the SIEM</th><th role="columnheader" scope="col" class="w-24">3. Prove it works</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">EDR security alerts</th><td role="cell" data-label="1. Turn it on">Nothing on the device. In the EDR console, create an API client or a streaming feed with read-only scope.</td><td role="cell" data-label="2. Send it to the SIEM">Use the SIEM connector from the EDR or SIEM vendor, or the streaming API. Keep the API secret in a vault and rotate it.</td><td role="cell" data-label="3. Prove it works">Trigger the vendor test detection on a test device and find the alert in the SIEM within minutes.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">EDR agent health and audit</th><td role="cell" data-label="1. Turn it on">Enable export of the console audit log and the sensor health events.</td><td role="cell" data-label="2. Send it to the SIEM">Send through the same connector as the alerts.</td><td role="cell" data-label="3. Prove it works">Change a test policy and stop the agent on a test device. Both events arrive.</td></tr>
@@ -369,229 +354,229 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </table>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Windows audit settings by name</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569; max-width: 760px">Find these in Group Policy under Computer Configuration, Windows Settings, Security Settings, Advanced Audit Policy Configuration. Each one switches on the Security log events beside it.</p>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Windows audit settings by name</h3>
+<p class="s66">Find these in Group Policy under Computer Configuration, Windows Settings, Security Settings, Advanced Audit Policy Configuration. Each one switches on the Security log events beside it.</p>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 30%">Setting</th><th role="columnheader" scope="col" style="width: 16%">Audit</th><th role="columnheader" scope="col" style="width: 20%">Event IDs you get</th><th role="columnheader" scope="col" style="width: 34%">What it shows</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-30">Setting</th><th role="columnheader" scope="col" class="w-16">Audit</th><th role="columnheader" scope="col" class="w-20">Event IDs you get</th><th role="columnheader" scope="col" class="w-34">What it shows</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row">Audit Logon</th><td role="cell" data-label="Audit">Success and Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4624, 4625, 4648</span></td><td role="cell" data-label="What it shows">Who signed in, how, from where, and failed attempts.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit Logoff</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4634, 4647</span></td><td role="cell" data-label="What it shows">When a session ended. 4634 is high volume.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit Special Logon</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4672</span></td><td role="cell" data-label="What it shows">A logon that received admin privileges.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit User Account Management</th><td role="cell" data-label="Audit">Success and Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4720, 4722, 4724, 4740</span></td><td role="cell" data-label="What it shows">Account created or enabled, password reset, account locked out.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit Security Group Management</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4728, 4732, 4756</span></td><td role="cell" data-label="What it shows">Member added to a global, local or universal security group.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit Process Creation</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4688</span></td><td role="cell" data-label="What it shows">Every new process. The command line needs the extra policy.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit Security System Extension</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4697</span></td><td role="cell" data-label="What it shows">Service installed.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit Other Object Access Events</th><td role="cell" data-label="Audit">Success and Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4698, 4702</span></td><td role="cell" data-label="What it shows">Scheduled task created or updated.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit Audit Policy Change</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4719</span></td><td role="cell" data-label="What it shows">Audit policy changed.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit MPSSVC Rule-Level Policy Change</th><td role="cell" data-label="Audit">Success and Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">4946, 4947, 4950</span></td><td role="cell" data-label="What it shows">Firewall rule added or modified, or a setting changed.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Audit Filtering Platform Connection</th><td role="cell" data-label="Audit">Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono" style="text-transform: none; letter-spacing: 0">5157</span></td><td role="cell" data-label="What it shows">Connection blocked. Leave Success off: it logs every allowed connection.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit Logon</th><td role="cell" data-label="Audit">Success and Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4624, 4625, 4648</span></td><td role="cell" data-label="What it shows">Who signed in, how, from where, and failed attempts.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit Logoff</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4634, 4647</span></td><td role="cell" data-label="What it shows">When a session ended. 4634 is high volume.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit Special Logon</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4672</span></td><td role="cell" data-label="What it shows">A logon that received admin privileges.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit User Account Management</th><td role="cell" data-label="Audit">Success and Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4720, 4722, 4724, 4740</span></td><td role="cell" data-label="What it shows">Account created or enabled, password reset, account locked out.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit Security Group Management</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4728, 4732, 4756</span></td><td role="cell" data-label="What it shows">Member added to a global, local or universal security group.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit Process Creation</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4688</span></td><td role="cell" data-label="What it shows">Every new process. The command line needs the extra policy.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit Security System Extension</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4697</span></td><td role="cell" data-label="What it shows">Service installed.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit Other Object Access Events</th><td role="cell" data-label="Audit">Success and Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4698, 4702</span></td><td role="cell" data-label="What it shows">Scheduled task created or updated.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit Audit Policy Change</th><td role="cell" data-label="Audit">Success</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4719</span></td><td role="cell" data-label="What it shows">Audit policy changed.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit MPSSVC Rule-Level Policy Change</th><td role="cell" data-label="Audit">Success and Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">4946, 4947, 4950</span></td><td role="cell" data-label="What it shows">Firewall rule added or modified, or a setting changed.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Audit Filtering Platform Connection</th><td role="cell" data-label="Audit">Failure</td><td role="cell" data-label="Event IDs you get"><span class="mono s11">5157</span></td><td role="cell" data-label="What it shows">Connection blocked. Leave Success off: it logs every allowed connection.</td></tr>
 </tbody>
 </table>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The Audit column follows <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/advanced-security-audit-policy-settings">Microsoft's recommendation for each setting</a> on workstations and member servers. Logoff is in its stronger set, not its general one.</p>
+<p class="s2">The Audit column follows <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/advanced-security-audit-policy-settings">Microsoft's recommendation for each setting</a> on workstations and member servers. Logoff is in its stronger set, not its general one.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #FFFFFF; border: 1px solid #0B1B33; border-radius: 4px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Before you log command lines and scripts</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Events 4688 and 4104 record what was typed, and that can include passwords.</p>
-<ul class="list" style="font-size: 15px">
-<li><strong style="color: #0B1B33">Limit who can read them.</strong> Anyone who can read the Security log can read <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing">every command line in it</a>. Apply the same limit to the SIEM.</li>
-<li><strong style="color: #0B1B33">Encrypt script content.</strong> The policy "Enable Protected Event Logging" encrypts sensitive data in events such as 4104. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging?view=powershell-5.1">Keep the private key on the collector</a>, never on the devices that log.</li>
-<li><strong style="color: #0B1B33">Cover PowerShell 7 too.</strong> It writes to PowerShellCore/Operational, has its own policy under Administrative Templates, PowerShell Core, and logs nothing until <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows?view=powershell-7.6">its event provider is registered</a>.</li>
+<div class="s74">
+<h3 class="h s1">Before you log command lines and scripts</h3>
+<p class="s15">Events 4688 and 4104 record what was typed, and that can include passwords.</p>
+<ul class="list s83">
+<li><strong class="color-0b1b33">Limit who can read them.</strong> Anyone who can read the Security log can read <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing">every command line in it</a>. Apply the same limit to the SIEM.</li>
+<li><strong class="color-0b1b33">Encrypt script content.</strong> The policy "Enable Protected Event Logging" encrypts sensitive data in events such as 4104. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging?view=powershell-5.1">Keep the private key on the collector</a>, never on the devices that log.</li>
+<li><strong class="color-0b1b33">Cover PowerShell 7 too.</strong> It writes to PowerShellCore/Operational, has its own policy under Administrative Templates, PowerShell Core, and logs nothing until <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows?view=powershell-7.6">its event provider is registered</a>.</li>
 </ul>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #FFFFFF; border: 1px solid #0B1B33; border-radius: 4px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Do you need to send Sysmon?</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #334155">Not always. Sysmon and raw EDR telemetry record mostly the same activity, so sending both doubles the cost without adding much detection.</p>
-<ul class="list" style="font-size: 15px">
-<li><strong style="color: #0B1B33">Skip Sysmon</strong> on devices where raw EDR telemetry already reaches the SIEM.</li>
-<li><strong style="color: #0B1B33">Send Sysmon</strong> where there is no EDR agent, where the SIEM receives EDR alerts only, or where you need an event the EDR does not expose.</li>
-<li><strong style="color: #0B1B33">Send selectively.</strong> Process creation, LSASS process access, registry changes and DNS queries give the most value. Network connections and image loads are the noisiest.</li>
+<div class="s74">
+<h3 class="h s1">Do you need to send Sysmon?</h3>
+<p class="s15">Not always. Sysmon and raw EDR telemetry record mostly the same activity, so sending both doubles the cost without adding much detection.</p>
+<ul class="list s83">
+<li><strong class="color-0b1b33">Skip Sysmon</strong> on devices where raw EDR telemetry already reaches the SIEM.</li>
+<li><strong class="color-0b1b33">Send Sysmon</strong> where there is no EDR agent, where the SIEM receives EDR alerts only, or where you need an event the EDR does not expose.</li>
+<li><strong class="color-0b1b33">Send selectively.</strong> Process creation, LSASS process access, registry changes and DNS queries give the most value. Network connections and image loads are the noisiest.</li>
 </ul>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Onboarding checklist for each log source</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px 20px">
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 1: Scope</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Name the owner of the source and count the devices in scope from the asset inventory.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 2: Enable</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Turn on the audit settings the events need, such as command line auditing and script block logging.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 3: Forward</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Send the logs with an agent, event forwarding or an API. Keep every clock in sync and send timestamps in UTC.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 4: Parse</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Normalise to the SIEM schema and confirm the key fields arrive: host, user, process, parent, command line, hash and source address.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 5: Validate</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Compare reporting devices with the inventory, record the normal daily volume, and alert when a source goes silent.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 6: Hand over</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Set retention, map the source to the use cases it feeds, and have the SOC sign off.</p></div>
+<div class="s75">
+<h3 class="h s1">Onboarding checklist for each log source</h3>
+<div class="s42">
+<div class="s13"><div class="mono color-1d4ed8">Step 1: Scope</div><p class="s14">Name the owner of the source and count the devices in scope from the asset inventory.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 2: Enable</div><p class="s14">Turn on the audit settings the events need, such as command line auditing and script block logging.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 3: Forward</div><p class="s14">Send the logs with an agent, event forwarding or an API. Keep every clock in sync and send timestamps in UTC.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 4: Parse</div><p class="s14">Normalise to the SIEM schema and confirm the key fields arrive: host, user, process, parent, command line, hash and source address.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 5: Validate</div><p class="s14">Compare reporting devices with the inventory, record the normal daily volume, and alert when a source goes silent.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 6: Hand over</div><p class="s14">Set retention, map the source to the use cases it feeds, and have the SOC sign off.</p></div>
 </div>
 </div>
 </div>
 </section>
 
-<section id="use-cases" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<div class="mono" style="color: #1D4ED8">04 How to detect failure</div>
-<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Threat scenarios and SOC use cases</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Seven scenarios a SOC can turn into use cases. Each one names the MITRE ATT&amp;CK technique, the logs you need, the detection logic and the first containment level.</p>
+<section id="use-cases" class="s24">
+<div class="wrap s8">
+<div class="s7">
+<div class="mono color-1d4ed8">04 How to detect failure</div>
+<h2 class="h s6">Threat scenarios and SOC use cases</h2>
+<p class="s10">Seven scenarios a SOC can turn into use cases. Each one names the MITRE ATT&amp;CK technique, the logs you need, the detection logic and the first containment level.</p>
 </div>
-<div style="overflow-x: auto">
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 20%">Threat scenario</th><th role="columnheader" scope="col" style="width: 13%">ATT&amp;CK</th><th role="columnheader" scope="col" style="width: 21%">Log sources</th><th role="columnheader" scope="col" style="width: 32%">Use case logic</th><th role="columnheader" scope="col" style="width: 14%">First containment</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-20">Threat scenario</th><th role="columnheader" scope="col" class="w-13">ATT&amp;CK</th><th role="columnheader" scope="col" class="w-21">Log sources</th><th role="columnheader" scope="col" class="w-32">Use case logic</th><th role="columnheader" scope="col" class="w-14">First containment</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row">A malicious attachment launches a script</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1566.001<br>T1059.001</span></td><td role="cell" data-label="Log sources">Process creation with command line, email gateway</td><td role="cell" data-label="Use case logic">An office or PDF application starts a script interpreter or a command shell.</td><td role="cell" data-label="First containment">Level 1</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Credentials are dumped from memory</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1003.001</span></td><td role="cell" data-label="Log sources">EDR telemetry, Sysmon process access (event 10)</td><td role="cell" data-label="Use case logic">A process that is not part of the operating system opens LSASS memory with read access.</td><td role="cell" data-label="First containment">Level 2</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Ransomware prepares to encrypt</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1490<br>T1486</span></td><td role="cell" data-label="Log sources">Process creation, file activity</td><td role="cell" data-label="Use case logic">Shadow copies or backups are deleted, followed by a high rate of file renames.</td><td role="cell" data-label="First containment">Level 2</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Persistence through autostart</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1547.001<br>T1053.005</span></td><td role="cell" data-label="Log sources">Registry and scheduled task events</td><td role="cell" data-label="Use case logic">A new run key or scheduled task is created by a process running from a user-writable path.</td><td role="cell" data-label="First containment">Level 1</td></tr>
-<tr role="row"><th role="rowheader" scope="row">The security agent is tampered with</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1685</span></td><td role="cell" data-label="Log sources">Agent health, service control events</td><td role="cell" data-label="Use case logic">The detection or logging service is stopped, uninstalled, or silent beyond the heartbeat threshold.</td><td role="cell" data-label="First containment">Level 2</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Infected removable media</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1091</span></td><td role="cell" data-label="Log sources">Device control, process creation</td><td role="cell" data-label="Use case logic">An executable runs from removable storage shortly after the device is inserted.</td><td role="cell" data-label="First containment">Level 1</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Lateral movement from a workstation</th><td role="cell" data-label="ATT&amp;CK"><span class="mono" style="text-transform: none; letter-spacing: 0">T1021.001<br>T1021.002</span></td><td role="cell" data-label="Log sources">Logon events, host firewall logs</td><td role="cell" data-label="Use case logic">A workstation opens remote desktop or admin share sessions to many other workstations.</td><td role="cell" data-label="First containment">Level 2</td></tr>
+<tr role="row"><th role="rowheader" scope="row">A malicious attachment launches a script</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1566.001<br>T1059.001</span></td><td role="cell" data-label="Log sources">Process creation with command line, email gateway</td><td role="cell" data-label="Use case logic">An office or PDF application starts a script interpreter or a command shell.</td><td role="cell" data-label="First containment">Level 1</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Credentials are dumped from memory</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1003.001</span></td><td role="cell" data-label="Log sources">EDR telemetry, Sysmon process access (event 10)</td><td role="cell" data-label="Use case logic">A process that is not part of the operating system opens LSASS memory with read access.</td><td role="cell" data-label="First containment">Level 2</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Ransomware prepares to encrypt</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1490<br>T1486</span></td><td role="cell" data-label="Log sources">Process creation, file activity</td><td role="cell" data-label="Use case logic">Shadow copies or backups are deleted, followed by a high rate of file renames.</td><td role="cell" data-label="First containment">Level 2</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Persistence through autostart</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1547.001<br>T1053.005</span></td><td role="cell" data-label="Log sources">Registry and scheduled task events</td><td role="cell" data-label="Use case logic">A new run key or scheduled task is created by a process running from a user-writable path.</td><td role="cell" data-label="First containment">Level 1</td></tr>
+<tr role="row"><th role="rowheader" scope="row">The security agent is tampered with</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1685</span></td><td role="cell" data-label="Log sources">Agent health, service control events</td><td role="cell" data-label="Use case logic">The detection or logging service is stopped, uninstalled, or silent beyond the heartbeat threshold.</td><td role="cell" data-label="First containment">Level 2</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Infected removable media</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1091</span></td><td role="cell" data-label="Log sources">Device control, process creation</td><td role="cell" data-label="Use case logic">An executable runs from removable storage shortly after the device is inserted.</td><td role="cell" data-label="First containment">Level 1</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Lateral movement from a workstation</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1021.001<br>T1021.002</span></td><td role="cell" data-label="Log sources">Logon events, host firewall logs</td><td role="cell" data-label="Use case logic">A workstation opens remote desktop or admin share sessions to many other workstations.</td><td role="cell" data-label="First containment">Level 2</td></tr>
 </tbody>
 </table>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">From scenario to working use case</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px">
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 1</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Confirm the log source arrives, parses and covers the devices in scope.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 2</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Write the detection and test it with a safe simulation of the technique.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 3</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Document the triage steps and the containment level the analyst may apply.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 4</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Measure true and false positives, then tune or retire the use case.</p></div>
+<div class="s75">
+<h3 class="h s1">From scenario to working use case</h3>
+<div class="s80">
+<div class="s13"><div class="mono color-1d4ed8">Step 1</div><p class="s14">Confirm the log source arrives, parses and covers the devices in scope.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 2</div><p class="s14">Write the detection and test it with a safe simulation of the technique.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 3</div><p class="s14">Document the triage steps and the containment level the analyst may apply.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 4</div><p class="s14">Measure true and false positives, then tune or retire the use case.</p></div>
 </div>
 </div>
 </div>
 </section>
 
-<section id="containment" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<div class="mono" style="color: #1D4ED8">05 How far to go</div>
-<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Containment levels</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Three levels of containment, from no impact to full isolation. Containment only stops the threat: rebuilding a device is recovery, and IT operations does it in section 06. Agree in advance which levels the SOC may apply without asking, so an analyst never has to negotiate during an incident.</p>
+<section id="containment" class="s22">
+<div class="wrap s8">
+<div class="s7">
+<div class="mono color-1d4ed8">05 How far to go</div>
+<h2 class="h s6">Containment levels</h2>
+<p class="s10">Three levels of containment, from no impact to full isolation. Containment only stops the threat: rebuilding a device is recovery, and IT operations does it in section 06. Agree in advance which levels the SOC may apply without asking, so an analyst never has to negotiate during an incident.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">What each level includes</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">What each level includes</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 32%">Containment action</th><th role="columnheader" scope="col" style="width: 17%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 17%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 17%">Level 2 Isolate</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-32">Containment action</th><th role="columnheader" scope="col" class="w-17">Level 0 Observe</th><th role="columnheader" scope="col" class="w-17">Level 1 Targeted</th><th role="columnheader" scope="col" class="w-17">Level 2 Isolate</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row">Raise logging and add to a watch list</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Collect a triage package</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">End the malicious process</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Quarantine the file</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Block the hash across the estate</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Remove the persistence entry</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Isolate the device from the network</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">End sessions of accounts used on it</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 12px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Raise logging and add to a watch list</th><td role="cell" data-label="Level 0 Observe"><span class="s4">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span class="s4">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Collect a triage package</th><td role="cell" data-label="Level 0 Observe"><span class="s4">Yes</span></td><td role="cell" data-label="Level 1 Targeted"><span class="s4">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">End the malicious process</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span class="s4">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Quarantine the file</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span class="s4">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Block the hash across the estate</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span class="s4">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Remove the persistence entry</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span class="s4">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Isolate the device from the network</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">End sessions of accounts used on it</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
 </tbody>
 <tfoot role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Business impact</th><td role="cell" data-label="Level 0 Observe" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">None. Nothing on the device changes.</td><td role="cell" data-label="Level 1 Targeted" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">Low. The user keeps working.</td><td role="cell" data-label="Level 2 Isolate" style="background: #E8EDF4; border-top: 1px solid #0B1B33; border-bottom: 0">High for that user or service.</td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="s23">Business impact</th><td role="cell" data-label="Level 0 Observe" class="s23">None. Nothing on the device changes.</td><td role="cell" data-label="Level 1 Targeted" class="s23">Low. The user keeps working.</td><td role="cell" data-label="Level 2 Isolate" class="s23">High for that user or service.</td></tr>
 </tfoot>
 </table>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Each level includes every action of the level before it. Wiping, rebuilding and resetting credentials are eradication and recovery steps, not containment.</p>
+<p class="s2">Each level includes every action of the level before it. Wiping, rebuilding and resetting credentials are eradication and recovery steps, not containment.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Who can apply each level</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Who can apply each level</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 32%">Asset class</th><th role="columnheader" scope="col" style="width: 17%">Level 0 Observe</th><th role="columnheader" scope="col" style="width: 17%">Level 1 Targeted</th><th role="columnheader" scope="col" style="width: 17%">Level 2 Isolate</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-32">Asset class</th><th role="columnheader" scope="col" class="w-17">Level 0 Observe</th><th role="columnheader" scope="col" class="w-17">Level 1 Targeted</th><th role="columnheader" scope="col" class="w-17">Level 2 Isolate</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row">User workstations</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Standard servers</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Critical servers and domain controllers</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Operational technology and IoT devices</th><td role="cell" data-label="Level 0 Observe"><span style="display: inline-block; padding: 3px 10px; background: #0B1B33; color: #FFFFFF; font-size: 13px; font-weight: 500">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span style="display: inline-block; padding: 2px 9px; border: 1px solid #0B1B33; font-size: 13px; font-weight: 500">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">User workstations</th><td role="cell" data-label="Level 0 Observe"><span class="s12">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span class="s12">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s12">Pre-approved</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Standard servers</th><td role="cell" data-label="Level 0 Observe"><span class="s12">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span class="s12">Pre-approved</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s26">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Critical servers and domain controllers</th><td role="cell" data-label="Level 0 Observe"><span class="s12">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span class="s26">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s26">Needs approval</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Operational technology and IoT devices</th><td role="cell" data-label="Level 0 Observe"><span class="s12">Pre-approved</span></td><td role="cell" data-label="Level 1 Targeted"><span class="s26">Needs approval</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s26">Needs approval</span></td></tr>
 </tbody>
 </table>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Example defaults. Agree your own matrix with asset owners before an incident, and record who can approve outside office hours.</p>
+<p class="s2">Example defaults. Agree your own matrix with asset owners before an incident, and record who can approve outside office hours.</p>
 </div>
 </div>
 </section>
 
-<section id="playbooks" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<div class="mono" style="color: #1D4ED8">06 What to do next</div>
-<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Response and recovery playbooks</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">Containment stops the damage. A playbook finishes the job: it tells the analyst what to check, how to remove the threat and how the device gets back into service.</p>
+<section id="playbooks" class="s22">
+<div class="wrap s8">
+<div class="s7">
+<div class="mono color-1d4ed8">06 What to do next</div>
+<h2 class="h s6">Response and recovery playbooks</h2>
+<p class="s10">Containment stops the damage. A playbook finishes the job: it tells the analyst what to check, how to remove the threat and how the device gets back into service.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">The standard playbook</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569; max-width: 760px">The playbook follows the Dynamic Approach to Incident Response (DAIR) by Joshua Wright, published under CC BY 4.0 at <a href="https://dynamicincidentresponse.com">dynamicincidentresponse.com</a>. It has five waypoints: prepare, detect, verify and triage, the response actions loop, and debrief. Scope, contain, eradicate and recover are not a straight line. The team re-enters the loop whenever new evidence appears.</p>
+<div class="s3">
+<h3 class="h s1">The standard playbook</h3>
+<p class="s66">The playbook follows the Dynamic Approach to Incident Response (DAIR) by Joshua Wright, published under CC BY 4.0 at <a href="https://dynamicincidentresponse.com">dynamicincidentresponse.com</a>. It has five waypoints: prepare, detect, verify and triage, the response actions loop, and debrief. Scope, contain, eradicate and recover are not a straight line. The team re-enters the loop whenever new evidence appears.</p>
 <div class="flow">
 <div class="flow-top"><div><p class="flow-title">Endpoint response playbook: from alert to case closed</p><p class="flow-sub">Follows the Dynamic Approach to Incident Response (DAIR) by Joshua Wright, CC BY 4.0. Blue boxes with pointed sides are decisions. Every step names the team that does it.</p></div><ul class="flow-key" aria-label="Teams"><li class="tone-amber">Asset owner</li><li class="tone-ink">IT operations</li><li class="tone-teal">SOC</li><li class="tone-slate">All teams</li></ul></div>
-<div class="flow-grid" style="grid-template-rows:10px auto 4px 10px auto auto 30px auto auto 12px 14px 10px auto 10px 16px 18px 10px auto auto 30px auto auto 12px">
+<div class="flow-grid s50">
 <div class="flow-lane">
-<div class="flow-panel" aria-hidden="true" style="grid-area:1/1/11/45"></div>
-<p class="flow-stage" style="grid-area:2/2/3/11">1. Prepare</p>
-<p class="flow-step tone-ink" style="grid-area:5/2/7/6"><b>IT operations</b> <span>Prepare: agent on every device, isolation tested, clean image</span></p>
+<div class="flow-panel at-1-1-11-45" aria-hidden="true"></div>
+<p class="flow-stage at-2-2-3-11">1. Prepare</p>
+<p class="flow-step tone-ink at-5-2-7-6"><b>IT operations</b> <span>Prepare: agent on every device, isolation tested, clean image</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-teal" style="grid-area:5/7/7/11"><b>SOC</b> <span>Prepare: use cases, playbooks and contact lists</span></p>
+<p class="flow-step tone-teal at-5-7-7-11"><b>SOC</b> <span>Prepare: use cases, playbooks and contact lists</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-stage" style="grid-area:2/12/3/16">2. Detect</p>
-<p class="flow-step tone-teal" style="grid-area:5/12/7/16"><b>SOC</b> <span>Detect: alerts, hunting and reports from users</span></p>
+<p class="flow-stage at-2-12-3-16">2. Detect</p>
+<p class="flow-step tone-teal at-5-12-7-16"><b>SOC</b> <span>Detect: alerts, hunting and reports from users</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-stage" style="grid-area:2/17/3/36">3. Verify and triage</p>
-<p class="flow-step tone-teal" style="grid-area:5/17/7/21"><b>SOC</b> <span>Verify: confirm the event is real</span></p>
+<p class="flow-stage at-2-17-3-36">3. Verify and triage</p>
+<p class="flow-step tone-teal at-5-17-7-21"><b>SOC</b> <span>Verify: confirm the event is real</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:5/22/7/26"><b>SOC</b> <span>Real incident?</span></p>
+<p class="flow-step flow-ask at-5-22-7-26"><b>SOC</b> <span>Real incident?</span></p>
 <p class="flow-next flow-side">If no:</p>
-<p class="flow-step flow-off tone-teal flow-side" style="grid-area:8/22/10/26"><b>SOC</b> <span>Close as false positive and tune the use case</span></p>
+<p class="flow-step flow-off tone-teal flow-side at-8-22-10-26"><b>SOC</b> <span>Close as false positive and tune the use case</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
-<p class="flow-step tone-teal" style="grid-area:5/27/7/31"><b>SOC</b> <span>Triage: assess the impact and set the priority</span></p>
+<p class="flow-step tone-teal at-5-27-7-31"><b>SOC</b> <span>Triage: assess the impact and set the priority</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-teal" style="grid-area:5/32/7/36"><b>SOC</b> <span>Open the case and name the incident lead</span></p>
+<p class="flow-step tone-teal at-5-32-7-36"><b>SOC</b> <span>Open the case and name the incident lead</span></p>
 <p class="flow-next">Next: 4. Response actions loop</p>
 </div>
 <div class="flow-lane">
-<div class="flow-panel" aria-hidden="true" style="grid-area:12/1/24/45"></div>
-<p class="flow-stage" style="grid-area:13/2/14/36">4. Response actions loop: scope, contain, eradicate and recover, repeated as new evidence appears</p>
-<p class="flow-step tone-teal" style="grid-area:18/2/20/6"><b>SOC</b> <span>Scope: hunt the indicators, trace lateral movement</span></p>
+<div class="flow-panel at-12-1-24-45" aria-hidden="true"></div>
+<p class="flow-stage at-13-2-14-36">4. Response actions loop: scope, contain, eradicate and recover, repeated as new evidence appears</p>
+<p class="flow-step tone-teal at-18-2-20-6"><b>SOC</b> <span>Scope: hunt the indicators, trace lateral movement</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:18/7/20/11"><b>SOC</b> <span>Level pre-approved?</span></p>
+<p class="flow-step flow-ask at-18-7-20-11"><b>SOC</b> <span>Level pre-approved?</span></p>
 <p class="flow-next flow-side">If no:</p>
-<p class="flow-step tone-amber flow-side" style="grid-area:21/7/23/11"><b>Asset owner</b> <span>Approve the containment level</span></p>
+<p class="flow-step tone-amber flow-side at-21-7-23-11"><b>Asset owner</b> <span>Approve the containment level</span></p>
 <p class="flow-next flow-side">Then go to: Contain: isolate, secure credentials, keep evidence</p>
 <p class="flow-next"><span aria-hidden="true">↓</span> If yes</p>
-<p class="flow-step tone-teal" style="grid-area:18/12/20/16"><b>SOC</b> <span>Contain: isolate, secure credentials, keep evidence</span></p>
+<p class="flow-step tone-teal at-18-12-20-16"><b>SOC</b> <span>Contain: isolate, secure credentials, keep evidence</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-ink" style="grid-area:18/17/20/21"><b>IT operations</b> <span>Eradicate: remove the malware and every persistence entry</span></p>
+<p class="flow-step tone-ink at-18-17-20-21"><b>IT operations</b> <span>Eradicate: remove the malware and every persistence entry</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-ink" style="grid-area:18/22/20/26"><b>IT operations</b> <span>Eradicate: patch or fix the root cause on every exposed device</span></p>
+<p class="flow-step tone-ink at-18-22-20-26"><b>IT operations</b> <span>Eradicate: patch or fix the root cause on every exposed device</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step tone-ink" style="grid-area:18/27/20/31"><b>IT operations</b> <span>Recover: validate, restore, then monitor closely</span></p>
+<p class="flow-step tone-ink at-18-27-20-31"><b>IT operations</b> <span>Recover: validate, restore, then monitor closely</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-ask" style="grid-area:18/32/20/36"><b>SOC</b> <span>New evidence?</span></p>
+<p class="flow-step flow-ask at-18-32-20-36"><b>SOC</b> <span>New evidence?</span></p>
 <p class="flow-next">If yes, go back to: Scope: hunt the indicators, trace lateral movement</p>
 <p class="flow-next"><span aria-hidden="true">↓</span> If no</p>
-<p class="flow-stage" style="grid-area:13/37/14/41">5. Debrief</p>
-<p class="flow-step tone-slate" style="grid-area:18/37/20/41"><b>All teams</b> <span>Debrief: lessons learned and improvement</span></p>
+<p class="flow-stage at-13-37-14-41">5. Debrief</p>
+<p class="flow-step tone-slate at-18-37-20-41"><b>All teams</b> <span>Debrief: lessons learned and improvement</span></p>
 <p class="flow-next"><span aria-hidden="true">↓</span></p>
-<p class="flow-step flow-end" style="grid-area:21/37/23/41"><span>Case closed</span></p>
+<p class="flow-step flow-end at-21-37-23-41"><span>Case closed</span></p>
 </div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/6/6/7"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/11/6/12"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/16/6/17"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/21/6/22"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/26/6/27"><i>yes</i></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:5/31/6/32"></div>
-<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:7/24/8/26"><i>no</i></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/6/19/7"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/11/19/12"><i>yes</i></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/16/19/17"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/21/19/22"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/26/19/27"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/31/19/32"></div>
-<div class="flow-line bb to-right" aria-hidden="true" style="grid-area:18/36/19/37"><i>no</i></div>
-<div class="flow-line bt br" aria-hidden="true" style="grid-area:6/36/15/43"></div>
-<div class="flow-line bl bt down-left" aria-hidden="true" style="grid-area:15/3/18/43"></div>
-<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:20/9/21/11"><i>no</i></div>
-<div class="flow-line br bb up-right" aria-hidden="true" style="grid-area:20/11/22/14"></div>
-<div class="flow-line bl bt br down-left at-right" aria-hidden="true" style="grid-area:16/5/18/34"><i>yes</i></div>
-<div class="flow-line bl down-left at-left" aria-hidden="true" style="grid-area:20/39/21/41"></div>
+<div class="flow-line bb to-right at-5-6-6-7" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-5-11-6-12" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-5-16-6-17" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-5-21-6-22" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-5-26-6-27" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line bb to-right at-5-31-6-32" aria-hidden="true"></div>
+<div class="flow-line bl down-left at-left at-7-24-8-26" aria-hidden="true"><i>no</i></div>
+<div class="flow-line bb to-right at-18-6-19-7" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-18-11-19-12" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line bb to-right at-18-16-19-17" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-18-21-19-22" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-18-26-19-27" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-18-31-19-32" aria-hidden="true"></div>
+<div class="flow-line bb to-right at-18-36-19-37" aria-hidden="true"><i>no</i></div>
+<div class="flow-line bt br at-6-36-15-43" aria-hidden="true"></div>
+<div class="flow-line bl bt down-left at-15-3-18-43" aria-hidden="true"></div>
+<div class="flow-line bl down-left at-left at-20-9-21-11" aria-hidden="true"><i>no</i></div>
+<div class="flow-line br bb up-right at-20-11-22-14" aria-hidden="true"></div>
+<div class="flow-line bl bt br down-left at-right at-16-5-18-34" aria-hidden="true"><i>yes</i></div>
+<div class="flow-line bl down-left at-left at-20-39-21-41" aria-hidden="true"></div>
 </div>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The table below gives the detail for each waypoint. The four rows numbered 4 are the response actions loop. Three things in the flow are Bluecraft additions for day-to-day operation and are not part of DAIR: closing false positives, the asset owner approval before containment, and the "new evidence" check that sends the team back to Scope.</p>
-<h3 class="h" style="font-size: 20px; font-weight: 600; margin-top: 12px">Phase detail</h3>
-<div style="overflow-x: auto">
+<p class="s2">The table below gives the detail for each waypoint. The four rows numbered 4 are the response actions loop. Three things in the flow are Bluecraft additions for day-to-day operation and are not part of DAIR: closing false positives, the asset owner approval before containment, and the "new evidence" check that sends the team back to Scope.</p>
+<h3 class="h s117">Phase detail</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 14%">Phase</th><th role="columnheader" scope="col" style="width: 44%">What happens</th><th role="columnheader" scope="col" style="width: 18%">Who</th><th role="columnheader" scope="col" style="width: 24%">Done when</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-14">Phase</th><th role="columnheader" scope="col" class="w-44">What happens</th><th role="columnheader" scope="col" class="w-18">Who</th><th role="columnheader" scope="col" class="w-24">Done when</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">1. Prepare</th><td role="cell" data-label="What happens">Readiness before anything happens. Teams: named responders and contact lists. Plans: these playbooks and the approval matrix. Tooling: response tools, access and a tested rebuild image.</td><td role="cell" data-label="Who">IT operations and security engineering prepare the devices and tools. The SOC prepares the use cases, playbooks and contact lists.</td><td role="cell" data-label="Done when">The checks in section 07 pass.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">2. Detect</th><td role="cell" data-label="What happens">Know your sources. An event comes from a detection rule or SIEM use case, from a threat hunt, or from a person: a user, the helpdesk or an outside party who reports something odd.</td><td role="cell" data-label="Who">SOC</td><td role="cell" data-label="Done when">The event is logged with its source and time.</td></tr>
@@ -605,11 +590,11 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </table>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">DAIR playbook for each threat scenario</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">DAIR playbook for each threat scenario</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 15%">Threat scenario</th><th role="columnheader" scope="col" style="width: 17%">Verify and triage</th><th role="columnheader" scope="col" style="width: 17%">Scope</th><th role="columnheader" scope="col" style="width: 17%">Contain</th><th role="columnheader" scope="col" style="width: 17%">Eradicate</th><th role="columnheader" scope="col" style="width: 17%">Recover</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-15">Threat scenario</th><th role="columnheader" scope="col" class="w-17">Verify and triage</th><th role="columnheader" scope="col" class="w-17">Scope</th><th role="columnheader" scope="col" class="w-17">Contain</th><th role="columnheader" scope="col" class="w-17">Eradicate</th><th role="columnheader" scope="col" class="w-17">Recover</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">A malicious attachment launches a script</th><td role="cell" data-label="Verify and triage">Read the full command line and decode the script. Confirm whether a payload was downloaded or run.</td><td role="cell" data-label="Scope">Find who else received the same email and which devices ran the same script or hash.</td><td role="cell" data-label="Contain">Level 1: end the process, quarantine the file, block the hash. Remove the email from every mailbox. Level 2 if the payload ran.</td><td role="cell" data-label="Eradicate">Remove persistence. Reset the password if credentials were entered. Block the sender and the file type at the email gateway.</td><td role="cell" data-label="Recover">Confirm a clean scan, then watch the device for the same behaviour.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Credentials are dumped from memory</th><td role="cell" data-label="Verify and triage">Identify the process that read LSASS and whether it is signed and expected.</td><td role="cell" data-label="Scope">List every account that logged on to the device, privileged accounts first, and where those accounts logged on afterwards.</td><td role="cell" data-label="Contain">Level 2: isolate the device. Disable or reset the exposed accounts, most privileged first.</td><td role="cell" data-label="Eradicate">Remove the dumping tool and its persistence. Reset every credential used on the device. Turn on credential protection where it is missing.</td><td role="cell" data-label="Recover">Rebuild if an admin account was exposed. Monitor the reset accounts for new logons.</td></tr>
@@ -621,13 +606,13 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </tbody>
 </table>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">Each row walks one scenario through the DAIR waypoints. Detect is the use case in section 04, and every scenario ends with the Debrief in the standard playbook. Containment levels are defined in section 05.</p>
+<p class="s2">Each row walks one scenario through the DAIR waypoints. Detect is the use case in section 04, and every scenario ends with the Debrief in the standard playbook. Containment levels are defined in section 05.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Recovery by asset class</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Recovery by asset class</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Asset class</th><th role="columnheader" scope="col" style="width: 38%">How it is recovered</th><th role="columnheader" scope="col" style="width: 16%">Target time to restore</th><th role="columnheader" scope="col" style="width: 24%">Proof of recovery</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-22">Asset class</th><th role="columnheader" scope="col" class="w-38">How it is recovered</th><th role="columnheader" scope="col" class="w-16">Target time to restore</th><th role="columnheader" scope="col" class="w-24">Proof of recovery</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">User workstations</th><td role="cell" data-label="How it is recovered">Reimage through zero-touch provisioning. User data returns from cloud file sync.</td><td role="cell" data-label="Target time to restore">1 working day</td><td role="cell" data-label="Proof of recovery">A rebuilt device passes the compliance check.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Standard servers</th><td role="cell" data-label="How it is recovered">Rebuild from the hardened image or infrastructure code. Restore data from backup.</td><td role="cell" data-label="Target time to restore">24 hours</td><td role="cell" data-label="Proof of recovery">The service owner signs off the restored service.</td></tr>
@@ -636,23 +621,23 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </tbody>
 </table>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The target times are recommended starting values, counted from the decision to recover. Collect a triage package before any rebuild so the evidence is not lost, and follow your notification duties to customers and regulators.</p>
+<p class="s2">The target times are recommended starting values, counted from the decision to recover. Collect a triage package before any rebuild so the evidence is not lost, and follow your notification duties to customers and regulators.</p>
 </div>
 </div>
 </section>
 
-<section id="validation" style="padding: 80px 0; background: #FFFFFF; border-bottom: 1px solid #CBD5E1">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<div class="mono" style="color: #1D4ED8">07 How to prove it works</div>
-<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Validation and testing</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">A control that has never been tested is an assumption. Test the baseline, the logs, the detections, the containment and the recovery on a fixed schedule.</p>
+<section id="validation" class="s24">
+<div class="wrap s8">
+<div class="s7">
+<div class="mono color-1d4ed8">07 How to prove it works</div>
+<h2 class="h s6">Validation and testing</h2>
+<p class="s10">A control that has never been tested is an assumption. Test the baseline, the logs, the detections, the containment and the recovery on a fixed schedule.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Test plan</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Test plan</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 17%">Test</th><th role="columnheader" scope="col" style="width: 24%">What it proves</th><th role="columnheader" scope="col" style="width: 29%">How</th><th role="columnheader" scope="col" style="width: 15%">How often</th><th role="columnheader" scope="col" style="width: 15%">Owner</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-17">Test</th><th role="columnheader" scope="col" class="w-24">What it proves</th><th role="columnheader" scope="col" class="w-29">How</th><th role="columnheader" scope="col" class="w-15">How often</th><th role="columnheader" scope="col" class="w-15">Owner</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">Baseline compliance check</th><td role="cell" data-label="What it proves">Every device still meets the hardening baseline.</td><td role="cell" data-label="How">Automated configuration scan from device management.</td><td role="cell" data-label="How often">Continuous</td><td role="cell" data-label="Owner">IT operations</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Log source test</th><td role="cell" data-label="What it proves">Each log source still arrives, parses and covers the devices in scope.</td><td role="cell" data-label="How">Repeat the "prove it works" tests from section 03.</td><td role="cell" data-label="How often">Monthly and after any change</td><td role="cell" data-label="Owner">SOC</td></tr>
@@ -665,32 +650,32 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </tbody>
 </table>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The frequencies are a starting point. Test more often for critical assets and after major changes.</p>
+<p class="s2">The frequencies are a starting point. Test more often for critical assets and after major changes.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">When a test fails</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px">
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 1: Record</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Log every failed test as a finding with the control, the use case or the playbook it belongs to.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 2: Assign</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Give the finding an owner and a fix date that matches its risk.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 3: Fix</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Change the control, the detection or the procedure, not only the single device.</p></div>
-<div style="border-top: 2px solid #0B1B33; padding-top: 14px"><div class="mono" style="color: #1D4ED8">Step 4: Retest</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #334155">Run the same test again and close the finding only when it passes.</p></div>
+<div class="s3">
+<h3 class="h s1">When a test fails</h3>
+<div class="s80">
+<div class="s13"><div class="mono color-1d4ed8">Step 1: Record</div><p class="s14">Log every failed test as a finding with the control, the use case or the playbook it belongs to.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 2: Assign</div><p class="s14">Give the finding an owner and a fix date that matches its risk.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 3: Fix</div><p class="s14">Change the control, the detection or the procedure, not only the single device.</p></div>
+<div class="s13"><div class="mono color-1d4ed8">Step 4: Retest</div><p class="s14">Run the same test again and close the finding only when it passes.</p></div>
 </div>
 </div>
 </div>
 </section>
 
-<section id="metrics" style="padding: 80px 0; border-bottom: 1px solid #CBD5E1">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<div class="mono" style="color: #1D4ED8">08 How to measure it</div>
-<h2 class="h" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15; font-weight: 600">Metrics</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569">A small set of metrics shows whether the guide is working. Each one has a formula you can compute from the inventory, the device management tool, the EDR and the SIEM.</p>
+<section id="metrics" class="s22">
+<div class="wrap s8">
+<div class="s7">
+<div class="mono color-1d4ed8">08 How to measure it</div>
+<h2 class="h s6">Metrics</h2>
+<p class="s10">A small set of metrics shows whether the guide is working. Each one has a formula you can compute from the inventory, the device management tool, the EDR and the SIEM.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Coverage</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Coverage</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Metric</th><th role="columnheader" scope="col" style="width: 34%">How to measure it</th><th role="columnheader" scope="col" style="width: 18%">Target</th><th role="columnheader" scope="col" style="width: 26%">What it tells you</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-22">Metric</th><th role="columnheader" scope="col" class="w-34">How to measure it</th><th role="columnheader" scope="col" class="w-18">Target</th><th role="columnheader" scope="col" class="w-26">What it tells you</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">Inventory accuracy</th><td role="cell" data-label="How to measure it">Devices seen on the network that have an asset record, divided by all devices seen.</td><td role="cell" data-label="Target">98% or more</td><td role="cell" data-label="What it tells you">How much of the estate you can protect at all.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Agent coverage</th><td role="cell" data-label="How to measure it">Devices with a healthy detection agent, divided by devices in the inventory.</td><td role="cell" data-label="Target">98% or more of supported devices</td><td role="cell" data-label="What it tells you">Where an attacker can work unseen.</td></tr>
@@ -699,11 +684,11 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </table>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Hygiene</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Hygiene</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Metric</th><th role="columnheader" scope="col" style="width: 34%">How to measure it</th><th role="columnheader" scope="col" style="width: 18%">Target</th><th role="columnheader" scope="col" style="width: 26%">What it tells you</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-22">Metric</th><th role="columnheader" scope="col" class="w-34">How to measure it</th><th role="columnheader" scope="col" class="w-18">Target</th><th role="columnheader" scope="col" class="w-26">What it tells you</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">Patch age</th><td role="cell" data-label="How to measure it">Devices with a critical update missing for longer than your patch deadline, divided by all devices.</td><td role="cell" data-label="Target">Critical 7 days, others 30 days</td><td role="cell" data-label="What it tells you">How long known vulnerabilities stay open.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Baseline compliance</th><td role="cell" data-label="How to measure it">Devices that pass the hardening baseline, divided by devices checked.</td><td role="cell" data-label="Target">95% or more</td><td role="cell" data-label="What it tells you">Configuration drift.</td></tr>
@@ -713,11 +698,11 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </table>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Detection</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Detection</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Metric</th><th role="columnheader" scope="col" style="width: 34%">How to measure it</th><th role="columnheader" scope="col" style="width: 18%">Target</th><th role="columnheader" scope="col" style="width: 26%">What it tells you</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-22">Metric</th><th role="columnheader" scope="col" class="w-34">How to measure it</th><th role="columnheader" scope="col" class="w-18">Target</th><th role="columnheader" scope="col" class="w-26">What it tells you</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">Log source health</th><td role="cell" data-label="How to measure it">Onboarded sources that reported in the last day, divided by all onboarded sources.</td><td role="cell" data-label="Target">99% or more</td><td role="cell" data-label="What it tells you">Whether detections are working with full data.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Use case coverage</th><td role="cell" data-label="How to measure it">Threat scenarios in section 04 with a tested use case, divided by all scenarios.</td><td role="cell" data-label="Target">90% or more of the scenarios in section 04</td><td role="cell" data-label="What it tells you">Gaps in detection.</td></tr>
@@ -727,11 +712,11 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </table>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Response and recovery</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Response and recovery</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 22%">Metric</th><th role="columnheader" scope="col" style="width: 34%">How to measure it</th><th role="columnheader" scope="col" style="width: 18%">Target</th><th role="columnheader" scope="col" style="width: 26%">What it tells you</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-22">Metric</th><th role="columnheader" scope="col" class="w-34">How to measure it</th><th role="columnheader" scope="col" class="w-18">Target</th><th role="columnheader" scope="col" class="w-26">What it tells you</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">Time to contain</th><td role="cell" data-label="How to measure it">Time from the alert to the containment action.</td><td role="cell" data-label="Target">Under 1 hour</td><td role="cell" data-label="What it tells you">How fast the SOC can stop the damage.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Time to recover</th><td role="cell" data-label="How to measure it">Time from containment to the device back in service.</td><td role="cell" data-label="Target">Within the targets in section 06</td><td role="cell" data-label="What it tells you">Resilience of the business service.</td></tr>
@@ -740,13 +725,13 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </tbody>
 </table>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #475569">The targets are recommended starting values. None is set at 100 percent, because no inventory or control is ever perfect. What matters is that the gap is known: everything outside the target has an owner and a risk exception with an expiry date. Report the trend, not only the latest number.</p>
+<p class="s2">The targets are recommended starting values. None is set at 100 percent, because no inventory or control is ever perfect. What matters is that the gap is known: everything outside the target has an owner and a risk exception with an expiry date. Report the trend, not only the latest number.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 class="h" style="font-size: 20px; font-weight: 600">Who sees what</h3>
-<div style="overflow-x: auto">
+<div class="s3">
+<h3 class="h s1">Who sees what</h3>
+<div class="s5">
 <table class="t" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" style="width: 18%">How often</th><th role="columnheader" scope="col" style="width: 30%">Audience</th><th role="columnheader" scope="col" style="width: 52%">What to report</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-18">How often</th><th role="columnheader" scope="col" class="w-30">Audience</th><th role="columnheader" scope="col" class="w-52">What to report</th></tr></thead>
 <tbody role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row">Weekly</th><td role="cell" data-label="Audience">SOC and IT operations</td><td role="cell" data-label="What to report">Coverage gaps, log source health, alerts and open findings.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Monthly</th><td role="cell" data-label="Audience">Security management</td><td role="cell" data-label="What to report">Trends for every metric, exceptions and failed tests.</td></tr>
@@ -758,17 +743,17 @@ a{color:#1D4ED8}a:hover{color:#1E3A8A}
 </div>
 </section>
 
-<section class="sheet" style="background-color: #0B1B33; color: #FFFFFF; padding: 64px 0">
-<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
-<div style="flex: 1 1 420px; min-width: 0"><div class="mono" style="color: #7FB0FF">Next guide sheets</div><p class="h" style="font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; font-weight: 600; margin-top: 12px">Every topic follows the same eight-part structure.</p></div>
-<a href="index.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #FFFFFF; color: #0B1B33; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 4px">Back to all topics</a>
+<section class="sheet s34">
+<div class="wrap s31">
+<div class="s32"><div class="mono color-7fb0ff">Next guide sheets</div><p class="h s48">Every topic follows the same eight-part structure.</p></div>
+<a href="index.html" class="s45">Back to all topics</a>
 </div>
 </section>
 
-<footer style="background: #071326; color: #C7D2E5">
-<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px">
+<footer class="s35">
+<div class="wrap s29">
 <span>Bluecraft Security, bluecraftsec.com</span>
-<span>References: <a href="https://attack.mitre.org/" style="color: #C7D2E5">MITRE ATT&amp;CK v20.2</a>, <a href="https://www.cisecurity.org/cis-benchmarks" style="color: #C7D2E5">CIS Benchmarks</a>, <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" style="color: #C7D2E5">NIST SP 800-88</a>, <a href="https://dynamicincidentresponse.com/" style="color: #C7D2E5">DAIR</a>, <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor" style="color: #C7D2E5">Microsoft events to monitor</a>. Checked 26 December 2026.</span>
+<span>References: <a href="https://attack.mitre.org/" class="color-c7d2e5">MITRE ATT&amp;CK v20.2</a>, <a href="https://www.cisecurity.org/cis-benchmarks" class="color-c7d2e5">CIS Benchmarks</a>, <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" class="color-c7d2e5">NIST SP 800-88</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>, <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor" class="color-c7d2e5">Microsoft events to monitor</a>. Checked 26 December 2026.</span>
 </div>
 </footer>
 

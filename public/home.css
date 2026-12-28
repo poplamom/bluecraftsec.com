@@ -1,0 +1,7 @@
+/* Page basics for the home page and the 404 page. */
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#F1F5F9;background:#0A1322}
+a{color:#7FB0FF}a:hover{color:#FFFFFF}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.mono{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:0}
+.h{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
+.sheet{background-image:radial-gradient(900px 420px at 85% 0%,rgba(127,176,255,.10),transparent 70%)}
