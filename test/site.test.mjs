@@ -114,8 +114,10 @@ test("security.txt has a contact and has not expired", () => {
 
 test("styles and fonts come from this site, and the policy enforces it", () => {
   assert.deepEqual(each((t) => [
-    ...(t.match(/<style[\s>]|<[^>]+\sstyle=/g) ?? []).map((m) => `inline style: ${m.slice(0, 60)}`),
-    ...tag(t, /<link rel="(?:stylesheet|preconnect|preload)" href="(https?:[^"]*)"/g).map((u) => `outside file: ${u}`),
+    ...(t.match(/<style[\s>]|<[^>]+\sstyle\s*=/gi) ?? []).map((m) => `inline style: ${m.slice(0, 60)}`),
+    ...(t.match(/<link\s[^>]*>/gi) ?? [])
+      .filter((l) => /href\s*=\s*["']?\s*(?:https?:)?\/\//i.test(l) && !/^<link rel="canonical" /.test(l))
+      .map((l) => `outside file: ${l}`),
     ...(t.trimEnd().split("</head>")[0].match(/href="\/?styles\.css">\s*$/) ? [] : ["styles.css is not the last stylesheet"]),
   ]), []);
   const css = Object.fromEntries(readdirSync(ROOT).filter((f) => f.endsWith(".css")).map((f) => [f, readFileSync(join(ROOT, f), "utf8")]));
@@ -125,6 +127,8 @@ test("styles and fonts come from this site, and the policy enforces it", () => {
   const classes = new Set(each((t) => tag(t, /\sclass="([^"]*)"/g)).flatMap((c) => c.replace(/^\S+: /, "").split(/\s+/)));
   const all = Object.values(css).join("");
   assert.deepEqual([...classes].filter((c) => !new RegExp(`\\.${c}(?![\\w-])`).test(all)), []);
-  const policy = readFileSync(join(ROOT, "_headers"), "utf8").match(/Content-Security-Policy: (.*)/)[1];
-  assert.doesNotMatch(policy, /unsafe-inline|https?:/);
+  assert.doesNotMatch(all, /@import/i);
+  // Change this line only together with _headers, and only on purpose.
+  const policies = tag(readFileSync(join(ROOT, "_headers"), "utf8"), /Content-Security-Policy: (.*)/gi);
+  assert.deepEqual(policies, ["default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"]);
 });
