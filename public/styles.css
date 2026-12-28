@@ -325,3 +325,5 @@
 :root .s130{padding: 96px 0; background: #101B2E}
 :root .s131{padding: 96px 0; background: #101B2E; border-bottom: 1px solid #22304A}
 :root .w-52{width: 52%}
+/* Browsers drop dark backgrounds on paper and pale the white text, so "Yes" and "Pre-approved" get a frame instead. */
+@media print{:root .s4,:root .s12{background:none;border:1px solid #0B1B33;color:#0B1B33;font-weight:700}}
