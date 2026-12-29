@@ -8,7 +8,8 @@ valid ID suits the scenario beside it: a person or QA still has to read that.
 import json, pathlib, re, sys, time, urllib.error, urllib.request
 
 ATTACK = "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/{0}-attack/{0}-attack.json"
-ATLAS = "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml"
+# ATLAS-latest.yaml holds only the name of the newest file. dist/ATLAS.yaml is deprecated.
+ATLAS = "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/v6/"
 ID = re.compile(r"\b(?:AML\.)?T\d{4}(?:\.\d{3})?\b")
 
 
@@ -46,8 +47,14 @@ for domain in ("enterprise", "mobile", "ics"):
         note = f"retired, now {attack_id(new)} {new['name']}" if new else "retired"
         if active or attack_id(o) not in known:
             known[attack_id(o)] = "" if active else note
-for tid in re.findall(r"id: (AML\.T\d{4}(?:\.\d{3})?)\n", fetch(ATLAS)):
-    known[tid] = ""
+newest = fetch(ATLAS + "ATLAS-latest.yaml").strip()
+if not re.fullmatch(r"ATLAS-\d{4}\.\d{2}(?:\.\d+)?\.yaml", newest):
+    sys.exit(f"ATLAS-latest.yaml does not name a data file: {newest[:80]!r}")
+atlas = set(re.findall(r"^\s*(?:- )?id: (AML\.T\d{4}(?:\.\d{3})?)\s*$", fetch(ATLAS + newest), re.M))
+if len(atlas) < 100:
+    sys.exit(f"{newest} has only {len(atlas)} technique IDs, so its format may have changed")
+print(f"{newest}: {len(atlas)} techniques")
+known.update(dict.fromkeys(atlas, ""))
 
 seen = bad = 0
 for page in sorted(pathlib.Path(sys.argv[1]).glob("**/*.html")):
