@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, statSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("../public/", import.meta.url).pathname;
@@ -12,19 +12,39 @@ const each = (check) => pages.flatMap((p) => check(html[p], p).map((m) => `${p}:
 test("the site has pages", () => assert.ok(pages.includes("index.html")));
 
 test("internal links and anchors resolve without a redirect", () => {
+  // Cloudflare answers /x.html and /index with a redirect, so a link names the final address.
   const bad = each((t) =>
-    [...t.matchAll(/(?:href|src)="([^"]+)"/g)].map(([, u]) => u)
-      .filter((u) => !/^(https?:|mailto:|data:)/.test(u))
-      .filter((u) => {
-        const [path, hash] = u.split("#");
-        // Cloudflare answers x.html with a redirect to /x, so a link names the final address.
-        if (path.endsWith(".html")) return true;
-        const file = path === "/" ? "index.html" : html[`${path.slice(1)}.html`] ? `${path.slice(1)}.html` : path;
-        if (path && !existsSync(join(ROOT, file))) return true;
-        const target = path ? html[file] : t;
-        return Boolean(hash && target && !target.includes(`id="${hash}"`));
-      }));
+    [...t.matchAll(/\s(href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)]
+      .map(([, name, a, b, c]) => [name.toLowerCase(), (a ?? b ?? c).replace(/^https?:\/\/(www\.)?bluecraftsec\.com(?=[/?#]|$)\/?/i, "/")])
+      .filter(([, u]) => !/^(https?:|mailto:|data:)/.test(u))
+      .filter(([name, u]) => {
+        const [, path, hash] = u.match(/^([^?#]*)(?:\?[^#]*)?(?:#(.*))?$/);
+        const page = path === "/" ? "index.html" : `${path.slice(1)}.html`;
+        if (path === "") return !hash || !t.includes(`id="${hash}"`);
+        if (path.startsWith("/") && path !== "/index" && html[page]) return Boolean(hash && !html[page].includes(`id="${hash}"`));
+        // Anything else must be a file such as styles.css, not a page or a folder.
+        const file = join(ROOT, path);
+        return path.endsWith(".html") || !existsSync(file) || !statSync(file).isFile();
+      }).map(([, u]) => u));
   assert.deepEqual(bad, []);
+});
+
+test("every guide ends with three other guides, shown as on the home page", () => {
+  const cards = (t) => t.match(/<a href="\/[a-z-]+" class="s38">.*?<\/a>/g) ?? [];
+  const home = cards(html["index.html"]);
+  const inbound = Object.fromEntries(guides.map((g) => [g, 0]));
+  assert.equal(home.length, guides.length);
+  for (const g of guides) {
+    const found = cards(html[g]);
+    assert.equal(new Set(found).size, 3, `${g}: needs three different guides`);
+    for (const card of found) {
+      const target = `${card.match(/href="\/([^"]+)"/)[1]}.html`;
+      assert.ok(home.includes(card), `${g}: the card for ${target} differs from the home page`);
+      assert.notEqual(target, g, `${g}: links to itself`);
+      inbound[target]++;
+    }
+  }
+  assert.deepEqual(guides.filter((g) => inbound[g] < 2), [], "guides with fewer than two links from other guides");
 });
 
 test("no draft placeholders are left", () => {
