@@ -222,7 +222,7 @@
 <table class="t" role="table">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-18">Log source</th><th role="columnheader" scope="col" class="w-32">1. Turn it on</th><th role="columnheader" scope="col" class="w-26">2. Send it to the SIEM</th><th role="columnheader" scope="col" class="w-24">3. Prove it works</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row">Application security events</th><td role="cell" data-label="1. Turn it on">Add a logging standard to the definition of done: which events, which fields, no secrets or personal data in the log.</td><td role="cell" data-label="2. Send it to the SIEM">Structured logs to the platform log agent.</td><td role="cell" data-label="3. Prove it works">Fail a sign-in and request a forbidden object in a test account.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Application security events</th><td role="cell" data-label="1. Turn it on">Add a logging standard to the definition of done: which events, which fields, no secrets, and only the personal data the events need.</td><td role="cell" data-label="2. Send it to the SIEM">Structured logs to the platform log agent.</td><td role="cell" data-label="3. Prove it works">Fail a sign-in and request a forbidden object in a test account.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">API gateway log</th><td role="cell" data-label="1. Turn it on">Enable access logging with caller identity on all stages.</td><td role="cell" data-label="2. Send it to the SIEM">Cloud connector or log agent.</td><td role="cell" data-label="3. Prove it works">Call a test endpoint with and without a token.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Web application firewall log</th><td role="cell" data-label="1. Turn it on">Log blocked and counted requests.</td><td role="cell" data-label="2. Send it to the SIEM">Cloud connector or syslog.</td><td role="cell" data-label="3. Prove it works">Send a harmless injection test string.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Access log</th><td role="cell" data-label="1. Turn it on">Enable with the real client address preserved.</td><td role="cell" data-label="2. Send it to the SIEM">Log agent, filtered for cost.</td><td role="cell" data-label="3. Prove it works">Find a known test request.</td></tr>
@@ -230,6 +230,24 @@
 </tbody>
 </table>
 </div>
+</div>
+<div class="s3">
+<h3 class="h s1">Which events the application should write</h3>
+<p class="s66">One line for each scenario in section 04. The names come from the OWASP logging vocabulary. Use the same names in every application, so that one SIEM rule covers them all.</p>
+<div class="s5">
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-16">Threat scenario</th><th role="columnheader" scope="col" class="w-28">Events to write</th><th role="columnheader" scope="col" class="w-28">Record with each event</th><th role="columnheader" scope="col" class="w-28">In the OWASP lists</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Injection or exploit of a known flaw</th><td role="cell" data-label="Events to write">malicious_<wbr>sqli and input_<wbr>validation_<wbr>fail. An input check can log an attempt even when the firewall lets it pass.</td><td role="cell" data-label="Record with each event">Endpoint, parameter name and the rule that matched. Do not write the full payload to the application log, because it can inject into the log itself.</td><td role="cell" data-label="In the OWASP lists">A05:2025 Injection, and A03:2025 Software Supply Chain Failures for a known flaw in a component.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Broken object-level authorisation</th><td role="cell" data-label="Events to write">authz_<wbr>fail and malicious_<wbr>direct_<wbr>reference for refused requests, and sensitive_<wbr>read, sensitive_<wbr>update and sensitive_<wbr>delete for allowed ones. When the check is missing nothing is refused, so only the allowed events show the attack.</td><td role="cell" data-label="Record with each event">User, object type, object identifier and result.</td><td role="cell" data-label="In the OWASP lists">API1:2023 Broken Object Level Authorization, and A01:2025 Broken Access Control.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Credential stuffing</th><td role="cell" data-label="Events to write">authn_<wbr>login_<wbr>fail, authn_<wbr>login_<wbr>fail_<wbr>max, authn_<wbr>login_<wbr>successafterfail and authn_<wbr>login_<wbr>success. Many attacks try one password per account, so a correct guess has no earlier failure on that account. Only the plain success event shows it.</td><td role="cell" data-label="Record with each event">Account, source address, user agent and reason for the failure. Never the password that was tried.</td><td role="cell" data-label="In the OWASP lists">API2:2023 Broken Authentication, and A07:2025 Authentication Failures.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Stolen API key or token</th><td role="cell" data-label="Events to write">authn_<wbr>token_<wbr>created, authn_<wbr>token_<wbr>revoked and authn_<wbr>token_<wbr>reuse, which means that a revoked token was tried again. A stolen key that is still valid raises none of these, so watch its use in the gateway log.</td><td role="cell" data-label="Record with each event">A key identifier or a hash, never the key. Client, source address and rights of the key.</td><td role="cell" data-label="In the OWASP lists">API2:2023 Broken Authentication.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Web shell or new server-side file</th><td role="cell" data-label="Events to write">upload_<wbr>complete, upload_<wbr>stored and upload_<wbr>validation_<wbr>fail. The application does not see a file written by another route, so keep the host logs as well.</td><td role="cell" data-label="Record with each event">User, file name, type, the place where it was stored and the check that failed.</td><td role="cell" data-label="In the OWASP lists">It depends on the flaw that let the file in.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Scraping or abuse of a business function</th><td role="cell" data-label="Events to write">excess_<wbr>rate_<wbr>limit_<wbr>exceeded and sequence_<wbr>fail, for steps done out of order.</td><td role="cell" data-label="Record with each event">Client, function, count and the limit that applied.</td><td role="cell" data-label="In the OWASP lists">API4:2023 Unrestricted Resource Consumption, and API6:2023 Unrestricted Access to Sensitive Business Flows.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="s2">Every event also needs the time with its UTC offset, the application name, the source address and an identifier that links all events of one request. Keep passwords, tokens, session identifiers, keys, payment card data and sensitive personal data out of the log.</p>
 </div>
 <div class="s3">
 <h3 class="h s1">Onboarding checklist for each log source</h3>
@@ -502,7 +520,7 @@
 <footer class="s35">
 <div class="wrap s29">
 <span>Bluecraft Security, bluecraftsec.com</span>
-<span>References: <a href="https://attack.mitre.org/" class="color-c7d2e5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>, <a href="https://owasp.org/www-project-top-ten/" class="color-c7d2e5">OWASP Top 10</a>, <a href="https://owasp.org/www-project-api-security/" class="color-c7d2e5">OWASP API Security Top 10</a>. Checked 26 December 2026.</span>
+<span>References: <a href="https://attack.mitre.org/" class="color-c7d2e5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>, <a href="https://owasp.org/www-project-top-ten/" class="color-c7d2e5">OWASP Top 10</a>, <a href="https://owasp.org/www-project-api-security/" class="color-c7d2e5">OWASP API Security Top 10</a>, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html" class="color-c7d2e5">OWASP Logging Vocabulary</a>, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" class="color-c7d2e5">OWASP Logging Cheat Sheet</a>. Checked 26 December 2026. OWASP lists and event names checked 30 December 2026.</span>
 </div>
 </footer>
 
