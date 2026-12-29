@@ -11,14 +11,17 @@ const each = (check) => pages.flatMap((p) => check(html[p], p).map((m) => `${p}:
 
 test("the site has pages", () => assert.ok(pages.includes("index.html")));
 
-test("internal links and anchors resolve", () => {
+test("internal links and anchors resolve without a redirect", () => {
   const bad = each((t) =>
     [...t.matchAll(/(?:href|src)="([^"]+)"/g)].map(([, u]) => u)
       .filter((u) => !/^(https?:|mailto:|data:)/.test(u))
       .filter((u) => {
         const [path, hash] = u.split("#");
-        if (path && !existsSync(join(ROOT, path === "/" ? "index.html" : path))) return true;
-        const target = path && path !== "/" ? html[path] : path === "/" ? html["index.html"] : t;
+        // Cloudflare answers x.html with a redirect to /x, so a link names the final address.
+        if (path.endsWith(".html")) return true;
+        const file = path === "/" ? "index.html" : html[`${path.slice(1)}.html`] ? `${path.slice(1)}.html` : path;
+        if (path && !existsSync(join(ROOT, file))) return true;
+        const target = path ? html[file] : t;
         return Boolean(hash && target && !target.includes(`id="${hash}"`));
       }));
   assert.deepEqual(bad, []);
