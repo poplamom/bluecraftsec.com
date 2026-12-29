@@ -230,6 +230,23 @@
 </div>
 </div>
 <div class="s3">
+<h3 class="h s1">What three common platforms call these events</h3>
+<p class="s66">Use these names in the SIEM rules for section 04. Check the plan first, because it decides which events exist and how long they are kept.</p>
+<div class="s5">
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-16">What to look for</th><th role="columnheader" scope="col" class="w-28">Microsoft 365</th><th role="columnheader" scope="col" class="w-28">Google Workspace</th><th role="columnheader" scope="col" class="w-28">Salesforce</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Getting the log</th><td role="cell" data-label="Microsoft 365">Auditing is on by default for enterprise organisations. Audit (Standard) keeps records for 180 days. Audit (Premium) keeps Entra ID, Exchange, SharePoint and OneDrive records for one year.</td><td role="cell" data-label="Google Workspace">Admin, Drive, Gmail, OAuth and user events are kept for 6 months. Most Drive events are logged only for files whose owner has a supported edition.</td><td role="cell" data-label="Salesforce">Event log files need the Shield or Event Monitoring add-on, which keeps 30 days by default. Without it you get fewer event types and one day. Setup Audit Trail keeps 180 days.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Consent to an application</th><td role="cell" data-label="Microsoft 365">Consent to application. It can take from 30 minutes to 24 hours to appear. Look first at records where Is<wbr>Admin<wbr>Consent is True.</td><td role="cell" data-label="Google Workspace">authorize, in the OAuth token events. They can arrive a few hours late.</td><td role="cell" data-label="Salesforce">In Setup, review Connected Apps OAuth Usage. Since September 2025 a user cannot start using an application that is not installed, unless they hold the Approve Uninstalled Connected Apps permission.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Download and outside sharing</th><td role="cell" data-label="Microsoft 365">File<wbr>Downloaded, and File<wbr>Sync<wbr>Downloaded<wbr>Full for the sync app. Anonymous<wbr>Link<wbr>Created for a public link, and Added<wbr>To<wbr>Secure<wbr>Link for a named person.</td><td role="cell" data-label="Google Workspace">download, change_<wbr>document_<wbr>visibility and change_<wbr>user_<wbr>access. An application that reads files through the API is not logged as a download, only as access_<wbr>item_<wbr>content.</td><td role="cell" data-label="Salesforce">Report<wbr>Export<wbr>Event<wbr>Log for report exports. For data taken through the API, Rest<wbr>Api<wbr>Event<wbr>Log and Bulk<wbr>Api2<wbr>Event<wbr>Log. These objects need the add-on and an organisation on Hyperforce.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">New administrator</th><td role="cell" data-label="Microsoft 365">Add member to role, and Add eligible member to role.</td><td role="cell" data-label="Google Workspace">ASSIGN_<wbr>ROLE, CREATE_<wbr>ROLE and ADD_<wbr>PRIVILEGE.</td><td role="cell" data-label="Salesforce">Setup Audit Trail records permission set assignments and changes to profile permissions.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Mail forwarding</th><td role="cell" data-label="Microsoft 365">New-<wbr>Inbox<wbr>Rule and Set-<wbr>Inbox<wbr>Rule. Rules made in the Outlook desktop client appear as Update<wbr>Inbox<wbr>Rules. Forwarding of a whole mailbox is Set-<wbr>Mailbox with Forwarding<wbr>Smtp<wbr>Address.</td><td role="cell" data-label="Google Workspace">email_<wbr>forwarding_<wbr>out_<wbr>of_<wbr>domain, in the user account events.</td><td role="cell" data-label="Salesforce">Does not apply.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="s2">Names change. Before you rely on a rule, make the event happen with a test account and find it in the SIEM.</p>
+</div>
+<div class="s3">
 <h3 class="h s1">Onboarding checklist for each log source</h3>
 <div class="s42">
 <div class="s13"><div class="mono color-1d4ed8">Step 1: Scope</div><p class="s14">Name the owner of the source and list what is in scope from the inventory.</p></div>
@@ -500,7 +517,7 @@
 <footer class="s35">
 <div class="wrap s29">
 <span>Bluecraft Security, bluecraftsec.com</span>
-<span>References: <a href="https://attack.mitre.org/" class="color-c7d2e5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>. Checked 26 December 2026.</span>
+<span>References: <a href="https://attack.mitre.org/" class="color-c7d2e5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>, <a href="https://learn.microsoft.com/en-us/purview/audit-log-activities" class="color-c7d2e5">Microsoft Purview audit activities</a>, <a href="https://developers.google.com/workspace/admin/reports/v1/appendix/activity/drive" class="color-c7d2e5">Google Workspace Reports API</a>, <a href="https://help.salesforce.com/s/articleView?id=xcloud.real_time_em_event_log_objects.htm&amp;type=5" class="color-c7d2e5">Salesforce event log objects</a>. Checked 26 December 2026. Platform event names checked 30 December 2026.</span>
 </div>
 </footer>
 
