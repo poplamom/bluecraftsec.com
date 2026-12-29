@@ -230,6 +230,24 @@
 </div>
 </div>
 <div class="s3">
+<h3 class="h s1">What each platform calls these events</h3>
+<p class="s66">Use these names in the SIEM rules for section 04. Check first that your plan includes the log, because some of these events are never kept unless you stream them.</p>
+<div class="s5">
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-16">What to look for</th><th role="columnheader" scope="col" class="w-28">GitHub Enterprise Cloud</th><th role="columnheader" scope="col" class="w-28">GitLab</th><th role="columnheader" scope="col" class="w-28">Azure DevOps Services</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Getting the log</th><td role="cell" data-label="GitHub Enterprise Cloud">The audit log API and streaming need this plan. Events are kept 180 days, but Git events only 7 days, so stream them.</td><td role="cell" data-label="GitLab">Audit events need Premium or Ultimate. Streaming needs Ultimate.</td><td role="cell" data-label="Azure DevOps Services">Auditing is off by default, and needs an organisation connected to Microsoft Entra ID. Events are kept 90 days. Sign-ins are in the Entra logs, not here.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Clones and downloads</th><td role="cell" data-label="GitHub Enterprise Cloud">git.<wbr>clone, git.<wbr>fetch and repo.<wbr>download_<wbr>zip. The Git events are not shown in the web interface.</td><td role="cell" data-label="GitLab">repository_<wbr>git_<wbr>operation. It is only streamed, never stored in GitLab. repository_<wbr>download_<wbr>operation covers downloads of private and internal projects. For public projects it is public_<wbr>repository_<wbr>download_<wbr>operation, which is only streamed too.</td><td role="cell" data-label="Azure DevOps Services">The audit event list has no clone or fetch event, so the mass clone use case needs another source.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Branch protection removed or bypassed</th><td role="cell" data-label="GitHub Enterprise Cloud">protected_<wbr>branch.<wbr>destroy, protected_<wbr>branch.<wbr>policy_<wbr>override, repository_<wbr>ruleset.<wbr>update and repository_<wbr>ruleset.<wbr>destroy.</td><td role="cell" data-label="GitLab">protected_<wbr>branch_<wbr>removed, protected_<wbr>branch_<wbr>updated and protected_<wbr>branch_<wbr>allow_<wbr>force_<wbr>push_<wbr>updated.</td><td role="cell" data-label="Azure DevOps Services">Policy.<wbr>PolicyConfigRemoved, Policy.<wbr>PolicyConfigModified and Git.<wbr>RefUpdate<wbr>Policies<wbr>Bypassed.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">New tokens, keys and applications</th><td role="cell" data-label="GitHub Enterprise Cloud">personal_<wbr>access_<wbr>token.<wbr>access_<wbr>granted, for fine-grained tokens only. public_<wbr>key.<wbr>create for deploy keys and SSH keys. integration_<wbr>installation.<wbr>create for applications.</td><td role="cell" data-label="GitLab">personal_<wbr>access_<wbr>token_<wbr>created, project_<wbr>access_<wbr>token_<wbr>created, group_<wbr>access_<wbr>token_<wbr>created, deploy_<wbr>key_<wbr>added and oauth_<wbr>application_<wbr>created.</td><td role="cell" data-label="Azure DevOps Services">Token.<wbr>PatCreateEvent and Token.<wbr>SshCreateEvent. The list has no event for a new application.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">New runners</th><td role="cell" data-label="GitHub Enterprise Cloud">org.<wbr>register_<wbr>self_<wbr>hosted_<wbr>runner and repo.<wbr>register_<wbr>self_<wbr>hosted_<wbr>runner. For just-in-time runners, org.<wbr>configure_<wbr>self_<wbr>hosted_<wbr>jit_<wbr>runner and repo.<wbr>configure_<wbr>self_<wbr>hosted_<wbr>jit_<wbr>runner.</td><td role="cell" data-label="GitLab">ci_<wbr>runner_<wbr>created and ci_<wbr>runner_<wbr>registered.</td><td role="cell" data-label="Azure DevOps Services">Library.<wbr>AgentAdded.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Repository visibility changed</th><td role="cell" data-label="GitHub Enterprise Cloud">repo.<wbr>access.</td><td role="cell" data-label="GitLab">project_<wbr>visibility_<wbr>level_<wbr>updated.</td><td role="cell" data-label="Azure DevOps Services">Project.<wbr>UpdateVisibility<wbr>Completed.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="s2">A pipeline kept as code changes through a normal commit. Watch pushes that touch the pipeline file as well, and require a review from the platform team for that file.</p>
+</div>
+<div class="s3">
 <h3 class="h s1">Onboarding checklist for each log source</h3>
 <div class="s42">
 <div class="s13"><div class="mono color-1d4ed8">Step 1: Scope</div><p class="s14">Name the owner of the source and list what is in scope from the inventory.</p></div>
@@ -500,7 +518,7 @@
 <footer class="s35">
 <div class="wrap s29">
 <span>Bluecraft Security, bluecraftsec.com</span>
-<span>References: <a href="https://attack.mitre.org/" class="color-c7d2e5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>. Checked 26 December 2026.</span>
+<span>References: <a href="https://attack.mitre.org/" class="color-c7d2e5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>, <a href="https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization" class="color-c7d2e5">GitHub audit log events</a>, <a href="https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization" class="color-c7d2e5">GitHub audit log retention</a>, <a href="https://docs.gitlab.com/user/compliance/audit_event_types/" class="color-c7d2e5">GitLab audit event types</a>, <a href="https://learn.microsoft.com/en-us/azure/devops/organizations/audit/auditing-events" class="color-c7d2e5">Azure DevOps auditing events</a>, <a href="https://learn.microsoft.com/en-us/azure/devops/organizations/audit/azure-devops-auditing" class="color-c7d2e5">Azure DevOps auditing</a>. Checked 29 December 2026.</span>
 </div>
 </footer>
 
