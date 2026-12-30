@@ -213,7 +213,7 @@
 <tr role="row"><th role="rowheader" scope="row">Traffic log: allowed</th><td role="cell" data-label="What to collect">Session end records for internet-facing and zone-crossing rules, with bytes.</td><td role="cell" data-label="What it supports">Investigation, exfiltration and rule use.</td><td role="cell" data-label="Priority">Should have</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Web application firewall log</th><td role="cell" data-label="What to collect">Blocked and detected requests with rule, URL and client.</td><td role="cell" data-label="What it supports">Web attacks on public applications.</td><td role="cell" data-label="Priority">Must have</td></tr>
 <tr role="row"><th role="rowheader" scope="row">URL filtering and decryption log</th><td role="cell" data-label="What to collect">Category, action and decryption errors.</td><td role="cell" data-label="What it supports">Web threats and policy bypass.</td><td role="cell" data-label="Priority">Should have</td></tr>
-<tr role="row"><th role="rowheader" scope="row">System and high availability log</th><td role="cell" data-label="What to collect">Failover, resource use and software update events.</td><td role="cell" data-label="What it supports">Availability and tampering.</td><td role="cell" data-label="Priority">Conditional</td></tr>
+<tr role="row"><th role="rowheader" scope="row">System and high availability log</th><td role="cell" data-label="What to collect">Failover, unexpected restarts, resource use and software update events.</td><td role="cell" data-label="What it supports">Availability, tampering and attacks on the firewall itself.</td><td role="cell" data-label="Priority">Should have</td></tr>
 </tbody>
 </table>
 </div>
@@ -252,7 +252,7 @@
 <div class="s7">
 <div class="mono color-1d4ed8">04 How to detect failure</div>
 <h2 class="h s6">Threat scenarios and SOC use cases</h2>
-<p class="s10">Six scenarios that firewall logs detect well.</p>
+<p class="s10">Seven scenarios. Firewall logs detect the first six well. In the last one the firewall itself is the target, so its own logs may be missing or false.</p>
 </div>
 <div class="s5">
 <table class="t" role="table">
@@ -264,6 +264,7 @@
 <tr role="row"><th role="rowheader" scope="row">Allowed traffic to a known bad destination</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1071</span></td><td role="cell" data-label="Log sources">Threat log, traffic log</td><td role="cell" data-label="Use case logic">An internal host connects to an address or domain on a threat intelligence list.</td><td role="cell" data-label="First containment">Level 1: block the destination</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Password guessing against an exposed service</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1110</span></td><td role="cell" data-label="Log sources">Traffic log, threat log</td><td role="cell" data-label="Use case logic">Many connections to a login service from one or many sources.</td><td role="cell" data-label="First containment">Level 1: block the sources</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Traffic on an unexpected port or protocol</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1571, T1572</span></td><td role="cell" data-label="Log sources">Traffic log</td><td role="cell" data-label="Use case logic">A known application runs on a non-standard port, or tunnelling is detected through an allowed rule.</td><td role="cell" data-label="First containment">Level 1: block the session</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Flaw in the firewall itself exploited</th><td role="cell" data-label="ATT&amp;CK"><span class="mono s11">T1190</span></td><td role="cell" data-label="Log sources">System log, configuration log</td><td role="cell" data-label="Use case logic">The firewall restarts for no known reason or stops sending logs, or an administrator, VPN user or API key appears with no change record.</td><td role="cell" data-label="First containment">Level 2: switch off the exposed service</td></tr>
 </tbody>
 </table>
 </div>
@@ -289,6 +290,8 @@
 <tr role="row"><th role="rowheader" scope="row">Switch a web application firewall rule to blocking</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" data-label="Level 1 Targeted"><span class="s4">Yes</span></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">Disable an allow rule</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
 <tr role="row"><th role="rowheader" scope="row">Block all traffic between two zones</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Switch off an exposed service on the firewall, such as VPN or web management, and end its sessions</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">Disconnect a firewall that was taken over</th><td role="cell" class="t-none" data-label="Level 0 Observe"><br></td><td role="cell" class="t-none" data-label="Level 1 Targeted"><br></td><td role="cell" data-label="Level 2 Isolate"><span class="s4">Yes</span></td></tr>
 </tbody>
 <tfoot role="rowgroup">
 <tr role="row"><th role="rowheader" scope="row" class="s23">Business impact</th><td role="cell" data-label="Level 0 Observe" class="s23">None</td><td role="cell" data-label="Level 1 Targeted" class="s23">One source or destination is blocked</td><td role="cell" data-label="Level 2 Isolate" class="s23">An application or zone is unreachable</td></tr>
@@ -320,7 +323,7 @@
 <div class="s7">
 <div class="mono color-1d4ed8">06 What to do next</div>
 <h2 class="h s6">Response and recovery playbooks</h2>
-<p class="s10">The firewall is both a victim and a tool. This playbook covers attacks on the rule base and attacks that the firewall sees passing through.</p>
+<p class="s10">The firewall is both a victim and a tool. This playbook covers attacks on the rule base, attacks on the firewall itself and attacks that the firewall sees passing through.</p>
 </div>
 <div class="s3">
 <h3 class="h s1">The Firewall playbook</h3>
@@ -412,6 +415,7 @@
 <tr role="row"><th role="rowheader" scope="row">Bad destination contacted</th><td role="cell" data-label="Verify and triage">Confirm the indicator is current and correct.</td><td role="cell" data-label="Scope">Find every host that contacted it.</td><td role="cell" data-label="Contain">Block the destination and end the open sessions to it. Isolate the hosts under Level 2 of the Endpoint guide.</td><td role="cell" data-label="Eradicate">Hand the hosts to the Endpoint playbook.</td><td role="cell" data-label="Recover">Remove the block only if the indicator is withdrawn.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Password guessing against an exposed service</th><td role="cell" data-label="Verify and triage">Confirm the service should be reachable from the internet at all.</td><td role="cell" data-label="Scope">Check for any successful login from the attacking sources.</td><td role="cell" data-label="Contain">Block the sources and rate-limit the service.</td><td role="cell" data-label="Eradicate">Reset accounts that were guessed. The service owner adds multi-factor authentication or moves the service behind remote access.</td><td role="cell" data-label="Recover">Keep geo or reputation blocking and review the rule.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Traffic on an unexpected port or protocol</th><td role="cell" data-label="Verify and triage">Identify the application with the firewall application identification.</td><td role="cell" data-label="Scope">Find the internal host, the destination and how long it has run.</td><td role="cell" data-label="Contain">Block the session and the destination.</td><td role="cell" data-label="Eradicate">Hand the host to the Endpoint playbook. Tighten the rule to the named application only.</td><td role="cell" data-label="Recover">Review other rules that allow any application.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Flaw in the firewall itself exploited</th><td role="cell" data-label="Verify and triage">Check whether the device runs an affected version with the exposed service on. Save its support file before any restart or upgrade.</td><td role="cell" data-label="Scope">Compare accounts, VPN users, API keys and rules with the approved record. Trust the logs in the SIEM over those on the device. Check the standby unit and every other firewall of that type.</td><td role="cell" data-label="Contain">Switch off the exposed service and end its sessions. If the attacker got in, disconnect the firewall.</td><td role="cell" data-label="Eradicate">The network team reinstalls a fixed image and resets the device to factory defaults.</td><td role="cell" data-label="Recover">Rebuild from the approved record and replace every password, certificate and key.</td></tr>
 </tbody>
 </table>
 </div>
@@ -451,7 +455,7 @@
 <tr role="row"><th role="rowheader" scope="row">External exposure scan</th><td role="cell" data-label="What it proves">Only approved services are open.</td><td role="cell" data-label="How">Scan your public addresses and compare with the approved list.</td><td role="cell" data-label="How often">Every month</td><td role="cell" data-label="Owner">Security engineering</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Threat prevention test</th><td role="cell" data-label="What it proves">Profiles block attacks.</td><td role="cell" data-label="How">Send safe test files and exploit signatures through each internet rule.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Web application firewall test</th><td role="cell" data-label="What it proves">Blocking mode works.</td><td role="cell" data-label="How">Send a standard set of test attack strings to each public application. Repeat one of them after a large block of harmless data, to test the size limit.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">Security engineering</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Make an unrecorded test change and sign in from a non-management address.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Detection test</th><td role="cell" data-label="What it proves">Use cases fire.</td><td role="cell" data-label="How">Make an unrecorded test change and sign in from a non-management address. On a test firewall, also stop the logs and restart it.</td><td role="cell" data-label="How often">Every quarter</td><td role="cell" data-label="Owner">SOC</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Failover and restore test</th><td role="cell" data-label="What it proves">The firewall can be recovered.</td><td role="cell" data-label="How">Fail over the pair and restore the configuration to a spare or virtual device.</td><td role="cell" data-label="How often">Twice a year</td><td role="cell" data-label="Owner">Network team</td></tr>
 </tbody>
 </table>
@@ -505,7 +509,7 @@
 <footer class="s35">
 <div class="wrap s29">
 <span>Bluecraft Security, bluecraftsec.com</span>
-<span>References: <a href="https://attack.mitre.org/" class="color-c7d2e5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>, <a href="https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks" class="color-c7d2e5">Cisco on attacks against its firewalls</a>, <a href="https://www.fortinet.com/blog/psirt-blogs/analysis-of-threat-actor-activity" class="color-c7d2e5">Fortinet on access left after a patch</a>, <a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html" class="color-c7d2e5">AWS WAF size limits</a>. Checked 30 December 2026.</span>
+<span>References: <a href="https://attack.mitre.org/" class="color-c7d2e5">MITRE ATT&amp;CK v20.2</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>, <a href="https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks" class="color-c7d2e5">Cisco on attacks against its firewalls</a>, <a href="https://www.fortinet.com/blog/psirt-blogs/analysis-of-threat-actor-activity" class="color-c7d2e5">Fortinet on access left after a patch</a>, <a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html" class="color-c7d2e5">AWS WAF size limits</a>, <a href="https://www.ic3.gov/CSA/2026/261006.pdf" class="color-c7d2e5">FBI and US Secret Service on firewall accounts</a>, <a href="https://fortiguard.com/psirt/FG-IR-24-535" class="color-c7d2e5">Fortinet on signs of an exploited firewall</a>, <a href="https://security.paloaltonetworks.com/CVE-2024-3400" class="color-c7d2e5">Palo Alto Networks on saving evidence first</a>. Checked 30 December 2026.</span>
 </div>
 </footer>
 
