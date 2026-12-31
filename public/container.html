@@ -310,7 +310,7 @@
 </div>
 <div class="s3">
 <h3 class="h s1">What to save before you stop a container</h3>
-<p class="s66">Stopping a container ends its processes and clears its temporary files. Save the evidence first, in this order. Steps 1 to 5 are Level 0, because the container keeps running. Step 6 is Level 1, because it can freeze the container.</p>
+<p class="s66">The docker commands are for hosts that run Docker. For a pod, follow the Kubernetes guide. Stopping a container ends its processes and clears its tmpfs mounts, which live in memory. Save the evidence first, in this order. Steps 1 to 5 are Level 0, because the container keeps running. Step 6 is Level 1, because it can freeze the container.</p>
 <div class="s5">
 <table class="t" role="table">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-20">Evidence</th><th role="columnheader" scope="col" class="w-36">How to save it</th><th role="columnheader" scope="col" class="w-44">What to know</th></tr></thead>
@@ -319,12 +319,12 @@
 <tr role="row"><th role="rowheader" scope="row">2. Logs</th><td role="cell" data-label="How to save it">Run docker logs with the timestamps option.</td><td role="cell" data-label="What to know">If logs go to a remote system, Docker keeps only a local cache of up to 5 files of 20 MB each. Take the rest from the SIEM.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">3. Changed files</th><td role="cell" data-label="How to save it">Run docker diff. It lists what was added, changed or deleted since the container was created.</td><td role="cell" data-label="What to know">It gives names only. Save the files with the next step.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">4. File system</th><td role="cell" data-label="How to save it">Run docker export. It writes a tar file. Keep the image too, by digest.</td><td role="cell" data-label="What to know">Data in volumes is not included.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">5. Volumes and temporary files</th><td role="cell" data-label="How to save it">Copy each mounted volume from the host. For a tmpfs mount, stream the files out with docker exec, because docker cp cannot read it.</td><td role="cell" data-label="What to know">A tmpfs mount lives in memory. It is gone when the container stops, and docker exec fails while the container is paused.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">5. Volumes and tmpfs mounts</th><td role="cell" data-label="How to save it">Copy each mounted volume from the host. For a tmpfs mount on Linux, work as root on the host. Take the process ID from docker inspect and copy from /proc/PID/root/ followed by the mount path.</td><td role="cell" data-label="What to know">A tmpfs mount lives in memory. It is gone when the container stops. Do not count on docker cp, which cannot read it, or on docker exec, which fails while the container is paused.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">6. Memory, if the case needs it</th><td role="cell" data-label="How to save it">Podman: podman container checkpoint with the export and leave-running options. Kubernetes: the kubelet checkpoint API, on by default from 1.30 if the container runtime supports it. In Docker this is still experimental.</td><td role="cell" data-label="What to know">The file holds everything that was in memory, keys included. Podman freezes the container while it saves.</td></tr>
 </tbody>
 </table>
 </div>
-<p class="s2">If the container is doing harm now, use docker pause. On Linux it freezes every process, the program inside cannot notice it, and the evidence stays. Pausing is Level 1, because the service stops answering. Prefer docker export to docker commit, which pauses the container by default. A container that was started with the rm option is deleted as soon as it stops, so never stop one before you have a copy.</p>
+<p class="s2">If the container is doing harm now, use docker pause. On Linux it freezes every process, the program inside cannot notice it, and the evidence stays. Steps 1 to 5 still work on a paused container. Pausing is Level 1, because the service stops answering. Prefer docker export to docker commit, which pauses the container by default. A container that was started with the rm option is deleted as soon as it stops, so never stop one before you have a copy.</p>
 </div>
 </div>
 </section>
