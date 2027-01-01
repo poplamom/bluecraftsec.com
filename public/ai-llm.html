@@ -230,6 +230,22 @@
 </div>
 </div>
 <div class="s3">
+<h3 class="h s1">What three AI platforms record for you</h3>
+<p class="s66">None of the three gives the SOC the text of a conversation until you set it up. Without the text you cannot investigate an injection or a leak.</p>
+<div class="s5">
+<table class="t" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="w-16">Question</th><th role="columnheader" scope="col" class="w-28">Amazon Bedrock</th><th role="columnheader" scope="col" class="w-28">Microsoft Foundry</th><th role="columnheader" scope="col" class="w-28">Google Agent Platform</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Text of prompts and answers</th><td role="cell" data-label="Amazon Bedrock">Off until you turn on model invocation logging. It writes to S3, CloudWatch Logs or both, in the same account and Region. Include S3, because text over 100 KB and images go only there.</td><td role="cell" data-label="Microsoft Foundry">Put API Management in front of the models. Add a diagnostic setting that sends its generative AI gateway logs to Log Analytics. Then turn on Log LLM messages, for prompts and completions, on each API. The text goes to the table ApiManagement<wbr>Gateway<wbr>Llm<wbr>Log.</td><td role="cell" data-label="Google Agent Platform">Set up request-response logging for each model in each region. It writes samples to a BigQuery table, and it is still in preview.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Who called which model</th><td role="cell" data-label="Amazon Bedrock">CloudTrail records InvokeModel and Converse by default. The invocation log also holds the identity of the caller.</td><td role="cell" data-label="Microsoft Foundry">Send the RequestResponse and Audit categories to your workspace with a diagnostic setting. The metrics do not name the client address or the application, so record both at the gateway.</td><td role="cell" data-label="Google Agent Platform">Turn on Data Access audit logs. With an API key, every call shows the service account of the key and not the person.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">What is easy to miss</th><td role="cell" data-label="Amazon Bedrock">Invocation logging covers the bedrock-runtime endpoint only. Calls to bedrock-mantle are not in it, and CloudTrail records them only as data events that you turn on. Agent and guardrail calls are data events too.</td><td role="cell" data-label="Microsoft Foundry">A message over 32 KB is split into parts. Join them by CorrelationId. A call that goes around the gateway leaves no text.</td><td role="cell" data-label="Google Agent Platform">Only the generateContent and streamGenerateContent calls are logged for Gemini, and rawPredict and streamRawPredict for Claude. A sample is not every call. Set the sampling rate to 1, which logs all calls, for systems with sensitive data.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Sign that logging was turned off</th><td role="cell" data-label="Amazon Bedrock">Delete<wbr>Model<wbr>Invocation<wbr>Logging<wbr>Configuration or Put<wbr>Model<wbr>Invocation<wbr>Logging<wbr>Configuration in CloudTrail.</td><td role="cell" data-label="Microsoft Foundry">A diagnostic setting is deleted, in the Azure activity log. Also check the API settings in API Management.</td><td role="cell" data-label="Google Agent Platform">Read the logging configuration of each model in each region every day. Alert when it is off or has changed.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="s2">Google Agent Platform is the short name for Gemini Enterprise Agent Platform, formerly Vertex AI. Prompts can hold passwords and personal data, so limit who can read these logs and set a retention period before you turn them on. Before you rely on a log, send a marked test prompt through each route and find it.</p>
+</div>
+<div class="s3">
 <h3 class="h s1">Onboarding checklist for each log source</h3>
 <div class="s42">
 <div class="s13"><div class="mono color-1d4ed8">Step 1: Scope</div><p class="s14">Name the owner of the source and list what is in scope from the inventory.</p></div>
@@ -500,7 +516,7 @@
 <footer class="s35">
 <div class="wrap s29">
 <span>Bluecraft Security, bluecraftsec.com</span>
-<span>References: <a href="https://atlas.mitre.org/" class="color-c7d2e5">MITRE ATLAS</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>, <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" class="color-c7d2e5">OWASP Top 10 for LLM Applications 2026</a>, <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" class="color-c7d2e5">OWASP Top 10 for Agentic Applications 2026</a>. Checked 29 December 2026.</span>
+<span>References: <a href="https://atlas.mitre.org/" class="color-c7d2e5">MITRE ATLAS</a>, <a href="https://dynamicincidentresponse.com/" class="color-c7d2e5">DAIR</a>, <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" class="color-c7d2e5">OWASP Top 10 for LLM Applications 2026</a>, <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" class="color-c7d2e5">OWASP Top 10 for Agentic Applications 2026</a>. Checked 29 December 2026. Platform logs checked 2 January 2027: <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html" class="color-c7d2e5">Bedrock invocation logging</a>, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html" class="color-c7d2e5">Bedrock in CloudTrail</a>, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html" class="color-c7d2e5">bedrock-mantle in CloudTrail</a>, <a href="https://learn.microsoft.com/en-us/azure/api-management/api-management-howto-llm-logs" class="color-c7d2e5">API Management LLM logs</a>, <a href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-monitoring" class="color-c7d2e5">Azure gateway monitoring</a>, <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/request-response-logging" class="color-c7d2e5">Google request-response logging</a>, <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/enable-audit-logs" class="color-c7d2e5">Google Data Access audit logs</a>.</span>
 </div>
 </footer>
 
