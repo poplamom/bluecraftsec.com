@@ -165,3 +165,6 @@ test("styles and fonts come from this site, and the policy enforces it", () => {
   assert.doesNotMatch(readFileSync(join(ROOT, "_headers"), "utf8"), /^\s*!/m);
   assert.deepEqual(policies, ["default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"]);
 });
+
+test("the homepage keeps the Google Search Console tag, or the site loses its verification", () =>
+  assert.match(html["index.html"], /<meta name="google-site-verification" content="[\w-]{43}">/));
